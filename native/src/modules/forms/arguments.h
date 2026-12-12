@@ -8,7 +8,7 @@
 namespace f4forge::forms {
 
 // Paged responses stay far below Channel::MaxMessageBytes: a form description is
-// a few hundred bytes, so the largest page is well under the 1 MiB message limit.
+// a few hundred bytes, so the largest page stays small even with a large transport limit.
 inline constexpr std::size_t DefaultPageSize = 100;
 inline constexpr std::size_t MaxPageSize = 256;
 

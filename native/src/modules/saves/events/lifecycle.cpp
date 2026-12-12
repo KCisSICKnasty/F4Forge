@@ -12,8 +12,9 @@ DataValue SaveName(const Message& message)
     if (message.data == nullptr || message.size == 0) {
         return nullptr;
     }
-    if (message.size > Channel::MaxMessageBytes) {
-        throw std::length_error("F4SE save name exceeds the message limit.");
+    constexpr std::size_t maxSaveNameBytes = 1024 * 1024;
+    if (message.size > maxSaveNameBytes) {
+        throw std::length_error("F4SE save name exceeds the save name limit.");
     }
     auto name = std::string_view(static_cast<const char*>(message.data), message.size);
     if (const auto terminator = name.find('\0'); terminator != std::string_view::npos) {

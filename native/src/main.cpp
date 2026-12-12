@@ -1,4 +1,5 @@
 #include "components.h"
+#include "modules/game_exit/game_exit.h"
 #include <F4SE/F4SE.h>
 #include <REX/REX.h>
 #include <Windows.h>
@@ -47,6 +48,7 @@ F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* loadInterface)
             REX::ERROR("{}", message);
         });
         components.Start(*channel, PluginDirectory());
+        f4forge::game_exit::Install(components);
         REX::INFO("F4Forge loaded");
         return true;
     } catch (const std::exception& exception) {

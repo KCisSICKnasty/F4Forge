@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <map>
 #include <mutex>
 #include <optional>
@@ -48,8 +49,11 @@ public:
     void Set(std::string_view pluginId, std::string_view key, Bytes value);
     std::optional<Bytes> Get(std::string_view pluginId, std::string_view key) const;
     bool Remove(std::string_view pluginId, std::string_view key);
-    std::vector<std::string> Keys(std::string_view pluginId) const;
-    std::vector<std::string> PluginIds() const;
+    // Cursors are exclusive and follow the map's UTF-8 byte order.
+    std::vector<std::string> Keys(std::string_view pluginId, std::string_view after = {},
+        std::size_t limit = std::numeric_limits<std::size_t>::max()) const;
+    std::vector<std::string> PluginIds(std::string_view after = {},
+        std::size_t limit = std::numeric_limits<std::size_t>::max()) const;
     std::size_t TotalBytes() const;
     void Clear();
 

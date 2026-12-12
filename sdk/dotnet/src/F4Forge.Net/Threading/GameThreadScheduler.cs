@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
 using F4Forge.Net.Plugins;
@@ -10,6 +11,9 @@ public sealed class GameThreadScheduler
     private readonly IMessageChannel _messages;
     private readonly IEventChannel _events;
     private readonly PluginLifetime _lifetime;
+    private readonly ConcurrentDictionary<string, Action> _pending = new();
+    private readonly object _subscriptionGate = new();
+    private IDisposable? _subscription;
 
     internal GameThreadScheduler(IMessageChannel messages, IEventChannel events, PluginLifetime lifetime)
     {
@@ -18,7 +22,7 @@ public sealed class GameThreadScheduler
         _lifetime = lifetime;
     }
 
-    /// <summary>Runs a synchronous action immediately on the game thread or queues it through F4SE.</summary>
+    /// <summary>Runs a synchronous action immediately on the game thread or queues it on the shared dispatcher.</summary>
     /// <param name="action">Synchronous engine operation; do not pass an async lambda.</param>
     /// <param name="cancellationToken">Cancels work that has not started.</param>
     /// <returns>A task observing execution, cancellation, and exceptions.</returns>
@@ -58,16 +62,15 @@ public sealed class GameThreadScheduler
                 return Task.FromException<T>(exception);
             }
         }
+        EnsureSubscribed();
         var pending = new Pending<T>(action, cancellationToken, _lifetime.Token);
+        if (!_pending.TryAdd(pending.Id, pending.Execute))
+        {
+            pending.Dispose();
+            throw new InvalidOperationException("Duplicate game-thread task identifier.");
+        }
         try
         {
-            pending.Subscription = _events.Subscribe<ExecutionEvent>(execution =>
-            {
-                if (execution.TaskId == pending.Id && _messages.Call<bool>("threading.is_game_thread", null))
-                {
-                    pending.Execute();
-                }
-            });
             var tracked = _lifetime.Run(async () =>
             {
                 try
@@ -80,17 +83,45 @@ public sealed class GameThreadScheduler
                 }
                 finally
                 {
+                    _pending.TryRemove(pending.Id, out _);
                     pending.Dispose();
                 }
             });
-            _messages.Call<bool>("threading.enqueue", new { TaskId = pending.Id });
+            if (!pending.Task.IsCompleted && !_messages.Call<bool>("threading.enqueue", new { TaskId = pending.Id }))
+            {
+                pending.Fail(new InvalidOperationException("The game-thread dispatcher rejected the task."));
+            }
             return CompleteAsync(pending.Task, tracked);
         }
         catch (Exception exception)
         {
+            _pending.TryRemove(pending.Id, out _);
             pending.Fail(exception);
             pending.Dispose();
             return pending.Task;
+        }
+    }
+
+    private void EnsureSubscribed()
+    {
+        // One listener per plugin, created only when the first task needs dispatch.
+        lock (_subscriptionGate)
+        {
+            _subscription ??= _lifetime.Own(_events.Subscribe<ExecutionEvent>(OnExecution));
+        }
+    }
+
+    private void OnExecution(ExecutionEvent execution)
+    {
+        if (string.IsNullOrEmpty(execution.TaskId) || !_pending.ContainsKey(execution.TaskId))
+        {
+            return;
+        }
+        // A notification on the wrong thread must not consume the real dispatch.
+        if (_messages.Call<bool>("threading.is_game_thread", null) &&
+            _pending.TryRemove(execution.TaskId, out var execute))
+        {
+            execute();
         }
     }
 
@@ -130,7 +161,6 @@ public sealed class GameThreadScheduler
 
         internal string Id { get; } = Guid.NewGuid().ToString("N");
         internal Task<T> Task => _result.Task;
-        internal IDisposable? Subscription { get; set; }
 
         private void Cancel()
         {
@@ -186,7 +216,6 @@ public sealed class GameThreadScheduler
             {
                 return;
             }
-            Subscription?.Dispose();
             _registration.Dispose();
             _cancellation.Dispose();
         }

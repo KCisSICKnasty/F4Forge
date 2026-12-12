@@ -25,9 +25,15 @@ saveData.SetString("progress", "chapter-2");           // written on the next sa
 | `saves.set_data` | `pluginId`, `key`, `data` | `true` |
 | `saves.get_data` | `pluginId`, `key` | `data`, or null when the key has no data |
 | `saves.remove_data` | `pluginId`, `key` | `true` when an entry was removed |
-| `saves.list_keys` | `pluginId` | Keys, sorted by UTF-8 bytes |
-| `saves.list_plugins` | — | Save IDs with data, including plugins that are not installed |
+| `saves.list_keys` | `pluginId`, optional `limit` and `after` | Keys, sorted by UTF-8 bytes |
+| `saves.list_plugins` | Optional `limit` and `after` | Save IDs with data, including plugins that are not installed |
 | `saves.resolve_form_id` | `formId` | The form ID in the current load order, or null when its plugin is gone |
+
+The SDK assembles the complete list for `GetKeys()`, `ListSaveDataKeys` and
+`ListSaveDataPlugins`. Each request reads up to 256 entries. For direct calls,
+set `limit` to 1–256 and pass the last returned string as `after` to continue.
+A shorter result ends the list. Omitting `limit` requests all remaining entries.
+Each call reads the current store, so concurrent changes may be visible between chunks.
 
 ## Plugin identity
 

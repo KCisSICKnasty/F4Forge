@@ -172,27 +172,33 @@ bool SaveDataStore::Remove(std::string_view pluginId, std::string_view key)
     return true;
 }
 
-std::vector<std::string> SaveDataStore::Keys(std::string_view pluginId) const
+std::vector<std::string> SaveDataStore::Keys(std::string_view pluginId, std::string_view after,
+    std::size_t limit) const
 {
     CheckPluginId(pluginId);
     std::lock_guard lock(mutex_);
     std::vector<std::string> keys;
-    for (const auto& [entry, value] : entries_) {
-        if (entry.first == pluginId) {
-            keys.push_back(entry.second);
-        }
+    auto current = entries_.upper_bound({std::string(pluginId), std::string(after)});
+    while (current != entries_.end() && current->first.first == pluginId && keys.size() < limit) {
+        keys.push_back(current->first.second);
+        ++current;
     }
     return keys;
 }
 
-std::vector<std::string> SaveDataStore::PluginIds() const
+std::vector<std::string> SaveDataStore::PluginIds(std::string_view after, std::size_t limit) const
 {
     std::lock_guard lock(mutex_);
     std::vector<std::string> ids;
-    for (const auto& [entry, value] : entries_) {
-        if (ids.empty() || ids.back() != entry.first) {
-            ids.push_back(entry.first);
+    auto current = entries_.lower_bound({std::string(after), {}});
+    while (current != entries_.end() && ids.size() < limit) {
+        const auto& id = current->first.first;
+        if (id != after) {
+            ids.push_back(id);
         }
+        do {
+            ++current;
+        } while (current != entries_.end() && current->first.first == id);
     }
     return ids;
 }

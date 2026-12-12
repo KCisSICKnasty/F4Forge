@@ -32,6 +32,16 @@ The instance and assembly are retained until completion; there is no forced
 unload. Late diagnostic entries go to the managed log.
 Restarting the SDK before cleanup completes is rejected. For opt-in per-plugin reloading, see [Hot reload](hot-reload.md).
 
+On Fallout 4 1.11.240, the [game exit hook](../native/src/modules/game_exit/README.md)
+calls `Components::Stop` on the game thread after the main loop returns and before
+engine shutdown. Returning to the main menu keeps the host running. The SDK stops
+accepting work before native modules detach. The game does not wait for asynchronous
+plugin disposal to finish.
+
+Other runtime versions, a conflicting hook, a crash or forced termination can bypass
+automatic shutdown. Save important state while the plugin is running. Do not rely on
+`DisposeAsync` completing before process exit.
+
 ## Notifications
 
 Typed subscriptions use `context.Subscribe<TEvent>(handler)`.
@@ -116,7 +126,10 @@ context.Subscribe<SaveLoadedEvent>(async (notification, cancellationToken) =>
 });
 ```
 
-On the game thread, the block runs immediately; otherwise, F4Forge posts it to the
+Each plugin context shares one execution subscription across its `GameThread` instances.
+The scheduler creates it on the first queued call and removes it at plugin shutdown.
+Task IDs match notifications to pending operations. On the game thread the block
+runs immediately. Otherwise, F4Forge posts it to the
 Fallout 4 window's message queue after verifying that the window belongs to the
 game thread. The result or exception is returned through `Task`; continuations do not
 run inside the native completion callback. Cancellation before the block starts prevents
@@ -156,8 +169,8 @@ cancels both the plugin command and the original game command.
 
 If a handler throws or returns an invalid response, that handler's changes
 are rolled back while earlier changes are preserved. Commands cannot contain NUL;
-an empty string is allowed. The shared transport message limit of 1 MiB applies,
-including the serialized envelope.
+an empty string is allowed. An intercepted command can contain up to 1 MiB of UTF-8 text.
+The shared transport allows up to 256 MiB including the serialized envelope.
 
 Execution order: interceptors → plugin command router → original
 game function. The original is called at most once. During host shutdown

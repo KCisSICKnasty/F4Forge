@@ -10,7 +10,8 @@ inline DataValue ValidateConsoleDecision(const DataValue& current, const DataVal
 {
     const auto command = decision.at("command").get<std::string>();
     const auto skip = decision.at("skip").get<bool>();
-    if (command.size() > Channel::MaxMessageBytes || command.find('\0') != std::string::npos) {
+    constexpr std::size_t maxCommandBytes = 1024 * 1024;
+    if (command.size() > maxCommandBytes || command.find('\0') != std::string::npos) {
         throw std::invalid_argument("Invalid intercepted console command.");
     }
     auto next = current;

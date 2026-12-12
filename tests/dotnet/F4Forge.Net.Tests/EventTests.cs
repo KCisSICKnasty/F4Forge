@@ -184,12 +184,13 @@ public sealed partial class EventTests : IDisposable
     }
 
     [Fact]
-    public void OversizedEventIsRejectedBeforeDelivery()
+    public void EventLargerThanOneMiBReachesSubscriber()
     {
-        var received = false;
-        using var subscription = _channel.Subscribe<string>("test.event", _ => received = true);
-        Assert.Throws<ArgumentException>(() => _channel.Publish("test.event", new string('x', 1024 * 1024)));
-        Assert.False(received);
+        var payload = new string('x', 1024 * 1024 + 1);
+        string? received = null;
+        using var subscription = _channel.Subscribe<string>("test.event", value => received = value);
+        _channel.Publish("test.event", payload);
+        Assert.Equal(payload, received);
     }
 
     public void Dispose()

@@ -1,4 +1,5 @@
 #include "save_data_routes.h"
+#include "record_reader.h"
 #include "components.h"
 #include <F4SE/F4SE.h>
 #include <REX/REX.h>
@@ -36,19 +37,9 @@ void OnLoad(const F4SE::SerializationInterface* coSave) noexcept
 {
     try {
         saveLoaded = true;
-        std::uint32_t type = 0;
-        std::uint32_t version = 0;
-        std::uint32_t length = 0;
-        while (coSave->GetNextRecordInfo(type, version, length)) {
-            Bytes payload(length);
-            if (coSave->ReadRecordData(payload.data(), length) != length) {
-                REX::WARN("Saved plugin data: skipped a truncated record.");
-                continue;
-            }
-            if (const auto error = store.Load(type, version, payload)) {
-                REX::WARN("Saved plugin data: skipped a record: {}", *error);
-            }
-        }
+        ReadRecords(*coSave, store, [](std::string_view error) {
+            REX::WARN("Saved plugin data: skipped a record: {}", error);
+        });
     } catch (const std::exception& exception) {
         REX::ERROR("Saved plugin data: loading stopped: {}", exception.what());
     }

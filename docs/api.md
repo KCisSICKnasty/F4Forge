@@ -12195,17 +12195,25 @@ Check an event when it is implemented. Regeneration preserves marks by qualified
 Public `IGameEvent` contracts in `F4Forge.Net`, sorted by channel name. Native payloads are listed only for explicit associations.
 
 <details>
-<summary>Event contracts (14)</summary>
+<summary>Event contracts (23)</summary>
 
 | Channel name | C# type | Native payload |
 | --- | --- | --- |
 | `game.actor.died` | `F4Forge.Net.Actors.Events.ActorDiedEvent` | `RE::TESDeathEvent` |
+| `game.actor.equip.changed` | `F4Forge.Net.Actors.Events.ActorEquipChangedEvent` | — |
+| `game.container.changed` | `F4Forge.Net.Inventory.Events.ContainerChangedEvent` | — |
 | `game.data.ready` | `F4Forge.Net.Game.Events.GameDataReadyEvent` | — |
 | `game.input.key.down` | `F4Forge.Net.Input.Events.KeyDownEvent` | — |
 | `game.input.key.press` | `F4Forge.Net.Input.Events.KeyPressEvent` | — |
 | `game.input.key.up` | `F4Forge.Net.Input.Events.KeyUpEvent` | — |
+| `game.inventory.changed` | `F4Forge.Net.Inventory.Events.InventoryChangedEvent` | — |
+| `game.item.crafted` | `F4Forge.Net.Crafting.Events.ItemCraftedEvent` | — |
+| `game.item.modded` | `F4Forge.Net.UI.Events.ItemModdedEvent` | — |
 | `game.menu.changed` | `F4Forge.Net.UI.Events.MenuChangedEvent` | `RE::MenuOpenCloseEvent` |
+| `game.menu.mode.changed` | `F4Forge.Net.UI.Events.MenuModeChangedEvent` | — |
+| `game.menu.mode.counter.changed` | `F4Forge.Net.UI.Events.MenuModeCounterChangedEvent` | — |
 | `game.new` | `F4Forge.Net.Game.Events.NewGameEvent` | — |
+| `game.object.loaded` | `F4Forge.Net.Actors.Events.ObjectLoadedEvent` | — |
 | `game.player.cell.changed` | `F4Forge.Net.Player.Events.PlayerCellChangedEvent` | `RE::BGSActorCellEvent` |
 | `game.player.location.changed` | `F4Forge.Net.Player.Events.PlayerLocationChangedEvent` | `RE::TESActorLocationChangeEvent` |
 | `game.runtime.loaded` | `F4Forge.Net.Game.Events.RuntimeLoadedEvent` | — |
@@ -12213,5 +12221,6 @@ Public `IGameEvent` contracts in `F4Forge.Net`, sorted by channel name. Native p
 | `game.save.loading` | `F4Forge.Net.Saves.Events.SaveLoadingEvent` | — |
 | `game.save.saved` | `F4Forge.Net.Saves.Events.SaveSavedEvent` | — |
 | `game.save.saving` | `F4Forge.Net.Saves.Events.SaveSavingEvent` | — |
+| `game.ui.tutorial` | `F4Forge.Net.UI.Events.TutorialEvent` | — |
 
 </details>

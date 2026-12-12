@@ -95,7 +95,11 @@ void Diagnostics(std::shared_ptr<const f4forge::IDataSerializer> serializer)
             store.Record(large);
         }
         const auto history = Call(channel, "diagnostics.operations", {{"pluginId", "Large"}, {"maximum", 256}});
-        Require(history.at("success") == true && !history.at("value").empty() && history.at("value").size() < 80, "Large history did not fit transport limits");
+        Require(history.at("success") == true && history.at("value").size() == 80,
+            "A history that fits the transport was truncated.");
+        const auto historyBytes = channel.Serializer().Serialize(history).size();
+        Require(historyBytes > 1024 * 1024 && historyBytes <= f4forge::Channel::MaxMessageBytes,
+            "History must exercise a response above the former limit.");
         store.Hook("example", "vtable", "failed", "Not executable");
         Require(Call(channel, "diagnostics.hooks", nullptr).at("value").at(0).at("state") == "failed", "Hook status was lost");
     }

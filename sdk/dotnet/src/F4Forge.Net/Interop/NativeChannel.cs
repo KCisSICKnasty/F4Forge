@@ -11,7 +11,8 @@ namespace F4Forge.Net.Interop;
 
 internal sealed unsafe class NativeChannel : IMessageChannel, IEventChannel
 {
-    private const int MaximumMessageBytes = 1024 * 1024;
+    // Includes the serialized envelope, matching Channel::MaxMessageBytes.
+    private const int MaximumMessageBytes = 256 * 1024 * 1024;
     private readonly ChannelBinding _binding;
     private readonly F4Forge.Net.Plugins.PluginLifetime _notifications = new();
     private readonly object _transportGate = new();

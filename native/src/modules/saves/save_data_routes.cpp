@@ -36,6 +36,19 @@ DataValue TextList(const std::vector<std::string>& values)
     return list;
 }
 
+std::size_t ReadLimit(const DataValue& arguments)
+{
+    // An unpaged call must never silently return a partial list.
+    if (!arguments.contains("limit")) {
+        return std::numeric_limits<std::size_t>::max();
+    }
+    const auto limit = forms::ReadUnsigned(arguments.at("limit"), "limit", forms::MaxPageSize);
+    if (limit == 0) {
+        throw std::invalid_argument("limit must be positive.");
+    }
+    return static_cast<std::size_t>(limit);
+}
+
 }
 
 SaveDataRoutes::SaveDataRoutes(Channel& channel, SaveDataStore& store, ResolveFormId resolve)
@@ -61,10 +74,20 @@ SaveDataRoutes::SaveDataRoutes(Channel& channel, SaveDataStore& store, ResolveFo
         return DataValue(store_.Remove(pluginId, ReadKey(arguments)));
     });
     routes_.Add("saves.list_keys", [this](const DataValue& arguments) {
-        return TextList(store_.Keys(ReadPluginId(arguments)));
+        std::string after;
+        if (arguments.contains("after")) {
+            after = ReadText(arguments, "after");
+            CheckKey(after);
+        }
+        return TextList(store_.Keys(ReadPluginId(arguments), after, ReadLimit(arguments)));
     });
-    routes_.Add("saves.list_plugins", [this](const DataValue&) {
-        return TextList(store_.PluginIds());
+    routes_.Add("saves.list_plugins", [this](const DataValue& arguments) {
+        std::string after;
+        if (arguments.contains("after")) {
+            after = ReadText(arguments, "after");
+            CheckPluginId(after);
+        }
+        return TextList(store_.PluginIds(after, ReadLimit(arguments)));
     });
     routes_.Add("saves.resolve_form_id", [this](const DataValue& arguments) {
         const auto resolved = resolve_(forms::RequiredFormId(arguments, "formId"));

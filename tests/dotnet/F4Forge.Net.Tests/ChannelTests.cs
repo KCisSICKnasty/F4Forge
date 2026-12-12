@@ -3,6 +3,7 @@ using System.Text.Json;
 using F4Forge.Net.Hosting;
 using F4Forge.Net.Interop;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Serialization;
 
 [assembly: CollectionBehavior(DisableTestParallelization = true)]
 [assembly: System.Runtime.CompilerServices.DisableRuntimeMarshalling]
@@ -11,7 +12,13 @@ namespace F4Forge.Net.Tests;
 
 public sealed partial class ChannelTests : IDisposable
 {
-    private readonly NativeChannel _channel = new(Create());
+    private readonly ChannelBinding _channelBinding = Create();
+    private readonly NativeChannel _channel;
+
+    public ChannelTests()
+    {
+        _channel = new NativeChannel(_channelBinding);
+    }
 
     [LibraryImport("F4Forge.TestTransport", EntryPoint = "TestCreate")]
     private static partial ChannelBinding Create();
@@ -61,9 +68,33 @@ public sealed partial class ChannelTests : IDisposable
     }
 
     [Fact]
-    public void LargeRequestIsRejectedBeforeNativeCall()
+    public void RoundTripExceedsTheFormerOneMiBLimit()
     {
-        Assert.Throws<ArgumentException>(() => _channel.Call<string>("native.echo", new string('x', 1024 * 1024)));
+        var payload = new string('x', 1024 * 1024 + 1);
+        Assert.Equal(payload, _channel.Call<string>("native.echo", payload));
+    }
+
+    [Fact]
+    public void RequestsAndEventsOver256MiBAreRejectedBeforeDispatch()
+    {
+        var channel = new NativeChannel(_channelBinding, new OversizedSerializer());
+        Assert.Throws<ArgumentException>(() => channel.Call<string>("native.echo", null));
+        Assert.Throws<ArgumentException>(() => channel.Publish<object?>("test.event", null));
+    }
+
+    private sealed class OversizedSerializer : IDataSerializer
+    {
+        // Reuse one encoded buffer to avoid building a large object graph or JSON string.
+        private readonly byte[] _buffer = new byte[256 * 1024 * 1024 + 1];
+
+        public string Format => "json";
+
+        public byte[] Serialize<T>(T value) => _buffer;
+
+        public T Deserialize<T>(ReadOnlySpan<byte> data)
+        {
+            throw new InvalidOperationException("An oversized message reached the transport.");
+        }
     }
 
     [Fact]

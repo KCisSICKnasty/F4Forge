@@ -142,7 +142,9 @@ C++: register a handler through `Channel::Add` and call it through `Channel::Cal
 The channel is synchronous, serializes handler execution, and allows nested calls on the same thread.
 Do not wait inside a handler for another thread that accesses the channel. JSON
 buffers are copied during the call; pointers and game objects are not passed through the channel.
-The message size limit is 1 MiB. The channel does not automatically dispatch calls to the game thread.
+Each serialized request, response or event can contain up to 256 MiB including its envelope.
+Read large collections in bounded chunks. Serialization and delivery are synchronous and
+may require several copies of a message. The channel does not automatically dispatch calls to the game thread.
 
 Native modules start before components in the `ComponentPhase::Sdk` phase.
 To add a feature, add a file in `native/src/modules/` with `ComponentRegistration` and a separate
@@ -225,7 +227,15 @@ xmake run F4Forge.Events.Tests
 xmake run F4Forge.Components.Tests
 xmake run F4Forge.Hosting.Tests
 dotnet test tests/dotnet/F4Forge.Net.Tests/F4Forge.Net.Tests.csproj -c Release
+./scripts/test-modules.ps1
+dotnet test tests/dotnet/F4Forge.Testing.Tests/F4Forge.Testing.Tests.csproj -c Release
+dotnet build tests/game/F4Forge.GameTests/F4Forge.GameTests.csproj -c Release
 ```
+
+Run the module script in PowerShell 7. It discovers standalone xmake projects in
+`native/src/tests/`. CI tests the game test runner with a fake host and compiles the
+test plugin. [Running the plugin in Fallout 4](../tests/game/README.md) requires a
+separate installation and test profile.
 
 To create the distributable archive, run:
 

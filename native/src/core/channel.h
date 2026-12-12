@@ -31,7 +31,8 @@ struct ChannelBinding {
 class Channel final {
 public:
     using Handler = std::function<Json(const Json&)>;
-    static constexpr std::uint32_t MaxMessageBytes = 1024 * 1024;
+    // Keep in sync with NativeChannel.MaximumMessageBytes in the managed SDK.
+    static constexpr std::uint32_t MaxMessageBytes = 256 * 1024 * 1024;
 
     explicit Channel(std::shared_ptr<const IDataSerializer> serializer = CreateDataSerializer());
 

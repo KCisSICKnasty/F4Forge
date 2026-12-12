@@ -88,6 +88,28 @@ jobs:
       - name: Run .NET SDK tests
         run: dotnet test tests/dotnet/F4Forge.Net.Tests/F4Forge.Net.Tests.csproj -c Release
 
+      - name: Run standalone native module tests
+        shell: pwsh
+        run: ./scripts/test-modules.ps1
+
+      - name: Unit-test the test runner with a fake game host
+        run: dotnet test tests/dotnet/F4Forge.Testing.Tests/F4Forge.Testing.Tests.csproj -c Release
+
+      - name: Compile the game test plugin without launching Fallout 4
+        run: dotnet build tests/game/F4Forge.GameTests/F4Forge.GameTests.csproj -c Release
+
+      - name: Test the API generator
+        run: dotnet run --project sdk/dotnet/src/F4Forge.GeneratorApi -c Release -- . --self-test
+
+      - name: Verify the API checklist
+        shell: pwsh
+        run: |
+          dotnet run --project sdk/dotnet/src/F4Forge.GeneratorApi -c Release --no-build -- .
+          if ($LASTEXITCODE -ne 0) {
+              exit $LASTEXITCODE
+          }
+          git diff --exit-code -- docs/api.md
+
       - name: Pack the .NET SDK
         if: github.event_name == 'release' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_type == 'tag')
         shell: pwsh

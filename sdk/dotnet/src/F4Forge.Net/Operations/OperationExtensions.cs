@@ -30,6 +30,10 @@ public static class OperationExtensions
         ArgumentNullException.ThrowIfNull(messages);
         ArgumentNullException.ThrowIfNull(operation);
         operation.Validate(messages);
+        if (operation is IChunkedQuery<TResult> chunked)
+        {
+            return chunked.ReadAll(messages);
+        }
         return messages.Call<TResult>(operation.MethodName, operation.Arguments);
     }
 }
