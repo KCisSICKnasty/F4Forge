@@ -1,3 +1,4 @@
+#include "file_lookup.h"
 #include "form_routes.h"
 #include <array>
 
@@ -7,11 +8,7 @@ namespace {
 const FormComponent component("forms.catalog", [](RouteSet& routes) {
     routes.Add("forms.file_indices", [](const DataValue& arguments) {
         World().Require();
-        const auto plugin = arguments.at("plugin").get<std::string>();
-        if (plugin.empty() || plugin.size() > 260 || plugin.find_first_of("/\\\r\n:") != std::string::npos
-            || plugin.find('\0') != std::string::npos) {
-            throw std::invalid_argument("A game plugin filename is required.");
-        }
+        const auto plugin = GameFileName(arguments);
         auto* data = RE::TESDataHandler::GetSingleton();
         if (data == nullptr) {
             throw std::runtime_error("Game data is unavailable.");

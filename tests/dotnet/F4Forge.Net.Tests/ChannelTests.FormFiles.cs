@@ -32,6 +32,7 @@ public sealed partial class ChannelTests
         Assert.Null(_channel.Query(new GetLoadedGameFile(0)));
         Assert.Equal(0U, _channel.Query(new GetFormSource(CreateActor(_channel))).LocalId);
         Assert.Throws<ArgumentException>(() => _channel.Query(new GetGameFile("../invalid.esp")));
+        Assert.Throws<ArgumentException>(() => _channel.Query(new GetGameFile(new string('Ж', 131))));
         Assert.Throws<ArgumentOutOfRangeException>(() => _channel.Query(new GetLoadedGameFile(254)));
         Assert.Throws<ArgumentOutOfRangeException>(() => _channel.Query(new GetLoadedGameFile(4096, true)));
         Assert.Throws<ArgumentOutOfRangeException>(() => _channel.Query(new IsFormIdInUse(0)));

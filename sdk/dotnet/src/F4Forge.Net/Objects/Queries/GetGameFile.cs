@@ -16,7 +16,7 @@ public sealed record GetGameFile(string Plugin) : IQuery<GameFile?>
     public void Validate(IMessageChannel messages)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(Plugin);
-        if (Plugin.Length > 260 || Plugin.IndexOfAny(['/', '\\', '\r', '\n', '\0', ':']) >= 0)
+        if (System.Text.Encoding.UTF8.GetByteCount(Plugin) > 260 || Plugin.IndexOfAny(['/', '\\', '\r', '\n', '\0', ':']) >= 0)
         {
             throw new ArgumentException("A game plugin filename is required.", nameof(Plugin));
         }

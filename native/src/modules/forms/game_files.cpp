@@ -1,3 +1,4 @@
+#include "file_lookup.h"
 #include "form_routes.h"
 
 namespace f4forge::forms {
@@ -32,21 +33,12 @@ DataValue FileInfo(const RE::TESFile* file)
 const FormComponent component("forms.game_files", [](RouteSet& routes) {
     routes.Add("forms.file", [](const DataValue& arguments) {
         auto& data = GameData();
-        const auto plugin = arguments.at("plugin").get<std::string>();
-        if (plugin.empty() || plugin.size() > 260 || plugin.find_first_of("/\\\r\n:") != std::string::npos
-            || plugin.find('\0') != std::string::npos) {
-            throw std::invalid_argument("A game plugin filename is required.");
-        }
+        const auto plugin = GameFileName(arguments);
         return FileInfo(data.LookupModByName(plugin));
     });
     routes.Add("forms.loaded_file", [](const DataValue& arguments) {
         auto& data = GameData();
-        const auto light = arguments.at("light").get<bool>();
-        const auto index = ReadUnsigned(arguments.at("index"), "index", light ? 0xfff : 0xfd);
-        if (light) {
-            return FileInfo(data.LookupLoadedLightModByIndex(static_cast<std::uint16_t>(index)));
-        }
-        return FileInfo(data.LookupLoadedModByIndex(static_cast<std::uint8_t>(index)));
+        return FileInfo(LoadedFile(data, arguments));
     });
     routes.Add("forms.id_in_use", [](const DataValue& arguments) {
         return DataValue(GameData().IsFormIDInuse(RequiredFormId(arguments, "formId")));
