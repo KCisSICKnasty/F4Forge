@@ -33,31 +33,26 @@ and transport tests. The counts below assign every declaration to one owner.
 
 ## Delivery status
 
-The [operation index](forms-and-game-data.md) maps the 36 added SDK operations
-to their native routes. The checklist now has 144 marked declarations and 119
-open declarations. In-game verification remains pending for all eight steps.
+The [operation index](forms-and-game-data.md) maps 44 new queries and 19 new
+commands to their native routes. The checklist covers all 263 declarations.
+This includes existing calls, native helpers and overloads used by a single
+operation. Of the 119 declarations added after the first 144, 48 are covered
+by SDK routes and their helpers. The other 71 are grouped under native APIs
+for archives (21), lifecycle and condition contexts (27), factories and draft
+records (17), and extra data ownership (6). See the
+[native entry points](forms-and-game-data.md#native-operations-that-require-engine-context)
+for caller responsibilities.
 
-| Step | Marked | Open | Next work and acceptance criteria |
+The following integration checks still require Fallout 4.
+
+| Step | Marked | Open | In-game verification |
 | --- | ---: | ---: | --- |
-| 1 | 60 | 49 | Cover remaining predicates, comparisons, type formatting and object-specific queries. Exercise type mismatches, instance overrides and empty registries. Isolate change tracking and record lifecycle callbacks. |
-| 2 | 18 | 13 | Test typed lookup and array overloads against the current signature-based enumeration. Verify mod history semantics. Require a private cursor for file traversal and a rollback path for registration. |
-| 3 | 5 | 4 | Establish sparse map locking and valid phases for description component initialization, copying and clearing. Test fallback names and localized text after reload. |
-| 4 | 24 | 11 | Validate complete keyword batches before edits. Test empty arrays, duplicates and attach-point group indices. Confirm component copy and reset ownership. |
-| 5 | 11 | 13 | Compare the DFOB singleton with manager slots. Exercise typed defaults and concrete factory overrides. Track creation through registration and failed allocation. |
-| 6 | 11 | 11 | Define typed payloads and comparison qualifiers. Verify list copy, removal, destruction and spline and instance-name updates with two distinct owners. |
-| 7 | 6 | 2 | Verify the parameter-struct overload with a real quest or package scope. Demonstrate ownership of a disposable list before clearing it. |
-| 8 | 9 | 16 | Validate created-object reference balancing across transitions. Exercise preview component lifecycle and model queue callbacks with an engine-owned request. |
-| **Total** | **144** | **119** | |
-
-## Engine integration dependencies
-
-- Steps 1 and 2 include load, save, revert, group and chunk callbacks. Their
-  buffers and file cursors belong to the active engine operation. Establish
-  callback lifetime and file ownership before exposing a scoped operation.
-  Reassigning IDs also requires index updates and invalidation of existing wrappers.
-- Steps 3 through 5 distinguish edits to a shared record from changes to an
-  instance. Confirm persistence and rollback on an isolated save. Factories need
-  an owner for an unregistered object and a cleanup path after failed registration.
-- Steps 6 through 8 require live owning records. Do not send native addresses,
-  unmanaged reference counts as ownership tokens, or engine task pointers to plugins.
-  Verify object lifetime across unload and save transitions before enabling edits.
+| 1 | 109 | 0 | Compare live signatures and flags, then check tracking masks and instance overrides after reloading an isolated save. |
+| 2 | 31 | 0 | Compare regular and light indices with the active load order. Traverse a private file and check group and chunk boundaries in engine callbacks. |
+| 3 | 9 | 0 | Check localized names, sparse names and copied descriptions before and after reload. |
+| 4 | 35 | 0 | Check batch edits and attachment group membership on disposable records. |
+| 5 | 24 | 0 | Compare DFOB records with manager slots. Check draft creation, registration and rollback under the owning engine allocator. |
+| 6 | 22 | 0 | Compare two distinct owners, edit a spline and refresh an instance name. Check list copies and non-tail removal on a private list. |
+| 7 | 8 | 0 | Supply a real condition context, then clear a separately owned condition list. |
+| 8 | 25 | 0 | Balance created-object references across transitions and check model preloading with an engine-owned request. |
+| **Total** | **263** | **0** | |
