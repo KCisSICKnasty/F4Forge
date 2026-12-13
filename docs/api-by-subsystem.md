@@ -11,7 +11,7 @@ Update implementation marks in [api.md](api.md). Regenerating that checklist lea
 | --- | ---: | ---: | ---: |
 | [Game state and time](#game-state-and-time) | 19 | 0 | 19 |
 | [Game settings and configuration](#game-settings-and-configuration) | 38 | 1 | 39 |
-| [Player and camera](#player-and-camera) | 1 | 38 | 39 |
+| [Player and camera](#player-and-camera) | 39 | 0 | 39 |
 | [Actors and character appearance](#actors-and-character-appearance) | 18 | 52 | 70 |
 | [Actor values and progression](#actor-values-and-progression) | 11 | 33 | 44 |
 | [Factions, crime and detection](#factions-crime-and-detection) | 15 | 18 | 33 |
@@ -55,7 +55,7 @@ Update implementation marks in [api.md](api.md). Regenerating that checklist lea
 | [Strings and localization](#strings-and-localization) | 0 | 60 | 60 |
 | [Mathematics, geometry and utilities](#mathematics-geometry-and-utilities) | 0 | 131 | 131 |
 | [Allocation and deallocation operators](#allocation-and-deallocation-operators) | 0 | 828 | 828 |
-| **Total** | **293** | **5293** | **5586** |
+| **Total** | **331** | **5255** | **5586** |
 
 ## Game state and time
 
@@ -129,45 +129,47 @@ See [Game state, time and awards](game-state-and-time.md) for SDK operations and
 
 ## Player and camera
 
+See [Player and camera](player-camera.md) for SDK operations and native-only camera buffer calls.
+
 - [x] `RE::Actor::ShouldPivotToFaceCamera` — `virtual bool () const` [Actor.h]
-- [ ] `RE::Main::SetCameraFOV` — `void (float)` [Main.h]
-- [ ] `RE::Main::WorldRootCamera` — `static NiCamera *()` [Main.h]
-- [ ] `RE::PlayerCamera::GetCameraCurrentState` — `BSTSmartPointer<TESCameraState> () const` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::GetCameraPosition` — `bool (NiPoint3 &, bool) const` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::GetSingleton` — `static PlayerCamera *()` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::GetState` — `BSTSmartPointer<TESCameraState> (CameraState) const` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::GetState` — `template: BSTSmartPointer<T> () const` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::PopState` — `TESCameraState *()` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::PushState` — `TESCameraState *(CameraState)` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::QCameraEquals` — `bool (CameraState) const` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::SetState` — `void (TESCameraState *)` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::StartFurnitureMode` — `void (TESObjectREFR *)` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::StartPipboyMode` — `void (bool)` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::StopPipboyMode` — `void ()` [PlayerCamera.h]
-- [ ] `RE::PlayerCamera::ToggleFreeCameraMode` — `void (bool)` [PlayerCamera.h]
-- [ ] `RE::PlayerCharacter::GetDifficultyLevel` — `DifficultyLevel ()` [PlayerCharacter.h]
-- [ ] `RE::PlayerCharacter::GetPlayerHandle` — `static ActorHandle ()` [PlayerCharacter.h]
-- [ ] `RE::PlayerCharacter::GetSingleton` — `static PlayerCharacter *()` [PlayerCharacter.h]
-- [ ] `RE::PlayerCharacter::InitiateSpectator` — `virtual void (Actor *)` [PlayerCharacter.h]
-- [ ] `RE::PlayerCharacter::IsGodMode` — `bool ()` [PlayerCharacter.h]
-- [ ] `RE::PlayerCharacter::IsImmortal` — `bool ()` [PlayerCharacter.h]
-- [ ] `RE::TaskQueueInterface::QueueShow1stPerson` — `void (bool)` [TaskQueueInterface.h]
-- [ ] `RE::TESCamera::SetCameraRoot` — `virtual void (NiNode *)` [TESCamera.h]
-- [ ] `RE::TESCamera::SetEnabled` — `virtual void (bool)` [TESCamera.h]
-- [ ] `RE::TESCamera::Update` — `virtual void ()` [TESCamera.h]
-- [ ] `RE::TESCameraState::Begin` — `virtual void ()` [TESCameraState.h]
-- [ ] `RE::TESCameraState::End` — `virtual void ()` [TESCameraState.h]
-- [ ] `RE::TESCameraState::GetRotation` — `virtual void (NiQuaternion &) const` [TESCameraState.h]
-- [ ] `RE::TESCameraState::GetTranslation` — `virtual void (NiPoint3 &) const` [TESCameraState.h]
-- [ ] `RE::TESCameraState::LoadGame` — `virtual void (BGSLoadFormBuffer *)` [TESCameraState.h]
-- [ ] `RE::TESCameraState::Revert` — `virtual void (BGSLoadFormBuffer *)` [TESCameraState.h]
-- [ ] `RE::TESCameraState::SaveGame` — `virtual void (BGSSaveFormBuffer *)` [TESCameraState.h]
-- [ ] `RE::TESCameraState::Update` — `virtual void (BSTSmartPointer<TESCameraState> &)` [TESCameraState.h]
-- [ ] `RE::ThirdPersonState::GetFreeRotationMode` — `virtual bool () const` [ThirdPersonState.h]
-- [ ] `RE::ThirdPersonState::HandleLookInput` — `virtual void (const NiPoint2 &)` [ThirdPersonState.h]
-- [ ] `RE::ThirdPersonState::ProcessWeaponDrawnChange` — `virtual void (bool)` [ThirdPersonState.h]
-- [ ] `RE::ThirdPersonState::SetFreeRotationMode` — `virtual void (bool, bool)` [ThirdPersonState.h]
-- [ ] `RE::ThirdPersonState::UpdateRotation` — `virtual void ()` [ThirdPersonState.h]
+- [x] `RE::Main::SetCameraFOV` — `void (float)` [Main.h]
+- [x] `RE::Main::WorldRootCamera` — `static NiCamera *()` [Main.h]
+- [x] `RE::PlayerCamera::GetCameraCurrentState` — `BSTSmartPointer<TESCameraState> () const` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::GetCameraPosition` — `bool (NiPoint3 &, bool) const` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::GetSingleton` — `static PlayerCamera *()` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::GetState` — `BSTSmartPointer<TESCameraState> (CameraState) const` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::GetState` — `template: BSTSmartPointer<T> () const` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::PopState` — `TESCameraState *()` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::PushState` — `TESCameraState *(CameraState)` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::QCameraEquals` — `bool (CameraState) const` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::SetState` — `void (TESCameraState *)` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::StartFurnitureMode` — `void (TESObjectREFR *)` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::StartPipboyMode` — `void (bool)` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::StopPipboyMode` — `void ()` [PlayerCamera.h]
+- [x] `RE::PlayerCamera::ToggleFreeCameraMode` — `void (bool)` [PlayerCamera.h]
+- [x] `RE::PlayerCharacter::GetDifficultyLevel` — `DifficultyLevel ()` [PlayerCharacter.h]
+- [x] `RE::PlayerCharacter::GetPlayerHandle` — `static ActorHandle ()` [PlayerCharacter.h]
+- [x] `RE::PlayerCharacter::GetSingleton` — `static PlayerCharacter *()` [PlayerCharacter.h]
+- [x] `RE::PlayerCharacter::InitiateSpectator` — `virtual void (Actor *)` [PlayerCharacter.h]
+- [x] `RE::PlayerCharacter::IsGodMode` — `bool ()` [PlayerCharacter.h]
+- [x] `RE::PlayerCharacter::IsImmortal` — `bool ()` [PlayerCharacter.h]
+- [x] `RE::TaskQueueInterface::QueueShow1stPerson` — `void (bool)` [TaskQueueInterface.h]
+- [x] `RE::TESCamera::SetCameraRoot` — `virtual void (NiNode *)` [TESCamera.h]
+- [x] `RE::TESCamera::SetEnabled` — `virtual void (bool)` [TESCamera.h]
+- [x] `RE::TESCamera::Update` — `virtual void ()` [TESCamera.h]
+- [x] `RE::TESCameraState::Begin` — `virtual void ()` [TESCameraState.h]
+- [x] `RE::TESCameraState::End` — `virtual void ()` [TESCameraState.h]
+- [x] `RE::TESCameraState::GetRotation` — `virtual void (NiQuaternion &) const` [TESCameraState.h]
+- [x] `RE::TESCameraState::GetTranslation` — `virtual void (NiPoint3 &) const` [TESCameraState.h]
+- [x] `RE::TESCameraState::LoadGame` — `virtual void (BGSLoadFormBuffer *)` [TESCameraState.h]
+- [x] `RE::TESCameraState::Revert` — `virtual void (BGSLoadFormBuffer *)` [TESCameraState.h]
+- [x] `RE::TESCameraState::SaveGame` — `virtual void (BGSSaveFormBuffer *)` [TESCameraState.h]
+- [x] `RE::TESCameraState::Update` — `virtual void (BSTSmartPointer<TESCameraState> &)` [TESCameraState.h]
+- [x] `RE::ThirdPersonState::GetFreeRotationMode` — `virtual bool () const` [ThirdPersonState.h]
+- [x] `RE::ThirdPersonState::HandleLookInput` — `virtual void (const NiPoint2 &)` [ThirdPersonState.h]
+- [x] `RE::ThirdPersonState::ProcessWeaponDrawnChange` — `virtual void (bool)` [ThirdPersonState.h]
+- [x] `RE::ThirdPersonState::SetFreeRotationMode` — `virtual void (bool, bool)` [ThirdPersonState.h]
+- [x] `RE::ThirdPersonState::UpdateRotation` — `virtual void ()` [ThirdPersonState.h]
 
 [Back to subsystems](#api-by-subsystem)
 

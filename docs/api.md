@@ -6137,8 +6137,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [x] `ProcessEvent` — `virtual BSEventNotifyControl (const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *)`
 - [x] `QGameDataLoaded` — `static bool ()`
 - [x] `QGameSystemsShouldUpdate` — `static bool ()`
-- [ ] `SetCameraFOV` — `void (float)`
-- [ ] `WorldRootCamera` — `static NiCamera *()`
+- [x] `SetCameraFOV` — `void (float)`
+- [x] `WorldRootCamera` — `static NiCamera *()`
 
 </details>
 
@@ -8288,19 +8288,19 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PlayerCamera.h`](../native/lib/commonlibf4/include/RE/P/PlayerCamera.h)
 
-- [ ] `GetCameraCurrentState` — `BSTSmartPointer<TESCameraState> () const`
-- [ ] `GetCameraPosition` — `bool (NiPoint3 &, bool) const`
-- [ ] `GetSingleton` — `static PlayerCamera *()`
-- [ ] `GetState` — `BSTSmartPointer<TESCameraState> (CameraState) const`
-- [ ] `GetState` — `template: BSTSmartPointer<T> () const`
-- [ ] `PopState` — `TESCameraState *()`
-- [ ] `PushState` — `TESCameraState *(CameraState)`
-- [ ] `QCameraEquals` — `bool (CameraState) const`
-- [ ] `SetState` — `void (TESCameraState *)`
-- [ ] `StartFurnitureMode` — `void (TESObjectREFR *)`
-- [ ] `StartPipboyMode` — `void (bool)`
-- [ ] `StopPipboyMode` — `void ()`
-- [ ] `ToggleFreeCameraMode` — `void (bool)`
+- [x] `GetCameraCurrentState` — `BSTSmartPointer<TESCameraState> () const`
+- [x] `GetCameraPosition` — `bool (NiPoint3 &, bool) const`
+- [x] `GetSingleton` — `static PlayerCamera *()`
+- [x] `GetState` — `BSTSmartPointer<TESCameraState> (CameraState) const`
+- [x] `GetState` — `template: BSTSmartPointer<T> () const`
+- [x] `PopState` — `TESCameraState *()`
+- [x] `PushState` — `TESCameraState *(CameraState)`
+- [x] `QCameraEquals` — `bool (CameraState) const`
+- [x] `SetState` — `void (TESCameraState *)`
+- [x] `StartFurnitureMode` — `void (TESObjectREFR *)`
+- [x] `StartPipboyMode` — `void (bool)`
+- [x] `StopPipboyMode` — `void ()`
+- [x] `ToggleFreeCameraMode` — `void (bool)`
 
 </details>
 
@@ -8313,17 +8313,17 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `ClearAllCrimeGold` — `virtual void (TESFaction *)`
 - [ ] `ClearPrison` — `void ()`
 - [ ] `EnableRadio` — `void (bool)`
-- [ ] `GetDifficultyLevel` — `DifficultyLevel ()`
+- [x] `GetDifficultyLevel` — `DifficultyLevel ()`
 - [ ] `GetNonViolentCrimeGoldValue` — `virtual std::uint32_t (const TESFaction *)`
-- [ ] `GetPlayerHandle` — `static ActorHandle ()`
-- [ ] `GetSingleton` — `static PlayerCharacter *()`
+- [x] `GetPlayerHandle` — `static ActorHandle ()`
+- [x] `GetSingleton` — `static PlayerCharacter *()`
 - [ ] `GetViolentCrimeGoldValue` — `virtual std::uint32_t (const TESFaction *)`
 - [ ] `HandlePositionPlayerRequest` — `bool ()`
 - [ ] `HasLOSToTarget` — `bool (Actor *, bool *)`
-- [ ] `InitiateSpectator` — `virtual void (Actor *)`
-- [ ] `IsGodMode` — `bool ()`
+- [x] `InitiateSpectator` — `virtual void (Actor *)`
+- [x] `IsGodMode` — `bool ()`
 - [ ] `IsHolotapePlaying` — `bool (BGSNote *)`
-- [ ] `IsImmortal` — `bool ()`
+- [x] `IsImmortal` — `bool ()`
 - [ ] `IsLockedOutOfTerminal` — `bool (ObjectRefHandle)`
 - [ ] `IsPipboyLightOn` — `bool ()`
 - [ ] `LockOutOfTerminal` — `void (ObjectRefHandle)`
@@ -9009,9 +9009,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESCamera.h`](../native/lib/commonlibf4/include/RE/T/TESCamera.h)
 
-- [ ] `SetCameraRoot` — `virtual void (NiNode *)`
-- [ ] `SetEnabled` — `virtual void (bool)`
-- [ ] `Update` — `virtual void ()`
+- [x] `SetCameraRoot` — `virtual void (NiNode *)`
+- [x] `SetEnabled` — `virtual void (bool)`
+- [x] `Update` — `virtual void ()`
 
 </details>
 
@@ -9020,14 +9020,14 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESCameraState.h`](../native/lib/commonlibf4/include/RE/T/TESCameraState.h)
 
-- [ ] `Begin` — `virtual void ()`
-- [ ] `End` — `virtual void ()`
-- [ ] `GetRotation` — `virtual void (NiQuaternion &) const`
-- [ ] `GetTranslation` — `virtual void (NiPoint3 &) const`
-- [ ] `LoadGame` — `virtual void (BGSLoadFormBuffer *)`
-- [ ] `Revert` — `virtual void (BGSLoadFormBuffer *)`
-- [ ] `SaveGame` — `virtual void (BGSSaveFormBuffer *)`
-- [ ] `Update` — `virtual void (BSTSmartPointer<TESCameraState> &)`
+- [x] `Begin` — `virtual void ()`
+- [x] `End` — `virtual void ()`
+- [x] `GetRotation` — `virtual void (NiQuaternion &) const`
+- [x] `GetTranslation` — `virtual void (NiPoint3 &) const`
+- [x] `LoadGame` — `virtual void (BGSLoadFormBuffer *)`
+- [x] `Revert` — `virtual void (BGSLoadFormBuffer *)`
+- [x] `SaveGame` — `virtual void (BGSSaveFormBuffer *)`
+- [x] `Update` — `virtual void (BSTSmartPointer<TESCameraState> &)`
 
 </details>
 
@@ -10010,7 +10010,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `GetSingleton` — `static TaskQueueInterface *()`
 - [ ] `QueueClosePipboy` — `void ()`
 - [ ] `QueueRebuildBendableSpline` — `void (TESObjectREFR &, bool, NiAVObject *)`
-- [ ] `QueueShow1stPerson` — `void (bool)`
+- [x] `QueueShow1stPerson` — `void (bool)`
 - [ ] `QueueShowPipboy` — `void (DEFAULT_OBJECT)`
 - [ ] `QueueUpdate3D` — `void (TESObjectREFR *, std::uint32_t)`
 - [ ] `QueueWeaponFire` — `void (TESObjectWEAP *, TESObjectREFR *, BGSEquipIndex, TESAmmo *)`
@@ -10096,11 +10096,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/ThirdPersonState.h`](../native/lib/commonlibf4/include/RE/T/ThirdPersonState.h)
 
-- [ ] `GetFreeRotationMode` — `virtual bool () const`
-- [ ] `HandleLookInput` — `virtual void (const NiPoint2 &)`
-- [ ] `ProcessWeaponDrawnChange` — `virtual void (bool)`
-- [ ] `SetFreeRotationMode` — `virtual void (bool, bool)`
-- [ ] `UpdateRotation` — `virtual void ()`
+- [x] `GetFreeRotationMode` — `virtual bool () const`
+- [x] `HandleLookInput` — `virtual void (const NiPoint2 &)`
+- [x] `ProcessWeaponDrawnChange` — `virtual void (bool)`
+- [x] `SetFreeRotationMode` — `virtual void (bool, bool)`
+- [x] `UpdateRotation` — `virtual void ()`
 
 </details>
 
