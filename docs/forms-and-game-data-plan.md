@@ -31,6 +31,24 @@ and transport tests. The counts below assign every declaration to one owner.
 3. Keep each tested slice in a focused commit. Mark only implemented signatures.
    Record unverified runtime assumptions and the exact prerequisites for open work.
 
+## Delivery status
+
+The [operation index](forms-and-game-data.md) maps the 36 added SDK operations
+to their native routes. The checklist now has 144 marked declarations and 119
+open declarations. In-game verification remains pending for all eight steps.
+
+| Step | Marked | Open | Next work and acceptance criteria |
+| --- | ---: | ---: | --- |
+| 1 | 60 | 49 | Cover remaining predicates, comparisons, type formatting and object-specific queries. Exercise type mismatches, instance overrides and empty registries. Isolate change tracking and record lifecycle callbacks. |
+| 2 | 18 | 13 | Test typed lookup and array overloads against the current signature-based enumeration. Verify mod history semantics. Require a private cursor for file traversal and a rollback path for registration. |
+| 3 | 5 | 4 | Establish sparse map locking and valid phases for description component initialization, copying and clearing. Test fallback names and localized text after reload. |
+| 4 | 24 | 11 | Validate complete keyword batches before edits. Test empty arrays, duplicates and attach-point group indices. Confirm component copy and reset ownership. |
+| 5 | 11 | 13 | Compare the DFOB singleton with manager slots. Exercise typed defaults and concrete factory overrides. Track creation through registration and failed allocation. |
+| 6 | 11 | 11 | Define typed payloads and comparison qualifiers. Verify list copy, removal, destruction and spline and instance-name updates with two distinct owners. |
+| 7 | 6 | 2 | Verify the parameter-struct overload with a real quest or package scope. Demonstrate ownership of a disposable list before clearing it. |
+| 8 | 9 | 16 | Validate created-object reference balancing across transitions. Exercise preview component lifecycle and model queue callbacks with an engine-owned request. |
+| **Total** | **144** | **119** | |
+
 ## Engine integration dependencies
 
 - Steps 1 and 2 include load, save, revert, group and chunk callbacks. Their

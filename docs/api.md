@@ -501,7 +501,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSDefaultObject.h`](../native/lib/commonlibf4/include/RE/B/BGSDefaultObject.h)
 
-- [ ] `GetForm` — `template: T *()`
+- [x] `GetForm` — `template: T *()`
 - [ ] `GetSingleton` — `static BSTArray<BGSDefaultObject *> *()`
 
 </details>
@@ -511,9 +511,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSDefaultObjectManager.h`](../native/lib/commonlibf4/include/RE/B/BGSDefaultObjectManager.h)
 
-- [ ] `GetDefaultObject` — `TESForm *(DEFAULT_OBJECT) const noexcept`
+- [x] `GetDefaultObject` — `TESForm *(DEFAULT_OBJECT) const noexcept`
 - [ ] `GetDefaultObject` — `template: T *(DEFAULT_OBJECT) const`
-- [ ] `GetSingleton` — `static BGSDefaultObjectManager *()`
+- [x] `GetSingleton` — `static BGSDefaultObjectManager *()`
 
 </details>
 
@@ -522,9 +522,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSDynamicPersistenceManager.h`](../native/lib/commonlibf4/include/RE/B/BGSDynamicPersistenceManager.h)
 
-- [ ] `DemoteReference` — `bool (TESObjectREFR *, TESForm *, bool)`
-- [ ] `GetSingleton` — `static BGSDynamicPersistenceManager *()`
-- [ ] `PromoteReference` — `bool (TESObjectREFR *, TESForm *)`
+- [x] `DemoteReference` — `bool (TESObjectREFR *, TESForm *, bool)`
+- [x] `GetSingleton` — `static BGSDynamicPersistenceManager *()`
+- [x] `PromoteReference` — `bool (TESObjectREFR *, TESForm *)`
 
 </details>
 
@@ -642,9 +642,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSKeyword.h`](../native/lib/commonlibf4/include/RE/B/BGSKeyword.h)
 
-- [ ] `GetIndexForTypedKeyword` — `static uint16_t (const BGSKeyword *, KeywordType)`
+- [x] `GetIndexForTypedKeyword` — `static uint16_t (const BGSKeyword *, KeywordType)`
 - [x] `GetTypedKeywordByIndex` — `static BGSKeyword *(KeywordType, std::uint16_t)`
-- [ ] `GetTypedKeywords` — `static auto () -> std::optional<std::span<BSTArray<BGSKeyword *>, std::to_underlying(KeywordType::kTotal)>>`
+- [x] `GetTypedKeywords` — `static auto () -> std::optional<std::span<BSTArray<BGSKeyword *>, std::to_underlying(KeywordType::kTotal)>>`
 
 </details>
 
@@ -653,24 +653,24 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSKeywordForm.h`](../native/lib/commonlibf4/include/RE/B/BGSKeywordForm.h)
 
-- [ ] `AddKeyword` — `void (BGSKeyword *)`
+- [x] `AddKeyword` — `void (BGSKeyword *)`
 - [ ] `AddKeywords` — `bool (const std::vector<BGSKeyword *> &)`
 - [ ] `ClearDataComponent` — `virtual void ()`
-- [ ] `CollectAllKeywords` — `virtual void (BSScrapArray<const BGSKeyword *> &, const TBO_InstanceData *) const`
-- [ ] `ContainsKeywordString` — `bool (std::string_view) const`
+- [x] `CollectAllKeywords` — `virtual void (BSScrapArray<const BGSKeyword *> &, const TBO_InstanceData *) const`
+- [x] `ContainsKeywordString` — `bool (std::string_view) const`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
 - [ ] `CopyKeywords` — `void (const std::vector<BGSKeyword *> &)`
 - [x] `ForEachKeyword` — `void (std::function<BSContainer::ForEachResult (BGSKeyword *)>) const`
-- [ ] `GetDefaultKeyword` — `virtual BGSKeyword *() const`
-- [ ] `GetKeywordAt` — `std::optional<BGSKeyword *> (std::uint32_t) const`
-- [ ] `GetKeywordIndex` — `std::optional<std::uint32_t> (BGSKeyword *) const`
-- [ ] `GetNumKeywords` — `std::uint32_t () const`
+- [x] `GetDefaultKeyword` — `virtual BGSKeyword *() const`
+- [x] `GetKeywordAt` — `std::optional<BGSKeyword *> (std::uint32_t) const`
+- [x] `GetKeywordIndex` — `std::optional<std::uint32_t> (BGSKeyword *) const`
+- [x] `GetNumKeywords` — `std::uint32_t () const`
 - [x] `HasKeyword` — `virtual bool (const BGSKeyword *, const TBO_InstanceData *) const`
-- [ ] `HasKeywordID` — `bool (TESFormID) const`
-- [ ] `HasKeywordString` — `bool (std::string_view) const`
+- [x] `HasKeywordID` — `bool (TESFormID) const`
+- [x] `HasKeywordString` — `bool (std::string_view) const`
 - [ ] `InitComponent` — `virtual void ()`
 - [ ] `InitializeDataComponent` — `virtual void ()`
-- [ ] `RemoveKeyword` — `void (BGSKeyword *)`
+- [x] `RemoveKeyword` — `void (BGSKeyword *)`
 - [ ] `RemoveKeywords` — `bool (const std::vector<BGSKeyword *> &)`
 
 </details>
@@ -680,10 +680,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSListForm.h`](../native/lib/commonlibf4/include/RE/B/BGSListForm.h)
 
-- [ ] `AddScriptAddedForm` — `void (TESForm *)`
+- [x] `AddScriptAddedForm` — `void (TESForm *)`
 - [x] `ContainsItem` — `bool (const TESForm *) const noexcept`
 - [x] `ForEachForm` — `void (std::function<BSContainer::ForEachResult (TESForm *)>) const`
-- [ ] `GetItemIndex` — `std::optional<std::uint32_t> (const TESForm &) const noexcept`
+- [x] `GetItemIndex` — `std::optional<std::uint32_t> (const TESForm &) const noexcept`
 
 </details>
 
@@ -786,10 +786,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSNumericIDIndex.h`](../native/lib/commonlibf4/include/RE/B/BGSNumericIDIndex.h)
 
-- [ ] `GetNumericID` — `std::uint32_t () const`
-- [ ] `IsCreated` — `bool () const noexcept`
-- [ ] `IsDefault` — `bool () const noexcept`
-- [ ] `SetNumericID` — `void (std::uint32_t)`
+- [x] `GetNumericID` — `std::uint32_t () const`
+- [x] `IsCreated` — `bool () const noexcept`
+- [x] `IsDefault` — `bool () const noexcept`
+- [x] `SetNumericID` — `void (std::uint32_t)`
 
 </details>
 
@@ -868,7 +868,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *, TESForm *)`
-- [ ] `GetFormComponentType` — `virtual std::uint32_t () const`
+- [x] `GetFormComponentType` — `virtual std::uint32_t () const`
 - [ ] `InitComponent` — `virtual void ()`
 - [ ] `InitializeDataComponent` — `virtual void ()`
 
@@ -1235,7 +1235,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 - [ ] `CompareForUI` — `virtual bool (const BSExtraData *) const`
 - [ ] `CompareImpl` — `virtual bool (const BSExtraData &) const`
-- [ ] `GetExtraType` — `EXTRA_DATA_TYPE () const noexcept`
+- [x] `GetExtraType` — `EXTRA_DATA_TYPE () const noexcept`
 
 </details>
 
@@ -3821,8 +3821,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 ## [`RE/B/BaseExtraList.h`](../native/lib/commonlibf4/include/RE/B/BaseExtraList.h)
 
 - [ ] `AddExtra` — `void (BSExtraData *)`
-- [ ] `GetByType` — `BSExtraData *(EXTRA_DATA_TYPE) const noexcept`
-- [ ] `HasType` — `bool (EXTRA_DATA_TYPE) const noexcept`
+- [x] `GetByType` — `BSExtraData *(EXTRA_DATA_TYPE) const noexcept`
+- [x] `HasType` — `bool (EXTRA_DATA_TYPE) const noexcept`
 - [ ] `RemoveExtra` — `std::unique_ptr<BSExtraData> (EXTRA_DATA_TYPE)`
 
 </details>
@@ -3835,7 +3835,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *, TESForm *)`
-- [ ] `GetFormComponentType` — `virtual std::uint32_t () const`
+- [x] `GetFormComponentType` — `virtual std::uint32_t () const`
 - [ ] `InitComponent` — `virtual void ()`
 - [ ] `InitializeDataComponent` — `virtual void ()`
 
@@ -4219,7 +4219,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/D/DEFAULT_OBJECT_DATA.h`](../native/lib/commonlibf4/include/RE/D/DEFAULT_OBJECT_DATA.h)
 
-- [ ] `GetDefaultObjectData` — `static std::span<DEFAULT_OBJECT_DATA, 394> ()`
+- [x] `GetDefaultObjectData` — `static std::span<DEFAULT_OBJECT_DATA, 394> ()`
 
 </details>
 
@@ -4401,13 +4401,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `CompareList` — `bool (const ExtraDataList *, ComparisonQualifier)`
 - [ ] `CopyList` — `void (const ExtraDataList *) noexcept`
 - [x] `CreateInstanceData` — `TBO_InstanceData *(TESBoundObject *, bool)`
-- [ ] `GetByType` — `BSExtraData *(EXTRA_DATA_TYPE) const noexcept`
-- [ ] `GetByType` — `template: T *() const noexcept`
+- [x] `GetByType` — `BSExtraData *(EXTRA_DATA_TYPE) const noexcept`
+- [x] `GetByType` — `template: T *() const noexcept`
 - [x] `GetHealthPerc` — `float ()`
 - [ ] `GetLegendaryMod` — `BGSMod::Attachment::Mod *()`
-- [ ] `GetPrimitive` — `BGSPrimitive *()`
-- [ ] `HasType` — `bool (EXTRA_DATA_TYPE) const noexcept`
-- [ ] `HasType` — `template: bool () const noexcept`
+- [x] `GetPrimitive` — `BGSPrimitive *()`
+- [x] `HasType` — `bool (EXTRA_DATA_TYPE) const noexcept`
+- [x] `HasType` — `template: bool () const noexcept`
 - [ ] `IsDamaged` — `bool ()`
 - [ ] `IsFavorite` — `bool ()`
 - [ ] `RemoveExtra` — `std::unique_ptr<BSExtraData> (EXTRA_DATA_TYPE)`
@@ -4427,7 +4427,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/ExtraTextDisplayData.h`](../native/lib/commonlibf4/include/RE/E/ExtraTextDisplayData.h)
 
-- [ ] `GetDisplayName` — `const BSFixedStringCS &(TESBoundObject *)`
+- [x] `GetDisplayName` — `const BSFixedStringCS &(TESBoundObject *)`
 
 </details>
 
@@ -5420,13 +5420,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 ## [`RE/I/IFormFactory.h`](../native/lib/commonlibf4/include/RE/I/IFormFactory.h)
 
 - [ ] `DoCreate` — `virtual TESForm *()`
-- [ ] `GetFormFactories` — `static auto () -> std::span<IFormFactory *, std::to_underlying(ENUM_FORM_ID::kTotal)>`
-- [ ] `GetFormID` — `virtual ENUM_FORM_ID () const`
-- [ ] `GetFormName` — `virtual const char *() const`
-- [ ] `GetObjectCategory` — `virtual OBJECT_CATEGORY_TYPE () const`
-- [ ] `GetObjectName` — `virtual const char *() const`
-- [ ] `GetObjectType` — `virtual OBJECT_TYPE () const`
-- [ ] `GetPropertyBridge` — `virtual BGSMod::Property::BridgeI *() const`
+- [x] `GetFormFactories` — `static auto () -> std::span<IFormFactory *, std::to_underlying(ENUM_FORM_ID::kTotal)>`
+- [x] `GetFormID` — `virtual ENUM_FORM_ID () const`
+- [x] `GetFormName` — `virtual const char *() const`
+- [x] `GetObjectCategory` — `virtual OBJECT_CATEGORY_TYPE () const`
+- [x] `GetObjectName` — `virtual const char *() const`
+- [x] `GetObjectType` — `virtual OBJECT_TYPE () const`
+- [x] `GetPropertyBridge` — `virtual BGSMod::Property::BridgeI *() const`
 
 </details>
 
@@ -5435,8 +5435,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IKeywordFormBase.h`](../native/lib/commonlibf4/include/RE/I/IKeywordFormBase.h)
 
-- [ ] `CollectAllKeywords` — `virtual void (BSScrapArray<const BGSKeyword *> &, const TBO_InstanceData *) const`
-- [ ] `HasKeyword` — `virtual bool (const BGSKeyword *, const TBO_InstanceData *) const`
+- [x] `CollectAllKeywords` — `virtual void (BSScrapArray<const BGSKeyword *> &, const TBO_InstanceData *) const`
+- [x] `HasKeyword` — `virtual bool (const BGSKeyword *, const TBO_InstanceData *) const`
 
 </details>
 
@@ -9064,10 +9064,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 ## [`RE/T/TESCondition.h`](../native/lib/commonlibf4/include/RE/T/TESCondition.h)
 
 - [ ] `ClearAllConditionItems` — `void () const`
-- [ ] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *) const`
-- [ ] `IsTrueForAllButFunction` — `bool (ConditionCheckParams &, SCRIPT_OUTPUT) const`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator()` — `bool (TESObjectREFR *, TESObjectREFR *) const`
+- [x] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *) const`
+- [x] `IsTrueForAllButFunction` — `bool (ConditionCheckParams &, SCRIPT_OUTPUT) const`
+- [x] `operator bool` — `bool () const noexcept`
+- [x] `operator()` — `bool (TESObjectREFR *, TESObjectREFR *) const`
 
 </details>
 
@@ -9076,9 +9076,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESConditionItem.h`](../native/lib/commonlibf4/include/RE/T/TESConditionItem.h)
 
-- [ ] `GetComparisonValue` — `float ()`
+- [x] `GetComparisonValue` — `float ()`
 - [ ] `IsTrue` — `bool (ConditionCheckParams &)`
-- [ ] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *)`
+- [x] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *)`
 
 </details>
 
@@ -9112,19 +9112,19 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `CheckModsLoaded` — `bool (bool)`
 - [ ] `CreateReferenceAtLocation` — `ObjectRefHandle (NEW_REFR_DATA &)`
 - [ ] `GetFormArray` — `template: BSTArray<T *> &() noexcept`
-- [ ] `GetLoadedLightModIndex` — `std::optional<std::uint16_t> (std::string_view)`
-- [ ] `GetLoadedModIndex` — `std::optional<std::uint8_t> (std::string_view)`
-- [ ] `GetModIndex` — `std::optional<std::uint8_t> (std::string_view)`
-- [ ] `GetSingleton` — `static TESDataHandler *()`
-- [ ] `IsFormIDInuse` — `bool (TESFormID)`
-- [ ] `LookupForm` — `TESForm *(TESFormID, std::string_view)`
+- [x] `GetLoadedLightModIndex` — `std::optional<std::uint16_t> (std::string_view)`
+- [x] `GetLoadedModIndex` — `std::optional<std::uint8_t> (std::string_view)`
+- [x] `GetModIndex` — `std::optional<std::uint8_t> (std::string_view)`
+- [x] `GetSingleton` — `static TESDataHandler *()`
+- [x] `IsFormIDInuse` — `bool (TESFormID)`
+- [x] `LookupForm` — `TESForm *(TESFormID, std::string_view)`
 - [ ] `LookupForm` — `template: T *(TESFormID, std::string_view)`
-- [ ] `LookupFormID` — `TESFormID (TESFormID, std::string_view)`
-- [ ] `LookupLoadedLightModByIndex` — `const TESFile *(std::uint16_t)`
-- [ ] `LookupLoadedLightModByName` — `const TESFile *(std::string_view)`
-- [ ] `LookupLoadedModByIndex` — `const TESFile *(std::uint8_t)`
-- [ ] `LookupLoadedModByName` — `const TESFile *(std::string_view)`
-- [ ] `LookupModByName` — `const TESFile *(std::string_view)`
+- [x] `LookupFormID` — `TESFormID (TESFormID, std::string_view)`
+- [x] `LookupLoadedLightModByIndex` — `const TESFile *(std::uint16_t)`
+- [x] `LookupLoadedLightModByName` — `const TESFile *(std::string_view)`
+- [x] `LookupLoadedModByIndex` — `const TESFile *(std::uint8_t)`
+- [x] `LookupLoadedModByName` — `const TESFile *(std::string_view)`
+- [x] `LookupModByName` — `const TESFile *(std::string_view)`
 
 </details>
 
@@ -9144,7 +9144,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
-- [ ] `GetDescription` — `void (BSString &, const TESForm *)`
+- [x] `GetDescription` — `void (BSString &, const TESForm *)`
 - [ ] `InitializeDataComponent` — `virtual void ()`
 
 </details>
@@ -9179,13 +9179,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `CloseTES` — `bool (bool)`
 - [ ] `GetChunkData` — `bool (char *)`
 - [ ] `GetChunkData` — `bool (void *, std::uint32_t)`
-- [ ] `GetCompileIndex` — `std::uint8_t () const noexcept`
-- [ ] `GetFilename` — `std::string_view () const noexcept`
-- [ ] `GetSmallFileCompileIndex` — `std::uint16_t () const noexcept`
+- [x] `GetCompileIndex` — `std::uint8_t () const noexcept`
+- [x] `GetFilename` — `std::string_view () const noexcept`
+- [x] `GetSmallFileCompileIndex` — `std::uint16_t () const noexcept`
 - [ ] `GetTESChunk` — `std::uint32_t ()`
-- [ ] `IsActive` — `bool () const noexcept`
-- [ ] `IsFormInMod` — `bool (TESFormID) const`
-- [ ] `IsLight` — `bool () const noexcept`
+- [x] `IsActive` — `bool () const noexcept`
+- [x] `IsFormInMod` — `bool (TESFormID) const`
+- [x] `IsLight` — `bool () const noexcept`
 - [ ] `NextChunk` — `bool ()`
 - [ ] `NextForm` — `bool (bool)`
 - [ ] `NextGroup` — `bool ()`
@@ -9202,8 +9202,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `Activate` — `virtual bool (TESObjectREFR *, TESObjectREFR *, TESBoundObject *, std::int32_t)`
 - [ ] `AddChange` — `virtual bool (std::uint32_t)`
 - [ ] `AddCompileIndex` — `static void (std::uint32_t &, TESFile *)`
-- [ ] `As` — `template: T *() noexcept`
-- [ ] `As` — `template: const T *() const noexcept`
+- [x] `As` — `template: T *() noexcept`
+- [x] `As` — `template: const T *() const noexcept`
 - [ ] `BelongsInGroup` — `virtual bool (FORM *, bool, bool)`
 - [ ] `CheckSaveGame` — `virtual bool (BGSSaveFormBuffer *) const`
 - [ ] `ClearData` — `virtual void ()`
@@ -9216,75 +9216,75 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `FinishLoadGame` — `virtual void (BGSLoadFormBuffer *)`
 - [ ] `GetAllForms` — `static auto () -> std::pair<BSTHashMap<std::uint32_t, TESForm *> *, std::reference_wrapper<BSReadWriteLock>>`
 - [ ] `GetAllFormsByEditorID` — `static auto () -> std::pair<BSTHashMap<BSFixedString, TESForm *> *, std::reference_wrapper<BSReadWriteLock>>`
-- [ ] `GetDangerous` — `virtual bool () const`
+- [x] `GetDangerous` — `virtual bool () const`
 - [ ] `GetDelete` — `bool ()`
-- [ ] `GetDescriptionOwnerFile` — `virtual TESFile *() const`
+- [x] `GetDescriptionOwnerFile` — `virtual TESFile *() const`
 - [ ] `GetDesirability` — `virtual float (TBO_InstanceData *, const TESForm *) const`
-- [ ] `GetFile` — `TESFile *(std::int32_t) const`
+- [x] `GetFile` — `TESFile *(std::int32_t) const`
 - [ ] `GetFilledSlots` — `virtual std::uint32_t () const`
 - [ ] `GetFilledSlotsImpl` — `virtual std::uint32_t () const`
-- [ ] `GetFormByEditorID` — `static TESForm *(const BSFixedString &)`
+- [x] `GetFormByEditorID` — `static TESForm *(const BSFixedString &)`
 - [ ] `GetFormByEditorID` — `template: T *(const BSFixedString &)`
-- [ ] `GetFormByID` — `static TESForm *(TESFormID)`
-- [ ] `GetFormByID` — `template: T *(TESFormID)`
-- [ ] `GetFormByNumericID` — `static TESForm *(std::uint32_t)`
-- [ ] `GetFormCode` — `static std::uint32_t (ENUM_FORM_ID)`
-- [ ] `GetFormCode` — `std::uint32_t () const`
-- [ ] `GetFormDetailedString` — `virtual void (char *, std::uint32_t) const`
-- [ ] `GetFormEditorID` — `virtual const char *() const`
-- [ ] `GetFormEditorIDLength` — `virtual std::uint32_t () const`
-- [ ] `GetFormEnumString` — `static std::span<FORM_ENUM_STRING, 159> ()`
-- [ ] `GetFormFlags` — `std::uint32_t () const noexcept`
-- [ ] `GetFormID` — `TESFormID () const noexcept`
-- [ ] `GetFormType` — `ENUM_FORM_ID () const noexcept`
+- [x] `GetFormByID` — `static TESForm *(TESFormID)`
+- [x] `GetFormByID` — `template: T *(TESFormID)`
+- [x] `GetFormByNumericID` — `static TESForm *(std::uint32_t)`
+- [x] `GetFormCode` — `static std::uint32_t (ENUM_FORM_ID)`
+- [x] `GetFormCode` — `std::uint32_t () const`
+- [x] `GetFormDetailedString` — `virtual void (char *, std::uint32_t) const`
+- [x] `GetFormEditorID` — `virtual const char *() const`
+- [x] `GetFormEditorIDLength` — `virtual std::uint32_t () const`
+- [x] `GetFormEnumString` — `static std::span<FORM_ENUM_STRING, 159> ()`
+- [x] `GetFormFlags` — `std::uint32_t () const noexcept`
+- [x] `GetFormID` — `TESFormID () const noexcept`
+- [x] `GetFormType` — `ENUM_FORM_ID () const noexcept`
 - [x] `GetFormTypeFromString` — `static ENUM_FORM_ID (const char *)`
-- [ ] `GetFormTypeString` — `const char *() const`
-- [ ] `GetFormTypeString` — `static const char *(ENUM_FORM_ID)`
-- [ ] `GetIgnoredBySandbox` — `virtual bool () const`
-- [ ] `GetKnown` — `virtual bool () const`
-- [ ] `GetLocalFormID` — `TESFormID ()`
-- [ ] `GetMustUpdate` — `virtual bool () const`
+- [x] `GetFormTypeString` — `const char *() const`
+- [x] `GetFormTypeString` — `static const char *(ENUM_FORM_ID)`
+- [x] `GetIgnoredBySandbox` — `virtual bool () const`
+- [x] `GetKnown` — `virtual bool () const`
+- [x] `GetLocalFormID` — `TESFormID ()`
+- [x] `GetMustUpdate` — `virtual bool () const`
 - [ ] `GetObjectTemplate` — `virtual BGSMod::Template::Items *()`
-- [ ] `GetObjectTypeName` — `virtual const char *() const`
-- [ ] `GetObstacle` — `virtual bool () const`
-- [ ] `GetOnLocalMap` — `virtual bool () const`
-- [ ] `GetPlayable` — `virtual bool (const TBO_InstanceData *) const`
-- [ ] `GetPreviewTransform` — `virtual BGSPreviewTransform *()`
+- [x] `GetObjectTypeName` — `virtual const char *() const`
+- [x] `GetObstacle` — `virtual bool () const`
+- [x] `GetOnLocalMap` — `virtual bool () const`
+- [x] `GetPlayable` — `virtual bool (const TBO_InstanceData *) const`
+- [x] `GetPreviewTransform` — `virtual BGSPreviewTransform *()`
 - [ ] `GetRandomAnim` — `virtual bool () const`
 - [ ] `GetRefCount` — `virtual std::uint32_t () const`
-- [ ] `GetRevertFile` — `virtual TESFile *() const`
+- [x] `GetRevertFile` — `virtual TESFile *() const`
 - [ ] `GetSavedFormType` — `virtual ENUM_FORM_ID () const`
 - [ ] `GetSoundTagComponent` — `virtual BGSSoundTagComponent *()`
-- [ ] `GetTextForParsedSubTag` — `virtual const char *(const BSFixedString &) const`
+- [x] `GetTextForParsedSubTag` — `virtual const char *(const BSFixedString &) const`
 - [ ] `InitItemImpl` — `virtual void ()`
 - [ ] `InitLoadGame` — `virtual void (BGSLoadFormBuffer *)`
 - [ ] `InitializeData` — `virtual void ()`
 - [ ] `InitializeDataComponent` — `virtual void ()`
-- [ ] `Is` — `bool (ENUM_FORM_ID) const noexcept`
+- [x] `Is` — `bool (ENUM_FORM_ID) const noexcept`
 - [ ] `Is` — `template: bool () const noexcept`
 - [ ] `Is` — `template: bool (Args...) const noexcept`
-- [ ] `IsActor` — `bool () const noexcept`
-- [ ] `IsAlchemyItem` — `bool () const noexcept`
-- [ ] `IsBoundObject` — `virtual bool () const`
-- [ ] `IsCreated` — `bool () const noexcept`
-- [ ] `IsDeleted` — `bool () noexcept`
-- [ ] `IsDisabled` — `bool () noexcept`
-- [ ] `IsFormTypeChild` — `virtual bool (std::uint8_t)`
-- [ ] `IsHeadingMarker` — `virtual bool () const`
-- [ ] `IsHeadtrackMarker` — `virtual bool () const`
-- [ ] `IsInitialized` — `bool () const noexcept`
-- [ ] `IsMagicItem` — `virtual bool () const`
+- [x] `IsActor` — `bool () const noexcept`
+- [x] `IsAlchemyItem` — `bool () const noexcept`
+- [x] `IsBoundObject` — `virtual bool () const`
+- [x] `IsCreated` — `bool () const noexcept`
+- [x] `IsDeleted` — `bool () noexcept`
+- [x] `IsDisabled` — `bool () noexcept`
+- [x] `IsFormTypeChild` — `virtual bool (std::uint8_t)`
+- [x] `IsHeadingMarker` — `virtual bool () const`
+- [x] `IsHeadtrackMarker` — `virtual bool () const`
+- [x] `IsInitialized` — `bool () const noexcept`
+- [x] `IsMagicItem` — `virtual bool () const`
 - [ ] `IsNot` — `bool (ENUM_FORM_ID) const noexcept`
 - [ ] `IsNot` — `template: bool (Args...) const noexcept`
-- [ ] `IsObject` — `virtual bool () const`
-- [ ] `IsParentForm` — `virtual bool ()`
-- [ ] `IsParentFormTree` — `virtual bool ()`
-- [ ] `IsPlayer` — `bool () const noexcept`
-- [ ] `IsPlayerRef` — `bool () const noexcept`
-- [ ] `IsReference` — `virtual TESObjectREFR *()`
+- [x] `IsObject` — `virtual bool () const`
+- [x] `IsParentForm` — `virtual bool ()`
+- [x] `IsParentFormTree` — `virtual bool ()`
+- [x] `IsPlayer` — `bool () const noexcept`
+- [x] `IsPlayerRef` — `bool () const noexcept`
+- [x] `IsReference` — `virtual TESObjectREFR *()`
 - [ ] `IsReference` — `virtual const TESObjectREFR *() const`
-- [ ] `IsWater` — `virtual bool () const`
-- [ ] `IsWeapon` — `bool () const noexcept`
+- [x] `IsWater` — `virtual bool () const`
+- [x] `IsWeapon` — `bool () const noexcept`
 - [ ] `Load` — `virtual bool (TESFile *)`
 - [ ] `LoadEdit` — `virtual bool (TESFile *)`
 - [ ] `LoadGame` — `virtual void (BGSLoadFormBuffer *)`
@@ -9292,9 +9292,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `LoadPartial` — `virtual bool (TESFile *)`
 - [ ] `LoadPreviewTransform` — `virtual void (TESFile *)`
 - [ ] `LoopingActivate` — `virtual bool (TESObjectREFR *, TESObjectREFR *)`
-- [ ] `QAvailableInGame` — `virtual bool () const`
-- [ ] `QHasCurrents` — `virtual bool () const`
-- [ ] `QIsLODLandObject` — `virtual bool () const`
+- [x] `QAvailableInGame` — `virtual bool () const`
+- [x] `QHasCurrents` — `virtual bool () const`
+- [x] `QIsLODLandObject` — `virtual bool () const`
 - [ ] `RemoveChange` — `virtual void (std::uint32_t)`
 - [ ] `Revert` — `virtual void (BGSLoadFormBuffer *)`
 - [ ] `SaveGame` — `virtual void (BGSSaveFormBuffer *)`
@@ -9305,7 +9305,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `SetFormEditorID` — `virtual bool (const char *)`
 - [ ] `SetFormID` — `virtual void (TESFormID, bool)`
 - [ ] `SetInGameFormFlags` — `void (std::uint16_t, bool)`
-- [ ] `SetOnLocalMap` — `virtual void (bool)`
+- [x] `SetOnLocalMap` — `virtual void (bool)`
 - [ ] `SetTemporary` — `void ()`
 - [ ] `RE::TESForm::FormSortFunc::operator()` — `std::int32_t (const TESForm *, const TESForm *)`
 - [ ] `std::to_string` — `std::string (RE::ENUM_FORM_ID)`
@@ -9327,11 +9327,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESFullName.h`](../native/lib/commonlibf4/include/RE/T/TESFullName.h)
 
-- [ ] `GetFullName` — `static std::string_view (const TESForm &, bool)`
-- [ ] `GetFullName` — `virtual const char *() const`
-- [ ] `GetFullNameLength` — `virtual std::uint32_t () const`
+- [x] `GetFullName` — `static std::string_view (const TESForm &, bool)`
+- [x] `GetFullName` — `virtual const char *() const`
+- [x] `GetFullNameLength` — `virtual std::uint32_t () const`
 - [ ] `GetSparseFullNameMap` — `static auto () -> BSTHashMap<const TESForm *, BGSLocalizedString> &`
-- [ ] `SetFullName` — `static void (TESForm &, std::string_view)`
+- [x] `SetFullName` — `static void (TESForm &, std::string_view)`
 
 </details>
 
@@ -9539,10 +9539,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `DecRef` — `virtual std::uint32_t ()`
 - [ ] `GetWaterType` — `virtual TESWaterForm *() const`
 - [ ] `IncRef` — `virtual std::uint32_t ()`
-- [ ] `IsAutoCalc` — `virtual bool () const`
-- [ ] `IsBoundAnimObject` — `virtual bool ()`
-- [ ] `IsMarker` — `virtual bool ()`
-- [ ] `IsOcclusionMarker` — `virtual bool ()`
+- [x] `IsAutoCalc` — `virtual bool () const`
+- [x] `IsBoundAnimObject` — `virtual bool ()`
+- [x] `IsMarker` — `virtual bool ()`
+- [x] `IsOcclusionMarker` — `virtual bool ()`
 - [ ] `LoadGraphics` — `virtual NiAVObject *(TESObjectREFR *)`
 - [ ] `ReplaceModel` — `virtual bool ()`
 - [ ] `SetAutoCalc` — `virtual void (bool)`
@@ -9617,7 +9617,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `ActivateRef` — `bool (TESObjectREFR *, TESBoundObject *, std::int32_t, bool, bool, bool)`
 - [ ] `AddDynamicIdleCRC` — `virtual void (std::uint32_t)`
 - [x] `AddInventoryItem` — `void (TESBoundObject *, BSTSmartPointer<ExtraDataList>, std::uint32_t, TESObjectREFR *, const INSTANCE_FILTER *, TESObjectREFR *)`
-- [ ] `AddKeyword` — `void (BGSKeyword *)`
+- [x] `AddKeyword` — `void (BGSKeyword *)`
 - [ ] `AddLockChange` — `void ()`
 - [x] `AddObjectToContainer` — `virtual void (TESBoundObject *, BSTSmartPointer<ExtraDataList>, std::int32_t, TESObjectREFR *, ITEM_REMOVE_REASON)`
 - [x] `AddWornItem` — `virtual bool (TESBoundObject *, BSTSmartPointer<ExtraDataList>, std::int32_t, bool, BGSEquipIndex)`
@@ -9747,7 +9747,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `Release3DRelatedData` — `virtual void ()`
 - [x] `RemoveAllObjectsWorn` — `virtual void ()`
 - [x] `RemoveItem` — `virtual ObjectRefHandle (RemoveItemData &)`
-- [ ] `RemoveKeyword` — `void (BGSKeyword *)`
+- [x] `RemoveKeyword` — `void (BGSKeyword *)`
 - [ ] `RemoveWeapon` — `virtual void (const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, bool)`
 - [x] `ResetInventory` — `virtual void (bool)`
 - [ ] `ResumeCurrentDialogue` — `virtual void ()`
