@@ -1,6 +1,11 @@
 #include "form_factory.h"
 
 namespace f4forge::forms {
+
+// Compile all draft operations against the engine types, including those
+// exercised only with an isolated data handler in the standalone tests.
+template class DraftRecord<RE::TESForm, RE::TESDataHandler>;
+
 namespace {
 
 void ValidateType(RE::ENUM_FORM_ID type)
