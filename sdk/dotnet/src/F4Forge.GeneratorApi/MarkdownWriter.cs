@@ -34,18 +34,14 @@ internal static class MarkdownWriter
             document.AppendLine($"<summary><code>{WebUtility.HtmlEncode(headerName)}</code></summary>");
             document.AppendLine();
             document.AppendLine($"## [`{headerName}`]({headerLinkPrefix}{header.Key})");
-            foreach (var scope in header.GroupBy(method => method.Scope))
+            document.AppendLine();
+            var primaryScope = PrimaryScope(headerName);
+            foreach (var method in header)
             {
-                var heading = scope.Key.Length == 0 ? "Global namespace" : $"`{scope.Key}`";
-                document.AppendLine();
-                document.AppendLine($"### {heading}");
-                document.AppendLine();
-                foreach (var method in scope)
-                {
-                    var entry = $"`{method.Name}` — `{method.Signature}`";
-                    var check = checkedMethods.Contains((heading, entry)) ? "x" : " ";
-                    document.AppendLine($"- [{check}] {entry}");
-                }
+                var prefix = method.Scope == primaryScope ? "" : $"{method.Scope}::";
+                var entry = $"`{prefix}{method.Name}` — `{method.Signature}`";
+                var check = checkedMethods.Contains((headerName, entry)) ? "x" : " ";
+                document.AppendLine($"- [{check}] {entry}");
             }
             document.AppendLine();
             document.AppendLine("</details>");
@@ -75,23 +71,53 @@ internal static class MarkdownWriter
         }
     }
 
-    private static HashSet<(string Scope, string Entry)> ReadCheckedMethods(string document)
+    private static string PrimaryScope(string header)
     {
-        var methods = new HashSet<(string Scope, string Entry)>();
-        var scope = "";
-        foreach (var line in document.Split('\n'))
+        return $"RE::{Path.GetFileNameWithoutExtension(header)}";
+    }
+
+    private static HashSet<(string Header, string Entry)> ReadCheckedMethods(string document)
+    {
+        const string headerStart = "## [`";
+        var methods = new HashSet<(string Header, string Entry)>();
+        var header = "";
+        string? previousScope = null;
+        foreach (var rawLine in document.Split('\n'))
         {
-            if (line.TrimEnd() == EventMarkdown.NativeHeading)
+            var line = rawLine.TrimEnd();
+            if (line == EventMarkdown.NativeHeading)
             {
                 break;
             }
+            if (line.StartsWith(headerStart, StringComparison.Ordinal))
+            {
+                var end = line.IndexOf('`', headerStart.Length);
+                if (end < 0)
+                {
+                    throw new InvalidDataException($"Invalid API header: {line}");
+                }
+                header = line[headerStart.Length..end];
+                previousScope = null;
+                continue;
+            }
+
+            // Older checklists named each scope above its methods.
             if (line.StartsWith("### ", StringComparison.Ordinal))
             {
-                scope = line[4..].TrimEnd();
+                line = line[4..];
+            }
+            if (line == "Global namespace" || (line.StartsWith('`') && line.EndsWith('`')))
+            {
+                previousScope = line == "Global namespace" ? "" : line.Trim('`');
             }
             else if (line.StartsWith("- [x] ", StringComparison.OrdinalIgnoreCase))
             {
-                methods.Add((scope, line[6..].TrimEnd()));
+                var entry = line[6..];
+                if (previousScope is not null && previousScope != PrimaryScope(header))
+                {
+                    entry = entry.Insert(1, $"{previousScope}::");
+                }
+                methods.Add((header, entry));
             }
         }
         return methods;

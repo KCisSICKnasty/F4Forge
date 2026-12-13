@@ -87,6 +87,14 @@ Existing operations are organized by purpose:
 | `Objects/Queries` (keywords, object mods, lists) | `GetKeywords`, `HasKeyword`, `DescribeObjectMod`, `GetObjectModsForLooseMod`, `FormListContains` | — |
 | `Objects/Queries` (paged, run with `QueryPage`) | `FormsByType<TForm>`, `GetFormListEntries<TForm>` | — |
 | `Actors` | `GetActorValue` | `SetActorBaseValue` |
+| `Actors` ([identity and state](actor-state.md)) | `GetActorLevel`, `GetActorSex`, `GetActorBaseNpc`, `IsActorInCombat`, `IsActorSneaking` and 23 other queries | — |
+| `Actors` ([position, sight and appearance](actor-spatial.md)) | 13 queries including `GetActorEyeVector`, `IsActorAtPoint` and `GetActorMount` | 7 commands including `SetActorPosition`, `SetActorHeading` and `SetActorAlpha` |
+| `Actors` ([perks, values and magic](actor-progression.md)) | 6 queries including `GetActorPerkEntries`, `CanActorUseIdle` and `CheckActorCast` | 7 commands including `AddActorPerk`, `RewardActorExperience` and `ModifyActorSpecial` |
+| `Actors` ([factions, crime and perception](actor-social.md)) | 8 queries including `IsActorInFaction`, `GetActorCrimeGold` and `DoActorsShareCombatGroup` | 9 commands including `PayActorFine`, `ForceActorDetection` and `CalculateActorDetection` |
+| `Actors` ([inventory and equipment](actor-items.md)) | 4 queries including `GetActorEquippedItem` and `HasActorObjects` | 15 commands including `DropActorItems`, `DrinkActorPotion` and `ResetActor3DWithOptions` |
+| `Actors` ([dialogue, packages and interaction](actor-dialogue.md)) | `GetActorResponse`, `GetActorSpeakingArchetype`, `IsActorSpeakingDone` | 19 commands including `StartActorDialogue`, `StartActorFlee` and `PerformActorAction` |
+| `Actors` ([combat and life cycle](actor-combat.md)) | `DoesActorUseAttackPercents`, `GetActorPowerAttackPercent`, `GetActorLifeState` | 9 commands including `StopActorCombat`, `SetActorLifeState` and `ResurrectActor` |
+| `Actors` ([movement and physics](actor-movement.md)) | 5 queries including `GetActorCollisionFilter` and `GetActorClosestBone` | 8 commands including `ModifyActorMovementData`, `UpdateActor3DPosition` and `UpdateActorAlpha` |
 | `Actors` (equipment, via `InventoryItemInstance`) | — | `EquipItem`, `UnequipItem`, `DropItem`, `ResetActor3D` |
 | `Inventory` (stacks, via `InventoryItemInstance`) | `GetInventoryItems`, `GetInventoryItem` | `RemoveInventoryItem`, `SetItemDisplayName` |
 | `Inventory` (object mods on stacks) | `CanAttachObjectMod` | `AttachObjectMod`, `RemoveObjectMod`; `AddItem` accepts optional `Mods` |

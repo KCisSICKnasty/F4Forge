@@ -373,15 +373,25 @@ function Get-NativeCoverage($Coverage) {
     if (-not (Test-Path -LiteralPath $apiDocument)) {
         return $null
     }
-    # docs/api.md lists functions under '### `RE::Type`' headings; '- [x]' marks implemented ones.
+    # Only methods of RE::<header stem> omit their scope in the checklist.
     $implemented = New-Object System.Collections.Generic.List[string]
-    $type = $null
+    $scopePrefix = $null
     foreach ($line in Get-Content -LiteralPath $apiDocument) {
-        if ($line -match '^### `(.+)`') {
-            $type = $Matches[1]
+        if ($line -eq '## CommonLibF4 event candidates') {
+            break
         }
-        elseif ($null -ne $type -and $line -match '^- \[x\] `([^`]+)`') {
-            $implemented.Add("$type::$($Matches[1])")
+        if ($line -match '^## \[`RE/([^`]+)`\]') {
+            $scopePrefix = 'RE::' + [IO.Path]::GetFileNameWithoutExtension($Matches[1]) + '::'
+        }
+        elseif ($null -ne $scopePrefix -and $line -match '^- \[x\] `([^`]+)`') {
+            $name = $Matches[1]
+            if ($name.StartsWith('::')) {
+                $name = $name.Substring(2)
+            }
+            elseif (-not $name.Contains('::')) {
+                $name = $scopePrefix + $name
+            }
+            $implemented.Add($name)
         }
     }
     $covered = @()

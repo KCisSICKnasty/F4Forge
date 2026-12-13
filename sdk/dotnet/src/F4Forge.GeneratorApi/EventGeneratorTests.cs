@@ -42,7 +42,7 @@ internal static class EventGeneratorTests
         MarkdownWriter.Write(methods, output, "../headers/", events);
         var original = File.ReadAllText(output);
         Require(original.Contains("<summary><code>RE/EventFixture.h</code></summary>\n\n## ", StringComparison.Ordinal)
-            && original.Contains("### `RE::Host`\n\n- [ ]", StringComparison.Ordinal),
+            && original.Contains("](../headers/EventFixture.h)\n\n- [ ]", StringComparison.Ordinal),
             "Methods must be visible as soon as the header is expanded.");
         Require(original.Contains($"<summary>Candidates ({nativeEvents.Count})</summary>\n\n- [ ]", StringComparison.Ordinal)
             && original.Contains($"<summary>Event contracts ({sdkEvents.Count})</summary>\n\n|", StringComparison.Ordinal),
@@ -55,8 +55,8 @@ internal static class EventGeneratorTests
         var uncheckedEvent = $"- [ ] `{menu.Name}`";
         var checkedEvent = $"- [x] `{menu.Name}`";
         Require(original.Contains(uncheckedEvent, StringComparison.Ordinal), "The event checklist entry is missing.");
-        const string uncheckedMethod = "- [ ] `Access`";
-        const string checkedMethod = "- [x] `Access`";
+        const string uncheckedMethod = "- [ ] `RE::Host::Access`";
+        const string checkedMethod = "- [x] `RE::Host::Access`";
         var marked = original.Replace(uncheckedEvent, checkedEvent, StringComparison.Ordinal)
             .Replace(uncheckedMethod, checkedMethod, StringComparison.Ordinal);
         var expanded = string.Join('\n', marked.Split('\n')

@@ -26,21 +26,54 @@ internal static class GeneratorTests
         var output = Path.Combine(root, "build/api/self-test/api.md");
         MarkdownWriter.Write(methods, output, "../headers/");
         var original = File.ReadAllText(output);
-        Require(original.Contains("## [`RE/ApiFixture.h`](../headers/ApiFixture.h)", StringComparison.Ordinal),
-            "The report must link to the declaration header.");
+        const string heading = "## [`RE/ApiFixture.h`](../headers/ApiFixture.h)";
+        Require(original.Contains(heading + "\n\n- [ ]", StringComparison.Ordinal)
+            && !original.Contains("\n### ", StringComparison.Ordinal)
+            && !original.Contains("\n`RE::", StringComparison.Ordinal),
+            "The linked header must be followed by one uninterrupted method list.");
         var timestamp = File.GetLastWriteTimeUtc(output);
         MarkdownWriter.Write(methods, output, "../headers/");
         Require(File.ReadAllText(output) == original && File.GetLastWriteTimeUtc(output) == timestamp,
             "Unchanged input must not rewrite the Markdown file.");
 
-        const string uncheckedMethod = "- [ ] `Overload` — `int (int) const`";
-        const string checkedMethod = "- [x] `Overload` — `int (int) const`";
-        File.WriteAllText(output, original.Replace(uncheckedMethod, checkedMethod, StringComparison.Ordinal));
+        const string uncheckedMethod = "- [ ] `RE::Example::Overload` — `int (int) const`";
+        const string checkedMethod = "- [x] `RE::Example::Overload` — `int (int) const`";
+        var marked = original.Replace(uncheckedMethod, checkedMethod, StringComparison.Ordinal);
+        foreach (var label in new[] { "### `RE::Example`", "`RE::Example`" })
+        {
+            File.WriteAllText(output, $"{heading}\n\n{label}\n\n- [x] `Overload` — `int (int) const`\n");
+            MarkdownWriter.Write(methods, output, "../headers/");
+            Require(File.ReadAllText(output) == marked, "Removing scope labels must preserve checked overloads.");
+        }
         MarkdownWriter.Write(methods, output, "../headers/");
-        Require(File.ReadAllText(output).Contains(checkedMethod, StringComparison.Ordinal),
+        Require(File.ReadAllText(output) == marked && marked.Contains(checkedMethod, StringComparison.Ordinal),
             "Regenerating must preserve a checked overload.");
         File.WriteAllText(output, original);
+        CheckSharedHeader(root);
         Console.WriteLine("API generator tests passed.");
+    }
+
+    private static void CheckSharedHeader(string root)
+    {
+        var output = Path.Combine(root, "build/api/self-test/shared.md");
+        ApiMethod[] methods =
+        [
+            new("A/Actor.h", "RE::Actor", "Read", "int ()"),
+            new("A/Actor.h", "RE::Actor::State", "Read", "int ()"),
+            new("B/Book.h", "RE::Book", "Read", "int ()")
+        ];
+        File.WriteAllText(output, """
+            ## [`RE/A/Actor.h`](Actor.h)
+
+            `RE::Actor::State`
+
+            - [x] `Read` — `int ()`
+            """);
+        MarkdownWriter.Write(methods, output, "../headers/");
+        MarkdownWriter.Write(methods, output, "../headers/");
+        var entries = File.ReadLines(output).Where(line => line.StartsWith("- [", StringComparison.Ordinal));
+        Require(entries.SequenceEqual(["- [ ] `Read` — `int ()`", "- [x] `RE::Actor::State::Read` — `int ()`",
+            "- [ ] `Read` — `int ()`"]), "A check must stay with the correct header and declaring type.");
     }
 
     private static void Require(bool condition, string message)

@@ -1,0 +1,14 @@
+using F4Forge.Net.Objects;
+using F4Forge.Net.Operations;
+
+namespace F4Forge.Net.Actors.Queries;
+
+/// <summary>Resolves the current ammunition definition for a slot.</summary>
+/// <param name="Actor">The target actor.</param>
+/// <param name="EquipIndex">The engine slot key, independent of the stack index.</param>
+public sealed record GetActorCurrentAmmo(Actor Actor, uint EquipIndex)
+    : ActorSlotQuery<FormSnapshot?>(Actor, EquipIndex), IFormQuery<Ammo>
+{
+    /// <inheritdoc />
+    public override string MethodName => "actors.get_current_ammo";
+}

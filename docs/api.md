@@ -15,8 +15,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/AIFormulas.h`](../native/lib/commonlibf4/include/RE/A/AIFormulas.h)
 
-### `RE::AIFormulas`
-
 - [ ] `ComputePickpocketSuccess` — `std::uint32_t (float, float, std::int32_t, float, Actor *, Actor *, TESForm *, bool)`
 - [ ] `GetBarterValue` — `float (float, float, bool, TESObjectREFR *)`
 
@@ -26,8 +24,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/AIProcess.h</code></summary>
 
 ## [`RE/A/AIProcess.h`](../native/lib/commonlibf4/include/RE/A/AIProcess.h)
-
-### `RE::AIProcess`
 
 - [ ] `AddToProcedureIndexRunning` — `void (Actor *, std::int32_t)`
 - [ ] `ComputeLastTimeProcessed` — `void ()`
@@ -56,8 +52,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/AITimer.h`](../native/lib/commonlibf4/include/RE/A/AITimer.h)
 
-### `RE::AITimer`
-
 - [ ] `fTimer` — `static float ()`
 
 </details>
@@ -67,8 +61,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/ActiveEffect.h`](../native/lib/commonlibf4/include/RE/A/ActiveEffect.h)
 
-### `RE::ActiveEffect`
-
 - [ ] `CheckDisplacementSpellOnTarget` — `bool ()`
 
 </details>
@@ -77,8 +69,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ActiveEffectReferenceEffectController.h</code></summary>
 
 ## [`RE/A/ActiveEffectReferenceEffectController.h`](../native/lib/commonlibf4/include/RE/A/ActiveEffectReferenceEffectController.h)
-
-### `RE::ActiveEffectReferenceEffectController`
 
 - [ ] `EffectShouldFaceTarget` — `virtual bool ()`
 - [ ] `GetAllowNo3D` — `virtual bool ()`
@@ -109,170 +99,168 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/Actor.h`](../native/lib/commonlibf4/include/RE/A/Actor.h)
 
-### `RE::Actor`
-
-- [ ] `AddPerk` — `void (BGSPerk *, std::uint8_t)`
-- [ ] `ApplyPerksFromBase` — `virtual void ()`
-- [ ] `AttachArrow` — `virtual void (const BSTSmartPointer<BipedAnim> &, BGSEquipIndex)`
-- [ ] `CalculateCachedOwnerIsInCombatantFaction` — `virtual bool () const`
-- [ ] `CalculateCachedOwnerIsNPC` — `virtual bool () const`
-- [ ] `CalculateCachedOwnerIsUndead` — `virtual bool () const`
-- [ ] `CalculateDetectionFormula` — `void (Actor *, DetectionData *)`
-- [ ] `CalculateLOSLocation` — `virtual NiPoint3 (ACTOR_LOS_LOCATION) const`
-- [ ] `CanUseIdle` — `bool (TESIdleForm *) const`
-- [ ] `CheckCast` — `virtual bool (MagicItem *, bool, MagicSystem::CannotCastReason *)`
-- [ ] `CheckClampDamageModifier` — `virtual float (ActorValueInfo &, float)`
-- [ ] `CheckTempModifiers` — `virtual void ()`
-- [ ] `CheckValidTarget` — `virtual bool (TESObjectREFR &) const`
-- [ ] `ClearAttackStates` — `void ()`
+- [x] `AddPerk` — `void (BGSPerk *, std::uint8_t)`
+- [x] `ApplyPerksFromBase` — `virtual void ()`
+- [x] `AttachArrow` — `virtual void (const BSTSmartPointer<BipedAnim> &, BGSEquipIndex)`
+- [x] `CalculateCachedOwnerIsInCombatantFaction` — `virtual bool () const`
+- [x] `CalculateCachedOwnerIsNPC` — `virtual bool () const`
+- [x] `CalculateCachedOwnerIsUndead` — `virtual bool () const`
+- [x] `CalculateDetectionFormula` — `void (Actor *, DetectionData *)`
+- [x] `CalculateLOSLocation` — `virtual NiPoint3 (ACTOR_LOS_LOCATION) const`
+- [x] `CanUseIdle` — `bool (TESIdleForm *) const`
+- [x] `CheckCast` — `virtual bool (MagicItem *, bool, MagicSystem::CannotCastReason *)`
+- [x] `CheckClampDamageModifier` — `virtual float (ActorValueInfo &, float)`
+- [x] `CheckTempModifiers` — `virtual void ()`
+- [x] `CheckValidTarget` — `virtual bool (TESObjectREFR &) const`
+- [x] `ClearAttackStates` — `void ()`
 - [ ] `ComputeMotionFeedbackSpeedAndDirection` — `virtual bool (const ActorMotionFeedbackData &, float, ActorMotionFeedbackOutput &)`
 - [ ] `CreateActorMover` — `virtual void ()`
 - [ ] `CreateMovementController` — `virtual void ()`
 - [ ] `DestroyActorMover` — `virtual void ()`
-- [ ] `DetachArrow` — `virtual void (const BSTSmartPointer<BipedAnim> &, BGSEquipIndex)`
+- [x] `DetachArrow` — `virtual void (const BSTSmartPointer<BipedAnim> &, BGSEquipIndex)`
 - [ ] `DoHitMe` — `void (const HitData *)`
-- [ ] `DoReparentWeapon` — `virtual void (const TESObjectWEAP *, BGSEquipIndex, bool)`
-- [ ] `DrawWeaponMagicHands` — `virtual void (bool)`
-- [ ] `DrinkPotion` — `virtual bool (AlchemyItem *, std::uint32_t)`
+- [x] `DoReparentWeapon` — `virtual void (const TESObjectWEAP *, BGSEquipIndex, bool)`
+- [x] `DrawWeaponMagicHands` — `virtual void (bool)`
+- [x] `DrinkPotion` — `virtual bool (AlchemyItem *, std::uint32_t)`
 - [x] `DropObject` — `virtual ObjectRefHandle (const BGSObjectInstance &, BSTSmallArray<std::uint32_t, 4> *, std::int32_t, const NiPoint3 *, const NiPoint3 *)`
-- [ ] `EndDialogue` — `virtual void ()`
-- [ ] `EndInterruptPackage` — `void (bool)`
-- [ ] `ExitCover` — `void ()`
-- [ ] `ForEachPerkEntry` — `virtual void (std::uint8_t, PerkEntryVisitor &) const`
-- [ ] `ForceDetect` — `void (Actor *, bool, float)`
-- [ ] `Get3DUpdateFlag` — `virtual bool (RESET_3D_FLAGS) const`
-- [ ] `GetAcrobatics` — `virtual float () const`
-- [ ] `GetAimVector` — `void (NiPoint3 &)`
-- [ ] `GetAlpha` — `virtual float ()`
-- [ ] `GetAnimationCanBeInterpolated` — `virtual bool () const`
-- [ ] `GetBodyPartData` — `BGSBodyPartData *()`
-- [ ] `GetCannibal` — `virtual bool ()`
-- [ ] `GetClosestBone` — `NiAVObject *(NiPoint3, NiPoint3)`
-- [ ] `GetCollisionFilter` — `CFilter ()`
-- [ ] `GetCombatGroup` — `virtual CombatGroup *() const`
-- [ ] `GetCombatStyle` — `TESCombatStyle *()`
-- [ ] `GetCrimeGoldValue` — `virtual std::uint32_t (const TESFaction *) const`
-- [ ] `GetCrimeTrackingFaction` — `TESFaction *()`
-- [ ] `GetCurrentAmmo` — `TESAmmo *(BGSEquipIndex) const`
-- [ ] `GetCurrentCollisionGroup` — `std::uint32_t ()`
-- [ ] `GetCurrentEyeLevel` — `virtual float () const`
-- [ ] `GetCurrentFireLocation` — `bool (BGSEquipIndex, NiPoint3 &)`
-- [ ] `GetDesiredSpeed` — `float ()`
-- [ ] `GetEquippedItem` — `BGSObjectInstance *(BGSObjectInstance *, BGSEquipIndex)`
-- [ ] `GetEyeAngles` — `virtual void (float &, float &) const`
-- [ ] `GetEyeHeading` — `virtual float () const`
-- [ ] `GetEyeVector` — `virtual void (NiPoint3 &, NiPoint3 &, bool) const`
-- [ ] `GetGhost` — `bool ()`
-- [ ] `GetHeading` — `virtual float () const`
-- [ ] `GetHostileToActor` — `bool (Actor *)`
-- [ ] `GetLevel` — `std::int16_t ()`
-- [ ] `GetMobilityCrippled` — `std::uint8_t ()`
-- [ ] `GetMountHandle` — `ActorHandle ()`
-- [ ] `GetNPC` — `TESNPC *() const noexcept`
-- [ ] `GetPerkRank` — `std::uint8_t (BGSPerk *)`
-- [ ] `GetPowerAttackPercent` — `virtual std::uint8_t (POWER_ATTACK_TYPE)`
-- [ ] `GetResponseString` — `virtual const BSFixedString &() const`
-- [ ] `GetSex` — `SEX ()`
-- [ ] `GetSpeakingAnimArchType` — `virtual BGSKeyword *()`
-- [ ] `GetUsesAttackPercents` — `virtual bool ()`
-- [ ] `GetVampireFeed` — `virtual bool ()`
-- [ ] `GoToPrison` — `virtual void (TESFaction *, bool, bool)`
+- [x] `EndDialogue` — `virtual void ()`
+- [x] `EndInterruptPackage` — `void (bool)`
+- [x] `ExitCover` — `void ()`
+- [x] `ForEachPerkEntry` — `virtual void (std::uint8_t, PerkEntryVisitor &) const`
+- [x] `ForceDetect` — `void (Actor *, bool, float)`
+- [x] `Get3DUpdateFlag` — `virtual bool (RESET_3D_FLAGS) const`
+- [x] `GetAcrobatics` — `virtual float () const`
+- [x] `GetAimVector` — `void (NiPoint3 &)`
+- [x] `GetAlpha` — `virtual float ()`
+- [x] `GetAnimationCanBeInterpolated` — `virtual bool () const`
+- [x] `GetBodyPartData` — `BGSBodyPartData *()`
+- [x] `GetCannibal` — `virtual bool ()`
+- [x] `GetClosestBone` — `NiAVObject *(NiPoint3, NiPoint3)`
+- [x] `GetCollisionFilter` — `CFilter ()`
+- [x] `GetCombatGroup` — `virtual CombatGroup *() const`
+- [x] `GetCombatStyle` — `TESCombatStyle *()`
+- [x] `GetCrimeGoldValue` — `virtual std::uint32_t (const TESFaction *) const`
+- [x] `GetCrimeTrackingFaction` — `TESFaction *()`
+- [x] `GetCurrentAmmo` — `TESAmmo *(BGSEquipIndex) const`
+- [x] `GetCurrentCollisionGroup` — `std::uint32_t ()`
+- [x] `GetCurrentEyeLevel` — `virtual float () const`
+- [x] `GetCurrentFireLocation` — `bool (BGSEquipIndex, NiPoint3 &)`
+- [x] `GetDesiredSpeed` — `float ()`
+- [x] `GetEquippedItem` — `BGSObjectInstance *(BGSObjectInstance *, BGSEquipIndex)`
+- [x] `GetEyeAngles` — `virtual void (float &, float &) const`
+- [x] `GetEyeHeading` — `virtual float () const`
+- [x] `GetEyeVector` — `virtual void (NiPoint3 &, NiPoint3 &, bool) const`
+- [x] `GetGhost` — `bool ()`
+- [x] `GetHeading` — `virtual float () const`
+- [x] `GetHostileToActor` — `bool (Actor *)`
+- [x] `GetLevel` — `std::int16_t ()`
+- [x] `GetMobilityCrippled` — `std::uint8_t ()`
+- [x] `GetMountHandle` — `ActorHandle ()`
+- [x] `GetNPC` — `TESNPC *() const noexcept`
+- [x] `GetPerkRank` — `std::uint8_t (BGSPerk *)`
+- [x] `GetPowerAttackPercent` — `virtual std::uint8_t (POWER_ATTACK_TYPE)`
+- [x] `GetResponseString` — `virtual const BSFixedString &() const`
+- [x] `GetSex` — `SEX ()`
+- [x] `GetSpeakingAnimArchType` — `virtual BGSKeyword *()`
+- [x] `GetUsesAttackPercents` — `virtual bool ()`
+- [x] `GetVampireFeed` — `virtual bool ()`
+- [x] `GoToPrison` — `virtual void (TESFaction *, bool, bool)`
 - [ ] `HandleDefaultAnimationSwitch` — `void ()`
-- [ ] `HandleHealthDamage` — `virtual void (Actor *, float)`
+- [x] `HandleHealthDamage` — `virtual void (Actor *, float)`
 - [ ] `HandleItemEquip` — `void (bool)`
-- [ ] `HasBeenAttacked` — `virtual bool ()`
-- [ ] `HasObjects` — `bool (TESBoundObject *, PACKAGE_OBJECT_TYPE, std::int32_t, std::uint32_t, PACKAGE_OBJECT_TYPE &)`
-- [ ] `HasPerkEntries` — `virtual bool (std::uint8_t) const`
-- [ ] `InitiateCannibalPackage` — `virtual void (Actor *)`
-- [ ] `InitiateDialogue` — `virtual bool (Actor *, PackageLocation *, PackageLocation *)`
-- [ ] `InitiateDoNothingPackage` — `void ()`
-- [ ] `InitiateFlee` — `virtual void (TESObjectREFR *, bool, bool, bool, TESObjectCELL *, TESObjectREFR *, float, float)`
-- [ ] `InitiateGetUpPackage` — `virtual void ()`
-- [ ] `InitiateVampireFeedPackage` — `virtual void (Actor *, TESObjectREFR *)`
-- [ ] `IsAtPoint` — `virtual bool (const NiPoint3 &, float, bool, bool)`
-- [ ] `IsCrippled` — `bool ()`
-- [ ] `IsFollowing` — `bool ()`
-- [ ] `IsInCombat` — `virtual bool () const`
-- [ ] `IsInFaction` — `virtual bool (const TESFaction *) const`
-- [ ] `IsJumping` — `bool ()`
-- [ ] `IsPathValid` — `bool ()`
-- [ ] `IsPathing` — `bool ()`
-- [ ] `IsPathingComplete` — `bool ()`
-- [ ] `IsPowerAttackCoolingDown` — `virtual bool () const`
-- [ ] `IsQuadruped` — `bool ()`
-- [ ] `IsSneaking` — `bool ()`
-- [ ] `IsVisible` — `bool () const`
+- [x] `HasBeenAttacked` — `virtual bool ()`
+- [x] `HasObjects` — `bool (TESBoundObject *, PACKAGE_OBJECT_TYPE, std::int32_t, std::uint32_t, PACKAGE_OBJECT_TYPE &)`
+- [x] `HasPerkEntries` — `virtual bool (std::uint8_t) const`
+- [x] `InitiateCannibalPackage` — `virtual void (Actor *)`
+- [x] `InitiateDialogue` — `virtual bool (Actor *, PackageLocation *, PackageLocation *)`
+- [x] `InitiateDoNothingPackage` — `void ()`
+- [x] `InitiateFlee` — `virtual void (TESObjectREFR *, bool, bool, bool, TESObjectCELL *, TESObjectREFR *, float, float)`
+- [x] `InitiateGetUpPackage` — `virtual void ()`
+- [x] `InitiateVampireFeedPackage` — `virtual void (Actor *, TESObjectREFR *)`
+- [x] `IsAtPoint` — `virtual bool (const NiPoint3 &, float, bool, bool)`
+- [x] `IsCrippled` — `bool ()`
+- [x] `IsFollowing` — `bool ()`
+- [x] `IsInCombat` — `virtual bool () const`
+- [x] `IsInFaction` — `virtual bool (const TESFaction *) const`
+- [x] `IsJumping` — `bool ()`
+- [x] `IsPathValid` — `bool ()`
+- [x] `IsPathing` — `bool ()`
+- [x] `IsPathingComplete` — `bool ()`
+- [x] `IsPowerAttackCoolingDown` — `virtual bool () const`
+- [x] `IsQuadruped` — `bool ()`
+- [x] `IsSneaking` — `bool ()`
+- [x] `IsVisible` — `bool () const`
 - [ ] `KillDying` — `virtual void ()`
-- [ ] `KillImpl` — `virtual void (Actor *, float, bool, bool)`
-- [ ] `ModCrimeGoldValue` — `virtual std::uint32_t (TESFaction *, bool, std::int32_t)`
-- [ ] `ModifyMovementData` — `virtual void (float, NiPoint3 &, NiPoint3 &)`
+- [x] `KillImpl` — `virtual void (Actor *, float, bool, bool)`
+- [x] `ModCrimeGoldValue` — `virtual std::uint32_t (TESFaction *, bool, std::int32_t)`
+- [x] `ModifyMovementData` — `virtual void (float, NiPoint3 &, NiPoint3 &)`
 - [ ] `Move` — `bhkCharacterController *(float, NiPoint3, bool)`
-- [ ] `PayFine` — `virtual void (TESFaction *, bool, bool)`
-- [ ] `PerformAction` — `bool (BGSAction *, TESObjectREFR *)`
-- [ ] `PickUpObject` — `virtual void (TESObjectREFR *, std::int32_t, bool)`
-- [ ] `PlayPickUpSound` — `virtual void (TESBoundObject *, bool, bool)`
-- [ ] `PlaySoundByEditorName` — `BSSoundHandle &(BSSoundHandle &, const char *, bool, std::uint32_t) const`
+- [x] `PayFine` — `virtual void (TESFaction *, bool, bool)`
+- [x] `PerformAction` — `bool (BGSAction *, TESObjectREFR *)`
+- [x] `PickUpObject` — `virtual void (TESObjectREFR *, std::int32_t, bool)`
+- [x] `PlayPickUpSound` — `virtual void (TESBoundObject *, bool, bool)`
+- [x] `PlaySoundByEditorName` — `BSSoundHandle &(BSSoundHandle &, const char *, bool, std::uint32_t) const`
 - [ ] `PotentiallyFixRagdollState` — `virtual void ()`
 - [ ] `PrecacheData` — `virtual void ()`
 - [ ] `ProcessTracking` — `virtual void (float, NiAVObject *)`
-- [ ] `PutActorInChairBedQuick` — `virtual bool (TESObjectREFR *, std::uint32_t)`
-- [ ] `PutActorOnMountQuick` — `virtual bool ()`
-- [ ] `PutCreatedPackage` — `virtual void (TESPackage *, bool, bool, bool)`
-- [ ] `QLastRiddenMount` — `virtual ActorHandle () const`
-- [ ] `QSpeakingDone` — `virtual bool () const`
-- [ ] `ReloadWeapon` — `virtual bool (const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex)`
-- [ ] `RemoveCrimeGoldValue` — `virtual void (TESFaction *, bool, std::int32_t)`
-- [ ] `RemovePerk` — `void (BGSPerk *)`
+- [x] `PutActorInChairBedQuick` — `virtual bool (TESObjectREFR *, std::uint32_t)`
+- [x] `PutActorOnMountQuick` — `virtual bool ()`
+- [x] `PutCreatedPackage` — `virtual void (TESPackage *, bool, bool, bool)`
+- [x] `QLastRiddenMount` — `virtual ActorHandle () const`
+- [x] `QSpeakingDone` — `virtual bool () const`
+- [x] `ReloadWeapon` — `virtual bool (const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex)`
+- [x] `RemoveCrimeGoldValue` — `virtual void (TESFaction *, bool, std::int32_t)`
+- [x] `RemovePerk` — `void (BGSPerk *)`
 - [x] `Reset3D` — `void (bool, std::uint32_t, bool, std::uint32_t)`
 - [ ] `ResetHavokPhysics` — `virtual void ()`
-- [ ] `Resurrect` — `virtual void (bool, bool)`
-- [ ] `RewardExperience` — `void (float, bool, TESObjectREFR *, TESObjectREFR *)`
+- [x] `Resurrect` — `virtual void (bool, bool)`
+- [x] `RewardExperience` — `void (float, bool, TESObjectREFR *, TESObjectREFR *)`
 - [ ] `SPECIALModifiedCallback` — `void (const ActorValueInfo *, float, float)`
-- [ ] `ServePrisonTime` — `virtual void ()`
-- [ ] `SetActorStartingPosition` — `virtual void ()`
-- [ ] `SetAlpha` — `virtual void (float)`
-- [ ] `SetAvoidanceDisabled` — `virtual void (bool)`
-- [ ] `SetBeenAttacked` — `virtual void (bool)`
-- [ ] `SetCannibal` — `virtual void (bool)`
+- [x] `ServePrisonTime` — `virtual void ()`
+- [x] `SetActorStartingPosition` — `virtual void ()`
+- [x] `SetAlpha` — `virtual void (float)`
+- [x] `SetAvoidanceDisabled` — `virtual void (bool)`
+- [x] `SetBeenAttacked` — `virtual void (bool)`
+- [x] `SetCannibal` — `virtual void (bool)`
 - [ ] `SetCombatGroup` — `virtual void (CombatGroup *)`
-- [ ] `SetCrimeGoldValue` — `virtual void (TESFaction *, bool, std::uint32_t)`
-- [ ] `SetCurrentAmmo` — `void (BGSEquipIndex, TESAmmo *)`
-- [ ] `SetCurrentAmmoCount` — `void (BGSEquipIndex, std::uint32_t)`
-- [ ] `SetGunState` — `void (GUN_STATE, bool)`
-- [ ] `SetHeading` — `void (float)`
-- [ ] `SetInDialoguewithPlayer` — `virtual void (bool)`
-- [ ] `SetLastRiddenMount` — `virtual void (ActorHandle)`
-- [ ] `SetLifeState` — `virtual void (ACTOR_LIFE_STATE)`
-- [ ] `SetPosition` — `virtual void (const NiPoint3 &, bool)`
-- [ ] `SetRefraction` — `virtual void (bool, float)`
-- [ ] `SetSneaking` — `virtual bool (bool)`
-- [ ] `SetSpeakingDone` — `virtual void (bool)`
+- [x] `SetCrimeGoldValue` — `virtual void (TESFaction *, bool, std::uint32_t)`
+- [x] `SetCurrentAmmo` — `void (BGSEquipIndex, TESAmmo *)`
+- [x] `SetCurrentAmmoCount` — `void (BGSEquipIndex, std::uint32_t)`
+- [x] `SetGunState` — `void (GUN_STATE, bool)`
+- [x] `SetHeading` — `void (float)`
+- [x] `SetInDialoguewithPlayer` — `virtual void (bool)`
+- [x] `SetLastRiddenMount` — `virtual void (ActorHandle)`
+- [x] `SetLifeState` — `virtual void (ACTOR_LIFE_STATE)`
+- [x] `SetPosition` — `virtual void (const NiPoint3 &, bool)`
+- [x] `SetRefraction` — `virtual void (bool, float)`
+- [x] `SetSneaking` — `virtual bool (bool)`
+- [x] `SetSpeakingDone` — `virtual void (bool)`
 - [ ] `SetUpTalkingActivatorActor` — `virtual Actor *(Actor *, Actor *&)`
-- [ ] `SetVampireFeed` — `virtual void (bool)`
-- [ ] `ShouldDoCharacterUpdate` — `virtual bool () const`
-- [ ] `ShouldHandleEquipNow` — `virtual bool () const`
-- [ ] `ShouldPivotToFaceCamera` — `virtual bool () const`
+- [x] `SetVampireFeed` — `virtual void (bool)`
+- [x] `ShouldDoCharacterUpdate` — `virtual bool () const`
+- [x] `ShouldHandleEquipNow` — `virtual bool () const`
+- [x] `ShouldPivotToFaceCamera` — `virtual bool () const`
 - [ ] `ShouldRespondToActorCollision` — `virtual bool (const MovementMessageActorCollision &, const BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor, HandleManager>> &) const`
-- [ ] `StartPowerAttackCoolDown` — `virtual void ()`
-- [ ] `StopCombat` — `virtual void ()`
-- [ ] `StopInteractingQuick` — `void (bool, bool, bool)`
-- [ ] `TrespassAlarm` — `void (TESObjectREFR *, TESForm *, std::int32_t)`
-- [ ] `UnequipObject` — `void (TESBoundObject *, ObjectEquipParams)`
+- [x] `StartPowerAttackCoolDown` — `virtual void ()`
+- [x] `StopCombat` — `virtual void ()`
+- [x] `StopInteractingQuick` — `void (bool, bool, bool)`
+- [x] `TrespassAlarm` — `void (TESObjectREFR *, TESForm *, std::int32_t)`
+- [x] `UnequipObject` — `void (TESBoundObject *, ObjectEquipParams)`
 - [ ] `Update` — `virtual void (float)`
-- [ ] `UpdateActor3DPosition` — `virtual void ()`
-- [ ] `UpdateAlpha` — `virtual void ()`
-- [ ] `UpdateCharacterControllerSimulationSettings` — `virtual void (bhkCharacterController &)`
+- [x] `UpdateActor3DPosition` — `virtual void ()`
+- [x] `UpdateAlpha` — `virtual void ()`
+- [x] `UpdateCharacterControllerSimulationSettings` — `virtual void (bhkCharacterController &)`
 - [ ] `UpdateCombat` — `virtual void ()`
-- [ ] `UpdateCombatControllerSettings` — `virtual void ()`
-- [ ] `UpdateFadeSettings` — `virtual void (bhkCharacterController *)`
+- [x] `UpdateCombatControllerSettings` — `virtual void ()`
+- [x] `UpdateFadeSettings` — `virtual void (bhkCharacterController *)`
 - [ ] `UpdateFeedbackGraphSpeedAndDirection` — `virtual bool (const ActorMotionFeedbackOutput &)`
-- [ ] `UpdateMotionDrivenState` — `virtual void ()`
+- [x] `UpdateMotionDrivenState` — `virtual void ()`
 - [ ] `UpdateNoAI` — `virtual void (float)`
 - [ ] `UpdateNonRenderSafe` — `virtual void (float)`
 - [ ] `UpdateSprinting` — `void ()`
-- [ ] `UpdateVoiceTimer` — `void (bool)`
-- [ ] `UseAmmo` — `virtual std::uint32_t (const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, std::uint32_t)`
-- [ ] `UseSkill` — `virtual void (ActorValueInfo *, float, TESForm *)`
+- [x] `UpdateVoiceTimer` — `void (bool)`
+- [x] `UseAmmo` — `virtual std::uint32_t (const BGSObjectInstanceT<TESObjectWEAP> &, BGSEquipIndex, std::uint32_t)`
+- [x] `UseSkill` — `virtual void (ActorValueInfo *, float, TESForm *)`
 - [ ] `ValidateNewPath` — `virtual void (const MovementMessageNewPath &)`
 - [ ] `WeaponSwingCallBack` — `virtual void (BGSEquipIndex)`
 - [ ] `WornArmorChanged` — `virtual void (const BGSObjectInstance &)`
@@ -283,8 +271,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ActorEquipManager.h</code></summary>
 
 ## [`RE/A/ActorEquipManager.h`](../native/lib/commonlibf4/include/RE/A/ActorEquipManager.h)
-
-### `RE::ActorEquipManager`
 
 - [x] `EquipObject` — `bool (Actor *, const BGSObjectInstance &, std::uint32_t, std::uint32_t, const BGSEquipSlot *, bool, bool, bool, bool, bool)`
 - [ ] `GetSingleton` — `static ActorEquipManager *()`
@@ -297,8 +283,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ActorPackageData.h</code></summary>
 
 ## [`RE/A/ActorPackageData.h`](../native/lib/commonlibf4/include/RE/A/ActorPackageData.h)
-
-### `RE::ActorPackageData`
 
 - [ ] `ClearProcedureExecState` — `virtual void ()`
 - [ ] `GetPackageType` — `virtual PTYPE ()`
@@ -316,8 +300,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/ActorState.h`](../native/lib/commonlibf4/include/RE/A/ActorState.h)
 
-### `RE::ActorState`
-
 - [ ] `DoGetSitSleepState` — `virtual SIT_SLEEP_STATE () const`
 - [ ] `DoSetSitSleepState` — `virtual bool (SIT_SLEEP_STATE)`
 - [ ] `GetWeaponMagicDrawn` — `bool () const noexcept`
@@ -334,15 +316,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/ActorUtils.h`](../native/lib/commonlibf4/include/RE/A/ActorUtils.h)
 
-### `RE::ActorUtils`
-
 - [ ] `GetEquippedArmorDamageResistance` — `float (Actor *, const ActorValueInfo *)`
-
-### `RE::ActorUtils::ArmorRatingVisitorBase`
-
-- [ ] `PostProcess` — `virtual void (TESBoundObject *)`
-- [ ] `ShouldProcess` — `virtual bool (TESBoundObject *)`
-- [ ] `operator()` — `std::int64_t (const BGSInventoryItem *, std::uint32_t)`
+- [ ] `RE::ActorUtils::ArmorRatingVisitorBase::PostProcess` — `virtual void (TESBoundObject *)`
+- [ ] `RE::ActorUtils::ArmorRatingVisitorBase::ShouldProcess` — `virtual bool (TESBoundObject *)`
+- [ ] `RE::ActorUtils::ArmorRatingVisitorBase::operator()` — `std::int64_t (const BGSInventoryItem *, std::uint32_t)`
 
 </details>
 
@@ -350,8 +327,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ActorValue.h</code></summary>
 
 ## [`RE/A/ActorValue.h`](../native/lib/commonlibf4/include/RE/A/ActorValue.h)
-
-### `RE::ActorValue`
 
 - [ ] `GetSingleton` — `static ActorValue *()`
 
@@ -361,8 +336,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ActorValueOwner.h</code></summary>
 
 ## [`RE/A/ActorValueOwner.h`](../native/lib/commonlibf4/include/RE/A/ActorValueOwner.h)
-
-### `RE::ActorValueOwner`
 
 - [ ] `GetActorValue` — `virtual float (const ActorValueInfo &) const`
 - [ ] `GetBaseActorValue` — `virtual float (const ActorValueInfo &) const`
@@ -382,8 +355,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/AnimationSystemUtils.h`](../native/lib/commonlibf4/include/RE/A/AnimationSystemUtils.h)
 
-### `RE::AnimationSystemUtils`
-
 - [ ] `WillEventChangeState` — `bool (const TESObjectREFR &, const BSFixedString &)`
 
 </details>
@@ -392,8 +363,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/A/ApplyChangesFunctor.h</code></summary>
 
 ## [`RE/A/ApplyChangesFunctor.h`](../native/lib/commonlibf4/include/RE/A/ApplyChangesFunctor.h)
-
-### `RE::ApplyChangesFunctor`
 
 - [ ] `WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
 
@@ -404,8 +373,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/ApplyColorUpdateEvent.h`](../native/lib/commonlibf4/include/RE/A/ApplyColorUpdateEvent.h)
 
-### `RE::ApplyColorUpdateEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -415,9 +382,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/AttachTechniqueInput.h`](../native/lib/commonlibf4/include/RE/A/AttachTechniqueInput.h)
 
-### `RE::BSAttachTechniques::AttachTechniqueInput`
-
-- [ ] `Clear` — `virtual void ()`
+- [ ] `RE::BSAttachTechniques::AttachTechniqueInput::Clear` — `virtual void ()`
 
 </details>
 
@@ -425,8 +390,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSAnimationSystemUtils.h</code></summary>
 
 ## [`RE/B/BGSAnimationSystemUtils.h`](../native/lib/commonlibf4/include/RE/B/BGSAnimationSystemUtils.h)
-
-### `RE::BGSAnimationSystemUtils`
 
 - [ ] `GetActiveSyncInfo` — `bool (const IAnimationGraphManagerHolder *, ActiveSyncInfo &)`
 - [ ] `InitializeActorInstant` — `bool (Actor &, bool)`
@@ -438,8 +401,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSAttachParentArray.h</code></summary>
 
 ## [`RE/B/BGSAttachParentArray.h`](../native/lib/commonlibf4/include/RE/B/BGSAttachParentArray.h)
-
-### `RE::BGSAttachParentArray`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -455,8 +416,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSAudio.h`](../native/lib/commonlibf4/include/RE/B/BGSAudio.h)
 
-### `RE::BGSAudio`
-
 - [ ] `GetSoundDescriptor` — `static BGSSoundDescriptorForm *(const char *)`
 - [ ] `GetUIOutputModel` — `static const BGSSoundOutput *()`
 
@@ -466,8 +425,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSBaseAlias.h</code></summary>
 
 ## [`RE/B/BGSBaseAlias.h`](../native/lib/commonlibf4/include/RE/B/BGSBaseAlias.h)
-
-### `RE::BGSBaseAlias`
 
 - [ ] `ClearExternalQuest` — `virtual void ()`
 - [ ] `GetLinkedAlias` — `virtual BGSBaseAlias *() const`
@@ -485,8 +442,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSBipedObjectForm.h`](../native/lib/commonlibf4/include/RE/B/BGSBipedObjectForm.h)
 
-### `RE::BGSBipedObjectForm`
-
 - [ ] `FillsBipedSlot` — `virtual bool (std::int32_t) const`
 
 </details>
@@ -496,20 +451,15 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSCharacterTint.h`](../native/lib/commonlibf4/include/RE/B/BGSCharacterTint.h)
 
-### `RE::BGSCharacterTint::Entry`
-
-- [ ] `CopyData` — `virtual bool (const Entry)`
-- [ ] `GetIsIdentical` — `virtual bool (const Entry *)`
-- [ ] `GetMatchesTemplateDefault` — `virtual bool (const Template::Entry *)`
-- [ ] `GetType` — `virtual EntryType ()`
-- [ ] `SetFromTemplateDefault` — `virtual bool (const Template::Entry *)`
-
-### `RE::BGSCharacterTint::Template::Entry`
-
-- [ ] `CopyData` — `virtual void (BGSCharacterTint::Template::Entry *)`
-- [ ] `GetDefaultValue` — `virtual float ()`
-- [ ] `InitItem` — `virtual void (TESForm *)`
-- [ ] `LoadImpl` — `virtual void (TESFile *)`
+- [ ] `RE::BGSCharacterTint::Entry::CopyData` — `virtual bool (const Entry)`
+- [ ] `RE::BGSCharacterTint::Entry::GetIsIdentical` — `virtual bool (const Entry *)`
+- [ ] `RE::BGSCharacterTint::Entry::GetMatchesTemplateDefault` — `virtual bool (const Template::Entry *)`
+- [ ] `RE::BGSCharacterTint::Entry::GetType` — `virtual EntryType ()`
+- [ ] `RE::BGSCharacterTint::Entry::SetFromTemplateDefault` — `virtual bool (const Template::Entry *)`
+- [ ] `RE::BGSCharacterTint::Template::Entry::CopyData` — `virtual void (BGSCharacterTint::Template::Entry *)`
+- [ ] `RE::BGSCharacterTint::Template::Entry::GetDefaultValue` — `virtual float ()`
+- [ ] `RE::BGSCharacterTint::Template::Entry::InitItem` — `virtual void (TESForm *)`
+- [ ] `RE::BGSCharacterTint::Template::Entry::LoadImpl` — `virtual void (TESFile *)`
 
 </details>
 
@@ -517,8 +467,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSConstructibleObject.h</code></summary>
 
 ## [`RE/B/BGSConstructibleObject.h`](../native/lib/commonlibf4/include/RE/B/BGSConstructibleObject.h)
-
-### `RE::BGSConstructibleObject`
 
 - [ ] `GetCreatedItem` — `TESForm *() const noexcept`
 - [ ] `GetWorkshopPriority` — `std::uint16_t () const noexcept`
@@ -531,8 +479,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSCraftItemEvent.h`](../native/lib/commonlibf4/include/RE/B/BGSCraftItemEvent.h)
 
-### `RE::BGSCraftItemEvent`
-
 - [ ] `EVENT_INDEX` — `static std::uint32_t ()`
 
 </details>
@@ -542,16 +488,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSCreatedObjectManager.h`](../native/lib/commonlibf4/include/RE/B/BGSCreatedObjectManager.h)
 
-### `RE::BGSCreatedObjectManager`
-
 - [ ] `DecrementRef` — `void (AlchemyItem *)`
 - [ ] `GetSingleton` — `static BGSCreatedObjectManager *()`
 - [ ] `IncrementRef` — `void (AlchemyItem *)`
-
-### `RE::BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<T>`
-
-- [ ] `Acquire` — `static void (T *)`
-- [ ] `Release` — `static void (T *)`
+- [ ] `RE::BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<T>::Acquire` — `static void (T *)`
+- [ ] `RE::BGSCreatedObjectManager::BSTCreatedObjectSmartPointerPolicy<T>::Release` — `static void (T *)`
 
 </details>
 
@@ -559,8 +500,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSDefaultObject.h</code></summary>
 
 ## [`RE/B/BGSDefaultObject.h`](../native/lib/commonlibf4/include/RE/B/BGSDefaultObject.h)
-
-### `RE::BGSDefaultObject`
 
 - [ ] `GetForm` — `template: T *()`
 - [ ] `GetSingleton` — `static BSTArray<BGSDefaultObject *> *()`
@@ -571,8 +510,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSDefaultObjectManager.h</code></summary>
 
 ## [`RE/B/BGSDefaultObjectManager.h`](../native/lib/commonlibf4/include/RE/B/BGSDefaultObjectManager.h)
-
-### `RE::BGSDefaultObjectManager`
 
 - [ ] `GetDefaultObject` — `TESForm *(DEFAULT_OBJECT) const noexcept`
 - [ ] `GetDefaultObject` — `template: T *(DEFAULT_OBJECT) const`
@@ -585,8 +522,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSDynamicPersistenceManager.h`](../native/lib/commonlibf4/include/RE/B/BGSDynamicPersistenceManager.h)
 
-### `RE::BGSDynamicPersistenceManager`
-
 - [ ] `DemoteReference` — `bool (TESObjectREFR *, TESForm *, bool)`
 - [ ] `GetSingleton` — `static BGSDynamicPersistenceManager *()`
 - [ ] `PromoteReference` — `bool (TESObjectREFR *, TESForm *)`
@@ -597,8 +532,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSEncounterZone.h</code></summary>
 
 ## [`RE/B/BGSEncounterZone.h`](../native/lib/commonlibf4/include/RE/B/BGSEncounterZone.h)
-
-### `RE::BGSEncounterZone`
 
 - [ ] `IsWorkshop` — `bool () const noexcept`
 - [ ] `NeverResets` — `bool () const noexcept`
@@ -611,8 +544,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSEntryPoint.h`](../native/lib/commonlibf4/include/RE/B/BGSEntryPoint.h)
 
-### `RE::BGSEntryPoint`
-
 - [ ] `HandleEntryPoint` — `template: void (ENTRY_POINT, Actor *, Args...)`
 
 </details>
@@ -621,8 +552,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSEquipType.h</code></summary>
 
 ## [`RE/B/BGSEquipType.h`](../native/lib/commonlibf4/include/RE/B/BGSEquipType.h)
-
-### `RE::BGSEquipType`
 
 - [ ] `GetEquipSlot` — `virtual BGSEquipSlot *(const TBO_InstanceData *) const`
 - [ ] `SetEquipSlot` — `virtual void (BGSEquipSlot *)`
@@ -634,8 +563,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSHackTerminal.h`](../native/lib/commonlibf4/include/RE/B/BGSHackTerminal.h)
 
-### `RE::BGSHackTerminal`
-
 - [ ] `EVENT_INDEX` — `static std::uint32_t ()`
 
 </details>
@@ -645,8 +572,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSHeadPart.h`](../native/lib/commonlibf4/include/RE/B/BGSHeadPart.h)
 
-### `RE::BGSHeadPart`
-
 - [ ] `IsExtraPart` — `bool () const noexcept`
 
 </details>
@@ -655,8 +580,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSInventoryInterface.h</code></summary>
 
 ## [`RE/B/BGSInventoryInterface.h`](../native/lib/commonlibf4/include/RE/B/BGSInventoryInterface.h)
-
-### `RE::BGSInventoryInterface`
 
 - [x] `ForceMergeStacks` — `bool (const std::uint32_t &)`
 - [x] `GetSingleton` — `static BGSInventoryInterface *()`
@@ -668,8 +591,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSInventoryItem.h</code></summary>
 
 ## [`RE/B/BGSInventoryItem.h`](../native/lib/commonlibf4/include/RE/B/BGSInventoryItem.h)
-
-### `RE::BGSInventoryItem`
 
 - [x] `FindAndWriteStackData` — `bool (StackDataCompareFunctor &, StackDataWriteFunctor &, bool, ObjectRefHandle)`
 - [x] `GetCount` — `std::uint32_t () const noexcept`
@@ -684,36 +605,15 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [x] `IsEquipped` — `bool (std::uint32_t)`
 - [x] `IsQuestObject` — `bool (std::uint32_t)`
 - [x] `MergeStacks` — `void ()`
-
-### `RE::BGSInventoryItem::CheckExtraDataFunctor`
-
-- [x] `CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
-
-### `RE::BGSInventoryItem::CheckStackIDFunctor`
-
-- [x] `CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
-
-### `RE::BGSInventoryItem::ModifyModDataFunctor`
-
-- [x] `WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
-
-### `RE::BGSInventoryItem::SetHealthFunctor`
-
-- [x] `WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
-
-### `RE::BGSInventoryItem::Stack`
-
-- [x] `GetCount` — `std::uint32_t () const noexcept`
-- [x] `IsEquipped` — `bool () const noexcept`
-
-### `RE::BGSInventoryItem::StackDataCompareFunctor`
-
-- [x] `CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
-- [x] `UseDefaultStackIfNoMatch` — `virtual bool () const`
-
-### `RE::BGSInventoryItem::StackDataWriteFunctor`
-
-- [x] `WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::CheckExtraDataFunctor::CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::CheckStackIDFunctor::CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::ModifyModDataFunctor::WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::SetHealthFunctor::WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::Stack::GetCount` — `std::uint32_t () const noexcept`
+- [x] `RE::BGSInventoryItem::Stack::IsEquipped` — `bool () const noexcept`
+- [x] `RE::BGSInventoryItem::StackDataCompareFunctor::CompareData` — `virtual bool (const BGSInventoryItem::Stack &)`
+- [x] `RE::BGSInventoryItem::StackDataCompareFunctor::UseDefaultStackIfNoMatch` — `virtual bool () const`
+- [x] `RE::BGSInventoryItem::StackDataWriteFunctor::WriteDataImpl` — `virtual void (TESBoundObject &, BGSInventoryItem::Stack &)`
 
 </details>
 
@@ -721,8 +621,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSInventoryList.h</code></summary>
 
 ## [`RE/B/BGSInventoryList.h`](../native/lib/commonlibf4/include/RE/B/BGSInventoryList.h)
-
-### `RE::BGSInventoryList`
 
 - [x] `AddItem2` — `void (TESBoundObject *, std::uint32_t, ExtraDataList *, std::uint16_t) noexcept`
 - [x] `AddItem2` — `void (TESBoundObject *, std::uint32_t, std::uint16_t) noexcept`
@@ -744,8 +642,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSKeyword.h`](../native/lib/commonlibf4/include/RE/B/BGSKeyword.h)
 
-### `RE::BGSKeyword`
-
 - [ ] `GetIndexForTypedKeyword` — `static uint16_t (const BGSKeyword *, KeywordType)`
 - [x] `GetTypedKeywordByIndex` — `static BGSKeyword *(KeywordType, std::uint16_t)`
 - [ ] `GetTypedKeywords` — `static auto () -> std::optional<std::span<BSTArray<BGSKeyword *>, std::to_underlying(KeywordType::kTotal)>>`
@@ -756,8 +652,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSKeywordForm.h</code></summary>
 
 ## [`RE/B/BGSKeywordForm.h`](../native/lib/commonlibf4/include/RE/B/BGSKeywordForm.h)
-
-### `RE::BGSKeywordForm`
 
 - [ ] `AddKeyword` — `void (BGSKeyword *)`
 - [ ] `AddKeywords` — `bool (const std::vector<BGSKeyword *> &)`
@@ -786,8 +680,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSListForm.h`](../native/lib/commonlibf4/include/RE/B/BGSListForm.h)
 
-### `RE::BGSListForm`
-
 - [ ] `AddScriptAddedForm` — `void (TESForm *)`
 - [x] `ContainsItem` — `bool (const TESForm *) const noexcept`
 - [x] `ForEachForm` — `void (std::function<BSContainer::ForEachResult (TESForm *)>) const`
@@ -800,8 +692,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSLoadGameBuffer.h`](../native/lib/commonlibf4/include/RE/B/BGSLoadGameBuffer.h)
 
-### `RE::BGSLoadGameBuffer`
-
 - [ ] `GetVersion` — `virtual std::uint8_t ()`
 - [ ] `LoadDataEndian` — `void (void *, std::uint32_t, std::uint32_t)`
 
@@ -812,8 +702,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSLocalizedString.h`](../native/lib/commonlibf4/include/RE/B/BGSLocalizedString.h)
 
-### `RE::BGSLocalizedString`
-
 - [ ] `c_str` — `const_pointer () const noexcept`
 - [ ] `data` — `const_pointer () const noexcept`
 - [ ] `empty` — `bool () const noexcept`
@@ -821,18 +709,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator basic_string_view` — `std::basic_string_view<value_type> () const`
 - [ ] `operator=` — `BGSLocalizedString &(std::basic_string_view<value_type>)`
 - [ ] `size` — `size_type () const noexcept`
-
-### `RE::BGSLocalizedStringDL`
-
-- [ ] `GetText` — `BGSLocalizedStrings::ScrapStringBuffer (TESFile &) const`
-
-### `RE::BGSLocalizedStrings::ScrapStringBuffer`
-
-- [ ] `GetString` — `const char *() const noexcept`
-
-### `RE::BSCRC32<BGSLocalizedString>`
-
-- [ ] `operator()` — `std::uint32_t (const BGSLocalizedString &) const noexcept`
+- [ ] `RE::BGSLocalizedStringDL::GetText` — `BGSLocalizedStrings::ScrapStringBuffer (TESFile &) const`
+- [ ] `RE::BGSLocalizedStrings::ScrapStringBuffer::GetString` — `const char *() const noexcept`
+- [ ] `RE::BSCRC32<BGSLocalizedString>::operator()` — `std::uint32_t (const BGSLocalizedString &) const noexcept`
 
 </details>
 
@@ -840,8 +719,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSLocation.h</code></summary>
 
 ## [`RE/B/BGSLocation.h`](../native/lib/commonlibf4/include/RE/B/BGSLocation.h)
-
-### `RE::BGSLocation`
 
 - [ ] `IsChild` — `bool (const BGSLocation *) const`
 - [ ] `IsParent` — `bool (const BGSLocation *) const`
@@ -853,8 +730,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSMessage.h`](../native/lib/commonlibf4/include/RE/B/BGSMessage.h)
 
-### `RE::BGSMessage`
-
 - [ ] `AddButton` — `void (MESSAGEBOX_BUTTON *)`
 - [ ] `GetConvertedDescription` — `std::uint32_t (BSFixedString &)`
 
@@ -864,8 +739,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSMessageIcon.h</code></summary>
 
 ## [`RE/B/BGSMessageIcon.h`](../native/lib/commonlibf4/include/RE/B/BGSMessageIcon.h)
-
-### `RE::BGSMessageIcon`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -880,30 +753,19 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSMod.h`](../native/lib/commonlibf4/include/RE/B/BGSMod.h)
 
-### `RE::BGSMod::Attachment`
-
-- [ ] `GetAllLooseMods` — `BSTHashMap<const Mod *, TESObjectMISC *> &()`
-
-### `RE::BGSMod::Attachment::Mod`
-
-- [x] `FindModsForLooseMod` — `static void (TESObjectMISC *, BSScrapArray<BGSMod::Attachment::Mod *> &)`
-- [ ] `GetData` — `void (Data &) const`
-- [x] `GetLooseMod` — `TESObjectMISC *()`
-- [ ] `SetLooseMod` — `void (TESObjectMISC *)`
-
-### `RE::BGSMod::Container`
-
-- [x] `GetData` — `Data *(Data *) const`
-
-### `RE::BGSMod::Template::Items`
-
-- [ ] `ClearDataComponent` — `virtual void ()`
-- [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
-- [ ] `CopyComponent` — `virtual void (BaseFormComponent *, TESForm *)`
-- [ ] `CreateInstanceDataForObjectAndExtra` — `static void (TESBoundObject &, ExtraDataList &, const INSTANCE_FILTER *, bool)`
-- [ ] `GetFormComponentType` — `virtual std::uint32_t () const`
-- [ ] `InitComponent` — `virtual void ()`
-- [ ] `InitializeDataComponent` — `virtual void ()`
+- [ ] `RE::BGSMod::Attachment::GetAllLooseMods` — `BSTHashMap<const Mod *, TESObjectMISC *> &()`
+- [x] `RE::BGSMod::Attachment::Mod::FindModsForLooseMod` — `static void (TESObjectMISC *, BSScrapArray<BGSMod::Attachment::Mod *> &)`
+- [ ] `RE::BGSMod::Attachment::Mod::GetData` — `void (Data &) const`
+- [x] `RE::BGSMod::Attachment::Mod::GetLooseMod` — `TESObjectMISC *()`
+- [ ] `RE::BGSMod::Attachment::Mod::SetLooseMod` — `void (TESObjectMISC *)`
+- [x] `RE::BGSMod::Container::GetData` — `Data *(Data *) const`
+- [ ] `RE::BGSMod::Template::Items::ClearDataComponent` — `virtual void ()`
+- [ ] `RE::BGSMod::Template::Items::CopyComponent` — `virtual void (BaseFormComponent *)`
+- [ ] `RE::BGSMod::Template::Items::CopyComponent` — `virtual void (BaseFormComponent *, TESForm *)`
+- [ ] `RE::BGSMod::Template::Items::CreateInstanceDataForObjectAndExtra` — `static void (TESBoundObject &, ExtraDataList &, const INSTANCE_FILTER *, bool)`
+- [ ] `RE::BGSMod::Template::Items::GetFormComponentType` — `virtual std::uint32_t () const`
+- [ ] `RE::BGSMod::Template::Items::InitComponent` — `virtual void ()`
+- [ ] `RE::BGSMod::Template::Items::InitializeDataComponent` — `virtual void ()`
 
 </details>
 
@@ -911,8 +773,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSNote.h</code></summary>
 
 ## [`RE/B/BGSNote.h`](../native/lib/commonlibf4/include/RE/B/BGSNote.h)
-
-### `RE::BGSNote`
 
 - [ ] `GetNoteProgram` — `const BSFixedString ()`
 - [ ] `GetNoteScene` — `BGSScene *()`
@@ -926,8 +786,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSNumericIDIndex.h`](../native/lib/commonlibf4/include/RE/B/BGSNumericIDIndex.h)
 
-### `RE::BGSNumericIDIndex`
-
 - [ ] `GetNumericID` — `std::uint32_t () const`
 - [ ] `IsCreated` — `bool () const noexcept`
 - [ ] `IsDefault` — `bool () const noexcept`
@@ -939,8 +797,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSObjectInstanceExtra.h</code></summary>
 
 ## [`RE/B/BGSObjectInstanceExtra.h`](../native/lib/commonlibf4/include/RE/B/BGSObjectInstanceExtra.h)
-
-### `RE::BGSObjectInstanceExtra`
 
 - [x] `AddMod` — `void (const BGSMod::Attachment::Mod &, std::uint8_t, std::uint8_t, bool)`
 - [ ] `AttachModToReference` — `static bool (TESObjectREFR &, BGSMod::Attachment::Mod &, std::uint8_t, std::uint8_t)`
@@ -957,8 +813,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSOpenCloseForm.h</code></summary>
 
 ## [`RE/B/BGSOpenCloseForm.h`](../native/lib/commonlibf4/include/RE/B/BGSOpenCloseForm.h)
-
-### `RE::BGSOpenCloseForm`
 
 - [ ] `AutoCloseRef` — `static void (const TESObjectREFR *)`
 - [ ] `GetOpenState` — `static OPEN_STATE (const TESObjectREFR *)`
@@ -979,8 +833,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSPerkRankArray.h`](../native/lib/commonlibf4/include/RE/B/BGSPerkRankArray.h)
 
-### `RE::BGSPerkRankArray`
-
 - [ ] `AllocatePerkRankArray` — `void (std::uint32_t)`
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `ClearPerks` — `void (bool)`
@@ -995,8 +847,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSPickLockEvent.h`](../native/lib/commonlibf4/include/RE/B/BGSPickLockEvent.h)
 
-### `RE::BGSPickLockEvent`
-
 - [ ] `EVENT_INDEX` — `static std::uint32_t ()`
 
 </details>
@@ -1006,8 +856,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSPreloadable.h`](../native/lib/commonlibf4/include/RE/B/BGSPreloadable.h)
 
-### `RE::BGSPreloadable`
-
 - [ ] `QueueModelsImpl` — `virtual void (void *, IO_TASK_PRIORITY, QueuedFile *, const TBO_InstanceData *)`
 
 </details>
@@ -1016,8 +864,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSPreviewTransform.h</code></summary>
 
 ## [`RE/B/BGSPreviewTransform.h`](../native/lib/commonlibf4/include/RE/B/BGSPreviewTransform.h)
-
-### `RE::BGSPreviewTransform`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -1033,8 +879,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSPrimitive.h`](../native/lib/commonlibf4/include/RE/B/BGSPrimitive.h)
 
-### `RE::BGSPrimitive`
-
 - [ ] `CreateAbstract` — `static BGSPrimitiveLine *(PRIMITIVE_TYPE, const NiPoint3 *, const NiColorA *)`
 - [ ] `IsInside` — `virtual bool (const NiPoint3 &) const`
 - [ ] `MakeMultiBoundShape` — `virtual BSMultiBoundShape *(const NiPoint3 &) const`
@@ -1048,8 +892,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSProjectile.h`](../native/lib/commonlibf4/include/RE/B/BGSProjectile.h)
 
-### `RE::BGSProjectile`
-
 - [ ] `CollidesWithSmallTransparentLayer` — `bool ()`
 
 </details>
@@ -1059,8 +901,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSQuestInstanceText.h`](../native/lib/commonlibf4/include/RE/B/BGSQuestInstanceText.h)
 
-### `RE::BGSQuestInstanceText`
-
 - [ ] `ParseString` — `static void (BSString *, const TESQuest *, std::uint32_t)`
 
 </details>
@@ -1069,8 +909,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSSaveGameBuffer.h</code></summary>
 
 ## [`RE/B/BGSSaveGameBuffer.h`](../native/lib/commonlibf4/include/RE/B/BGSSaveGameBuffer.h)
-
-### `RE::BGSSaveGameBuffer`
 
 - [ ] `GetActor` — `virtual Actor *()`
 - [ ] `GetForm` — `virtual TESForm *()`
@@ -1084,8 +922,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSSaveLoadFileEntry.h`](../native/lib/commonlibf4/include/RE/B/BGSSaveLoadFileEntry.h)
 
-### `RE::BGSSaveLoadFileEntry`
-
 - [ ] `DeleteGame` — `void ()`
 - [ ] `LoadData` — `void ()`
 
@@ -1095,8 +931,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSSaveLoadManager.h</code></summary>
 
 ## [`RE/B/BGSSaveLoadManager.h`](../native/lib/commonlibf4/include/RE/B/BGSSaveLoadManager.h)
-
-### `RE::BGSSaveLoadManager`
 
 - [ ] `BuildSaveGameList` — `void (std::uint64_t)`
 - [ ] `GetSaveDirectoryPath` — `void (char *)`
@@ -1111,8 +945,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSScene.h`](../native/lib/commonlibf4/include/RE/B/BGSScene.h)
 
-### `RE::BGSScene`
-
 - [ ] `ResetAllSceneActions` — `void ()`
 - [ ] `SetSceneActive` — `void (bool)`
 
@@ -1122,8 +954,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSSceneAction.h</code></summary>
 
 ## [`RE/B/BGSSceneAction.h`](../native/lib/commonlibf4/include/RE/B/BGSSceneAction.h)
-
-### `RE::BGSSceneAction`
 
 - [ ] `CleanUpActionActor` — `virtual void (BGSScene *)`
 - [ ] `ClearData` — `virtual void ()`
@@ -1154,8 +984,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSSceneActionNPCResponseDialogue.h`](../native/lib/commonlibf4/include/RE/B/BGSSceneActionNPCResponseDialogue.h)
 
-### `RE::BGSSceneActionNPCResponseDialogue`
-
 - [ ] `GetCurrentTopicInfo` — `TESTopicInfo *(BGSScene *)`
 
 </details>
@@ -1165,8 +993,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSSceneActionPlayerDialogue.h`](../native/lib/commonlibf4/include/RE/B/BGSSceneActionPlayerDialogue.h)
 
-### `RE::BGSSceneActionPlayerDialogue`
-
 - [ ] `GetCurrentTopicInfo` — `TESTopicInfo *(BGSScene *, TESObjectREFR *, std::uint32_t)`
 
 </details>
@@ -1175,8 +1001,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSSoundTagComponent.h</code></summary>
 
 ## [`RE/B/BGSSoundTagComponent.h`](../native/lib/commonlibf4/include/RE/B/BGSSoundTagComponent.h)
-
-### `RE::BGSSoundTagComponent`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -1192,8 +1016,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSStoryEventManager.h`](../native/lib/commonlibf4/include/RE/B/BGSStoryEventManager.h)
 
-### `RE::BGSStoryEventManager`
-
 - [ ] `AddEvent` — `std::uint32_t (std::uint32_t, const void *)`
 - [ ] `AddEvent` — `template: std::uint32_t (const T &)`
 - [ ] `GetSingleton` — `static BGSStoryEventManager *()`
@@ -1205,8 +1027,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSStoryManagerNodeBase.h`](../native/lib/commonlibf4/include/RE/B/BGSStoryManagerNodeBase.h)
 
-### `RE::BGSStoryManagerNodeBase`
-
 - [ ] `GetQuestsStarted` — `virtual std::uint32_t () const`
 
 </details>
@@ -1215,8 +1035,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSStoryManagerTreeForm.h</code></summary>
 
 ## [`RE/B/BGSStoryManagerTreeForm.h`](../native/lib/commonlibf4/include/RE/B/BGSStoryManagerTreeForm.h)
-
-### `RE::BGSStoryManagerTreeForm`
 
 - [ ] `AcceptVisitor` — `virtual BGSStoryManagerTreeVisitor::VisitControl (BGSStoryManagerTreeVisitor &)`
 - [ ] `GetChild` — `virtual BGSStoryManagerTreeForm *(std::uint32_t) const`
@@ -1230,8 +1048,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSStoryManagerTreeVisitor.h`](../native/lib/commonlibf4/include/RE/B/BGSStoryManagerTreeVisitor.h)
 
-### `RE::BGSStoryManagerTreeVisitor`
-
 - [ ] `Revert` — `virtual void ()`
 - [ ] `VisitBranchNode` — `virtual VisitControl (BGSStoryManagerBranchNode &)`
 - [ ] `VisitQuest` — `virtual VisitControl (TESQuest &)`
@@ -1243,8 +1059,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSSynchronizedAnimationManager.h</code></summary>
 
 ## [`RE/B/BGSSynchronizedAnimationManager.h`](../native/lib/commonlibf4/include/RE/B/BGSSynchronizedAnimationManager.h)
-
-### `RE::BGSSynchronizedAnimationManager`
 
 - [ ] `GetSingleton` — `static BGSSynchronizedAnimationManager *()`
 - [ ] `IsReferenceInSynchronizedScene` — `bool (ObjectRefHandle)`
@@ -1258,8 +1072,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSTalkingActivator.h`](../native/lib/commonlibf4/include/RE/B/BGSTalkingActivator.h)
 
-### `RE::BGSTalkingActivator`
-
 - [ ] `GetReflectedByAutoWater` — `virtual bool ()`
 
 </details>
@@ -1268,8 +1080,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BGSTerminal.h</code></summary>
 
 ## [`RE/B/BGSTerminal.h`](../native/lib/commonlibf4/include/RE/B/BGSTerminal.h)
-
-### `RE::BGSTerminal`
 
 - [ ] `GetHackDifficultyLockLevel` — `LOCK_LEVEL (TESObjectREFR *)`
 - [ ] `IsTerminalRefInUse` — `static bool (TESObjectREFR *)`
@@ -1282,8 +1092,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSTerrainManager.h`](../native/lib/commonlibf4/include/RE/B/BGSTerrainManager.h)
 
-### `RE::BGSTerrainManager`
-
 - [ ] `RecomputeQuickCullData` — `void (const NiCamera *)`
 
 </details>
@@ -1293,15 +1101,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BGSTypedKeywordValue.h`](../native/lib/commonlibf4/include/RE/B/BGSTypedKeywordValue.h)
 
-### `RE::BGSTypedKeywordValueArray<TYPE>`
-
-- [ ] `AddKeyword` — `void (BGSKeyword *)`
-- [ ] `HasKeyword` — `bool (BGSKeyword *)`
-
-### `RE::detail`
-
-- [ ] `BGSKeywordGetIndexForTypedKeyword` — `std::uint16_t (BGSKeyword *, KeywordType)`
-- [ ] `BGSKeywordGetTypedKeywordByIndex` — `BGSKeyword *(KeywordType, std::uint16_t)`
+- [ ] `RE::BGSTypedKeywordValueArray<TYPE>::AddKeyword` — `void (BGSKeyword *)`
+- [ ] `RE::BGSTypedKeywordValueArray<TYPE>::HasKeyword` — `bool (BGSKeyword *)`
+- [ ] `RE::detail::BGSKeywordGetIndexForTypedKeyword` — `std::uint16_t (BGSKeyword *, KeywordType)`
+- [ ] `RE::detail::BGSKeywordGetTypedKeywordByIndex` — `BGSKeyword *(KeywordType, std::uint16_t)`
 
 </details>
 
@@ -1309,8 +1112,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSAudio.h</code></summary>
 
 ## [`RE/B/BSAudio.h`](../native/lib/commonlibf4/include/RE/B/BSAudio.h)
-
-### `RE::BSAudio`
 
 - [ ] `ApplyReverbType` — `virtual void (const std::uint8_t, const BSIReverbType *, std::uint32_t)`
 - [ ] `CreateMonitor` — `virtual std::uint32_t (float)`
@@ -1332,8 +1133,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSAudioListener.h`](../native/lib/commonlibf4/include/RE/B/BSAudioListener.h)
 
-### `RE::BSAudioListener`
-
 - [ ] `Reset` — `virtual void (float)`
 - [ ] `SetPosition` — `virtual void (const NiPoint3 &)`
 
@@ -1343,8 +1142,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSAudioManager.h</code></summary>
 
 ## [`RE/B/BSAudioManager.h`](../native/lib/commonlibf4/include/RE/B/BSAudioManager.h)
-
-### `RE::BSAudioManager`
 
 - [ ] `GetPlatformSingleton` — `static BSAudioManager *()`
 - [ ] `GetSingleton` — `static BSAudioManager *()`
@@ -1359,14 +1156,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSAudioMonitor.h`](../native/lib/commonlibf4/include/RE/B/BSAudioMonitor.h)
 
-### `RE::BSAudioMonitor::Receiver`
-
-- [ ] `GetAmplitude` — `float () const noexcept`
-
-### `RE::BSAudioMonitor::Request`
-
-- [ ] `GetID` — `std::uint16_t () const noexcept`
-- [ ] `GetSendLevel` — `float () const noexcept`
+- [ ] `RE::BSAudioMonitor::Receiver::GetAmplitude` — `float () const noexcept`
+- [ ] `RE::BSAudioMonitor::Request::GetID` — `std::uint16_t () const noexcept`
+- [ ] `RE::BSAudioMonitor::Request::GetSendLevel` — `float () const noexcept`
 
 </details>
 
@@ -1374,8 +1166,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSAudioUtil.h</code></summary>
 
 ## [`RE/B/BSAudioUtil.h`](../native/lib/commonlibf4/include/RE/B/BSAudioUtil.h)
-
-### `RE::BSAudioUtil`
 
 - [ ] `ClampFadeTimeSeconds` — `std::uint16_t (float)`
 
@@ -1385,8 +1175,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSAwardsSystemUtility.h</code></summary>
 
 ## [`RE/B/BSAwardsSystemUtility.h`](../native/lib/commonlibf4/include/RE/B/BSAwardsSystemUtility.h)
-
-### `RE::BSAwardsSystemUtility`
 
 - [ ] `DoClearAward` — `virtual void (std::int32_t)`
 - [ ] `DoDestroy` — `virtual void ()`
@@ -1403,21 +1191,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSCRC32.h`](../native/lib/commonlibf4/include/RE/B/BSCRC32.h)
 
-### `RE::BSCRC32<Key>`
-
-- [ ] `operator()` — `std::uint32_t (Key) const noexcept`
-
-### `RE::BSCRC32<std::basic_string_view<CharT>>`
-
-- [ ] `operator()` — `std::uint32_t (std::basic_string_view<CharT>) const noexcept`
-
-### `RE::BSCRC32<std::nullptr_t>`
-
-- [ ] `operator()` — `std::uint32_t (std::nullptr_t) const noexcept`
-
-### `RE::detail`
-
-- [ ] `GenerateCRC32` — `std::uint32_t (std::span<const std::uint8_t>) noexcept`
+- [ ] `RE::BSCRC32<Key>::operator()` — `std::uint32_t (Key) const noexcept`
+- [ ] `RE::BSCRC32<std::basic_string_view<CharT>>::operator()` — `std::uint32_t (std::basic_string_view<CharT>) const noexcept`
+- [ ] `RE::BSCRC32<std::nullptr_t>::operator()` — `std::uint32_t (std::nullptr_t) const noexcept`
+- [ ] `RE::detail::GenerateCRC32` — `std::uint32_t (std::span<const std::uint8_t>) noexcept`
 
 </details>
 
@@ -1425,8 +1202,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSCubeMapCamera.h</code></summary>
 
 ## [`RE/B/BSCubeMapCamera.h`](../native/lib/commonlibf4/include/RE/B/BSCubeMapCamera.h)
-
-### `RE::BSCubeMapCamera`
 
 - [ ] `Click` — `virtual void (FaceEnableFlags, bool, bool, bool)`
 
@@ -1436,8 +1211,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSCullingProcess.h</code></summary>
 
 ## [`RE/B/BSCullingProcess.h`](../native/lib/commonlibf4/include/RE/B/BSCullingProcess.h)
-
-### `RE::BSCullingProcess`
 
 - [ ] `AppendNonAccum` — `virtual void (NiAVObject *)`
 - [ ] `TestBaseVisibility` — `virtual void (BSMultiBound *)`
@@ -1451,9 +1224,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSExternalAudioIO.h`](../native/lib/commonlibf4/include/RE/B/BSExternalAudioIO.h)
 
-### `RE::BSExternalAudioIO::ExternalIOInterface`
-
-- [ ] `Request` — `virtual BSResource::ErrorCode (const BSResource::ID *, BSExternalAudioIO::ExternalLoad **)`
+- [ ] `RE::BSExternalAudioIO::ExternalIOInterface::Request` — `virtual BSResource::ErrorCode (const BSResource::ID *, BSExternalAudioIO::ExternalLoad **)`
 
 </details>
 
@@ -1461,8 +1232,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSExtraData.h</code></summary>
 
 ## [`RE/B/BSExtraData.h`](../native/lib/commonlibf4/include/RE/B/BSExtraData.h)
-
-### `RE::BSExtraData`
 
 - [ ] `CompareForUI` — `virtual bool (const BSExtraData *) const`
 - [ ] `CompareImpl` — `virtual bool (const BSExtraData &) const`
@@ -1475,33 +1244,25 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSFixedString.h`](../native/lib/commonlibf4/include/RE/B/BSFixedString.h)
 
-### `RE::BSCRC32<detail::BSFixedString<CharT, CS>>`
-
-- [ ] `operator()` — `std::uint32_t (const detail::BSFixedString<CharT, CS> &) const noexcept`
-
-### `RE::detail::BSFixedString<CharT, CS>`
-
-- [ ] `BSFixedString<CharT, CS>` — `template: void (BSFixedString<value_type, B> &&) noexcept`
-- [ ] `BSFixedString<CharT, CS>` — `template: void (const BSFixedString<value_type, B> &)`
-- [ ] `BSFixedString<CharT, CS>` — `template: void (const T &)`
-- [ ] `back` — `const_reference () const noexcept`
-- [ ] `c_str` — `const_pointer () const noexcept`
-- [ ] `contains` — `bool (std::basic_string_view<value_type>) const`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `front` — `const_reference () const noexcept`
-- [ ] `length` — `size_type () const noexcept`
-- [ ] `operator basic_string_view<type-parameter-0-0, char_traits<type-parameter-0-0>>` — `std::basic_string_view<value_type> () const noexcept`
-- [ ] `operator=` — `BSFixedString<CharT, CS> &(const volatile BSFixedString<CharT, CS> &)`
-- [ ] `operator=` — `BSFixedString<CharT, CS> &(const_pointer)`
-- [ ] `operator=` — `template: BSFixedString<CharT, CS> &(BSFixedString<value_type, B> &&)`
-- [ ] `operator=` — `template: BSFixedString<CharT, CS> &(const BSFixedString<value_type, B> &)`
-- [ ] `operator=` — `template: BSFixedString<CharT, CS> &(const T &)`
-- [ ] `size` — `size_type () const noexcept`
-
-### `formatter<RE::detail::BSFixedString<CharT, CS>, CharT>`
-
-- [ ] `format` — `template: auto (const RE::detail::BSFixedString<CharT, CS> &, FormatContext &) const`
+- [ ] `RE::BSCRC32<detail::BSFixedString<CharT, CS>>::operator()` — `std::uint32_t (const detail::BSFixedString<CharT, CS> &) const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::BSFixedString<CharT, CS>` — `template: void (BSFixedString<value_type, B> &&) noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::BSFixedString<CharT, CS>` — `template: void (const BSFixedString<value_type, B> &)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::BSFixedString<CharT, CS>` — `template: void (const T &)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::back` — `const_reference () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::c_str` — `const_pointer () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::contains` — `bool (std::basic_string_view<value_type>) const`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::data` — `const_pointer () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::empty` — `bool () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::front` — `const_reference () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::length` — `size_type () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator basic_string_view<type-parameter-0-0, char_traits<type-parameter-0-0>>` — `std::basic_string_view<value_type> () const noexcept`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator=` — `BSFixedString<CharT, CS> &(const volatile BSFixedString<CharT, CS> &)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator=` — `BSFixedString<CharT, CS> &(const_pointer)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator=` — `template: BSFixedString<CharT, CS> &(BSFixedString<value_type, B> &&)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator=` — `template: BSFixedString<CharT, CS> &(const BSFixedString<value_type, B> &)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::operator=` — `template: BSFixedString<CharT, CS> &(const T &)`
+- [ ] `RE::detail::BSFixedString<CharT, CS>::size` — `size_type () const noexcept`
+- [ ] `formatter<RE::detail::BSFixedString<CharT, CS>, CharT>::format` — `template: auto (const RE::detail::BSFixedString<CharT, CS> &, FormatContext &) const`
 
 </details>
 
@@ -1509,8 +1270,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSGFxDisplayObject.h</code></summary>
 
 ## [`RE/B/BSGFxDisplayObject.h`](../native/lib/commonlibf4/include/RE/B/BSGFxDisplayObject.h)
-
-### `RE::BSGFxDisplayObject`
 
 - [ ] `RemoveChild` — `void (const BSGFxDisplayObject &) const`
 
@@ -1521,8 +1280,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSGFxFunctionBase.h`](../native/lib/commonlibf4/include/RE/B/BSGFxFunctionBase.h)
 
-### `RE::BSGFxFunctionBase`
-
 - [ ] `CallFlashFunction` — `virtual void (const Scaleform::GFx::FunctionHandler::Params &)`
 
 </details>
@@ -1531,8 +1288,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSGFxFunctionHandler.h</code></summary>
 
 ## [`RE/B/BSGFxFunctionHandler.h`](../native/lib/commonlibf4/include/RE/B/BSGFxFunctionHandler.h)
-
-### `RE::BSGFxFunctionHandler`
 
 - [ ] `Call` — `virtual void (const Scaleform::GFx::FunctionHandler::Params &)`
 
@@ -1543,8 +1298,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSGFxObject.h`](../native/lib/commonlibf4/include/RE/B/BSGFxObject.h)
 
-### `RE::BSGFxObject`
-
 - [ ] `AcquireFlashObjectByMemberName` — `Scaleform::GFx::Value *(const Scaleform::GFx::Value &, const char *)`
 - [ ] `AcquireFlashObjectByPath` — `Scaleform::GFx::Value *(const Scaleform::GFx::Movie &, const char *)`
 
@@ -1554,8 +1307,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSGFxShaderFXTarget.h</code></summary>
 
 ## [`RE/B/BSGFxShaderFXTarget.h`](../native/lib/commonlibf4/include/RE/B/BSGFxShaderFXTarget.h)
-
-### `RE::BSGFxShaderFXTarget`
 
 - [ ] `AppendShaderFXInfos` — `virtual void (BSTArray<UIShaderFXInfo> &, BSTArray<UIShaderFXInfo> &)`
 - [ ] `CreateAndSetFiltersToColor` — `void (const NiColor &, float)`
@@ -1571,8 +1322,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSGeometry.h</code></summary>
 
 ## [`RE/B/BSGeometry.h`](../native/lib/commonlibf4/include/RE/B/BSGeometry.h)
-
-### `RE::BSGeometry`
 
 - [ ] `GetCustomIndexBuffer` — `virtual BSGraphics::IndexBuffer *()`
 - [ ] `GetRenderableTris` — `virtual std::uint32_t (std::uint32_t)`
@@ -1590,51 +1339,31 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSGraphics.h`](../native/lib/commonlibf4/include/RE/B/BSGraphics.h)
 
-### `RE::BSGraphics`
-
 - [ ] `GetCurrentRendererWindow` — `RendererWindow *()`
 - [ ] `GetRendererData` — `RendererData *()`
-
-### `RE::BSGraphics::RenderTargetManager`
-
-- [ ] `GetSingleton` — `static RenderTargetManager *()`
-- [ ] `SetEnableDynamicResolution` — `void (bool)`
-
-### `RE::BSGraphics::Renderer`
-
-- [ ] `Begin` — `void (std::uint32_t)`
-- [ ] `DecRef` — `void (Buffer *)`
-- [ ] `End` — `void ()`
-- [ ] `IncRef` — `void (Buffer *)`
-- [ ] `Lock` — `void ()`
-- [ ] `Unlock` — `void ()`
-
-### `RE::BSGraphics::RendererWindow`
-
-- [ ] `GetWindowRect` — `template: NiRect<T> () const`
-
-### `RE::BSGraphics::State`
-
-- [ ] `GetSingleton` — `static State *()`
-
-### `RE::BSGraphics::Utility`
-
-- [ ] `ConvertHALFToNiPoint3Stream` — `void (const std::uint16_t *, NiPoint3 *, std::uint32_t, std::uint32_t)`
-- [ ] `ConvertNiPoint3ToHALFStream` — `void (const NiPoint3 *, std::uint16_t *, std::uint32_t)`
-- [ ] `PackVertexData` — `std::uint64_t (std::uint32_t, NiPoint3 *, NiPoint2 *, NiColorA *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, std::uint8_t *, NiColorA *, NiColorA *, float *, void *, std::uint32_t *, std::uint16_t *, std::uint32_t, std::uint16_t *, std::uint32_t)`
-- [ ] `UnpackVertexData` — `void (const std::uint8_t *, const std::uint16_t, const std::uint64_t, NiPoint3 *, NiPoint2 *, NiPoint2 *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, std::uint8_t *, std::uint8_t *, std::uint8_t *, std::uint8_t *)`
-
-### `RE::BSGraphics::VertexDesc`
-
-- [ ] `ClearAttributeOffsets` — `void ()`
-- [ ] `ClearFlag` — `void (Vertex::Flags)`
-- [ ] `GetAttributeOffset` — `std::uint32_t (Vertex::Attribute) const`
-- [ ] `GetFlags` — `Vertex::Flags () const`
-- [ ] `GetSize` — `std::uint32_t ()`
-- [ ] `HasFlag` — `bool (Vertex::Flags) const`
-- [ ] `SetAttributeOffset` — `void (Vertex::Attribute, std::uint32_t)`
-- [ ] `SetFlag` — `void (Vertex::Flags)`
-- [ ] `SetFlags` — `void (Vertex::Flags)`
+- [ ] `RE::BSGraphics::RenderTargetManager::GetSingleton` — `static RenderTargetManager *()`
+- [ ] `RE::BSGraphics::RenderTargetManager::SetEnableDynamicResolution` — `void (bool)`
+- [ ] `RE::BSGraphics::Renderer::Begin` — `void (std::uint32_t)`
+- [ ] `RE::BSGraphics::Renderer::DecRef` — `void (Buffer *)`
+- [ ] `RE::BSGraphics::Renderer::End` — `void ()`
+- [ ] `RE::BSGraphics::Renderer::IncRef` — `void (Buffer *)`
+- [ ] `RE::BSGraphics::Renderer::Lock` — `void ()`
+- [ ] `RE::BSGraphics::Renderer::Unlock` — `void ()`
+- [ ] `RE::BSGraphics::RendererWindow::GetWindowRect` — `template: NiRect<T> () const`
+- [ ] `RE::BSGraphics::State::GetSingleton` — `static State *()`
+- [ ] `RE::BSGraphics::Utility::ConvertHALFToNiPoint3Stream` — `void (const std::uint16_t *, NiPoint3 *, std::uint32_t, std::uint32_t)`
+- [ ] `RE::BSGraphics::Utility::ConvertNiPoint3ToHALFStream` — `void (const NiPoint3 *, std::uint16_t *, std::uint32_t)`
+- [ ] `RE::BSGraphics::Utility::PackVertexData` — `std::uint64_t (std::uint32_t, NiPoint3 *, NiPoint2 *, NiColorA *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, std::uint8_t *, NiColorA *, NiColorA *, float *, void *, std::uint32_t *, std::uint16_t *, std::uint32_t, std::uint16_t *, std::uint32_t)`
+- [ ] `RE::BSGraphics::Utility::UnpackVertexData` — `void (const std::uint8_t *, const std::uint16_t, const std::uint64_t, NiPoint3 *, NiPoint2 *, NiPoint2 *, NiPoint3 *, NiPoint3 *, NiPoint3 *, NiColorA *, NiColorA *, std::uint8_t *, std::uint8_t *, std::uint8_t *, std::uint8_t *)`
+- [ ] `RE::BSGraphics::VertexDesc::ClearAttributeOffsets` — `void ()`
+- [ ] `RE::BSGraphics::VertexDesc::ClearFlag` — `void (Vertex::Flags)`
+- [ ] `RE::BSGraphics::VertexDesc::GetAttributeOffset` — `std::uint32_t (Vertex::Attribute) const`
+- [ ] `RE::BSGraphics::VertexDesc::GetFlags` — `Vertex::Flags () const`
+- [ ] `RE::BSGraphics::VertexDesc::GetSize` — `std::uint32_t ()`
+- [ ] `RE::BSGraphics::VertexDesc::HasFlag` — `bool (Vertex::Flags) const`
+- [ ] `RE::BSGraphics::VertexDesc::SetAttributeOffset` — `void (Vertex::Attribute, std::uint32_t)`
+- [ ] `RE::BSGraphics::VertexDesc::SetFlag` — `void (Vertex::Flags)`
+- [ ] `RE::BSGraphics::VertexDesc::SetFlags` — `void (Vertex::Flags)`
 
 </details>
 
@@ -1642,8 +1371,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSHandleRefObject.h</code></summary>
 
 ## [`RE/B/BSHandleRefObject.h`](../native/lib/commonlibf4/include/RE/B/BSHandleRefObject.h)
-
-### `RE::BSHandleRefObject`
 
 - [ ] `DecRefCount` — `std::uint32_t ()`
 - [ ] `IncRefCount` — `void ()`
@@ -1656,10 +1383,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSHavok.h`](../native/lib/commonlibf4/include/RE/B/BSHavok.h)
 
-### `RE`
-
-- [ ] `HK_TO_NI` — `template: T1 (const T2 &) noexcept`
-- [ ] `NI_TO_HK` — `template: T1 (const T2 &) noexcept`
+- [ ] `RE::HK_TO_NI` — `template: T1 (const T2 &) noexcept`
+- [ ] `RE::NI_TO_HK` — `template: T1 (const T2 &) noexcept`
 
 </details>
 
@@ -1667,8 +1392,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSIAudioEffectChain.h</code></summary>
 
 ## [`RE/B/BSIAudioEffectChain.h`](../native/lib/commonlibf4/include/RE/B/BSIAudioEffectChain.h)
-
-### `RE::BSIAudioEffectChain`
 
 - [ ] `ForEachEffectImpl` — `virtual void (const BSIAudioEffectVisitorBase &) const`
 - [ ] `GetDebugID` — `virtual const char *() const`
@@ -1680,8 +1403,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSIMusicTrack.h</code></summary>
 
 ## [`RE/B/BSIMusicTrack.h`](../native/lib/commonlibf4/include/RE/B/BSIMusicTrack.h)
-
-### `RE::BSIMusicTrack`
 
 - [ ] `DoClearDucking` — `virtual void ()`
 - [ ] `DoFinish` — `virtual void (bool, float)`
@@ -1701,8 +1422,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSIMusicType.h`](../native/lib/commonlibf4/include/RE/B/BSIMusicType.h)
 
-### `RE::BSIMusicType`
-
 - [ ] `DoApplyDuckingAttenuation` — `virtual void (std::uint16_t)`
 - [ ] `DoClearDucking` — `virtual void ()`
 - [ ] `DoFinish` — `virtual void (bool)`
@@ -1717,8 +1436,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSIReverbType.h</code></summary>
 
 ## [`RE/B/BSIReverbType.h`](../native/lib/commonlibf4/include/RE/B/BSIReverbType.h)
-
-### `RE::BSIReverbType`
 
 - [ ] `DoGetDecayHFRatio` — `virtual float () const`
 - [ ] `DoGetDecayTime` — `virtual float () const`
@@ -1738,8 +1455,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSISoundCategory.h</code></summary>
 
 ## [`RE/B/BSISoundCategory.h`](../native/lib/commonlibf4/include/RE/B/BSISoundCategory.h)
-
-### `RE::BSISoundCategory`
 
 - [ ] `CategoryMute` — `virtual bool () const`
 - [ ] `CategoryPaused` — `virtual bool () const`
@@ -1764,8 +1479,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSISoundDescriptor.h`](../native/lib/commonlibf4/include/RE/B/BSISoundDescriptor.h)
 
-### `RE::BSISoundDescriptor`
-
 - [ ] `DoAudibilityTest` — `virtual bool (float) const`
 - [ ] `DoGetMultiResolves` — `virtual bool () const`
 - [ ] `DoMultiResolve` — `virtual bool (BSScrapArray<Resolution> &, ExtraResolutionData *) const`
@@ -1777,8 +1490,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSISoundOutputModel.h</code></summary>
 
 ## [`RE/B/BSISoundOutputModel.h`](../native/lib/commonlibf4/include/RE/B/BSISoundOutputModel.h)
-
-### `RE::BSISoundOutputModel`
 
 - [ ] `DoGetAttenuatesWithDistance` — `virtual bool () const`
 - [ ] `DoGetAttenuation` — `virtual const BSIAttenuationCharacteristics *() const`
@@ -1803,8 +1514,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSIdleInputWatcher.h`](../native/lib/commonlibf4/include/RE/B/BSIdleInputWatcher.h)
 
-### `RE::BSIdleInputWatcher`
-
 - [ ] `GetSingleton` — `static BSIdleInputWatcher *()`
 
 </details>
@@ -1813,8 +1522,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSInputDevice.h</code></summary>
 
 ## [`RE/B/BSInputDevice.h`](../native/lib/commonlibf4/include/RE/B/BSInputDevice.h)
-
-### `RE::BSInputDevice`
 
 - [ ] `ClearInputState` — `virtual void ()`
 - [ ] `Initialize` — `virtual void ()`
@@ -1829,8 +1536,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSInputDeviceManager.h`](../native/lib/commonlibf4/include/RE/B/BSInputDeviceManager.h)
 
-### `RE::BSInputDeviceManager`
-
 - [ ] `GetGamepad` — `BSInputDevice *() const noexcept`
 - [ ] `GetSingleton` — `static BSInputDeviceManager *()`
 - [ ] `IsGamepadConnected` — `bool () const`
@@ -1842,8 +1547,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSInputEnableLayer.h`](../native/lib/commonlibf4/include/RE/B/BSInputEnableLayer.h)
 
-### `RE::BSInputEnableLayer`
-
 - [ ] `DecRef` — `std::uint32_t () const`
 - [ ] `IncRef` — `std::uint32_t () const`
 
@@ -1853,8 +1556,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSInputEnableManager.h</code></summary>
 
 ## [`RE/B/BSInputEnableManager.h`](../native/lib/commonlibf4/include/RE/B/BSInputEnableManager.h)
-
-### `RE::BSInputEnableManager`
 
 - [ ] `AllocateNewLayer` — `bool (BSTSmartPointer<BSInputEnableLayer> &, const char *)`
 - [ ] `ClearForcedState` — `void ()`
@@ -1871,8 +1572,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSInputEventReceiver.h`](../native/lib/commonlibf4/include/RE/B/BSInputEventReceiver.h)
 
-### `RE::BSInputEventReceiver`
-
 - [ ] `PerformInputProcessing` — `virtual void (const InputEvent *)`
 
 </details>
@@ -1881,8 +1580,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSInputEventUser.h</code></summary>
 
 ## [`RE/B/BSInputEventUser.h`](../native/lib/commonlibf4/include/RE/B/BSInputEventUser.h)
-
-### `RE::BSInputEventUser`
 
 - [ ] `OnButtonEvent` — `virtual void (const ButtonEvent *)`
 - [ ] `OnCharacterEvent` — `virtual void (const CharacterEvent *)`
@@ -1900,8 +1597,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSIntrusiveRefCounted.h`](../native/lib/commonlibf4/include/RE/B/BSIntrusiveRefCounted.h)
 
-### `RE::BSIntrusiveRefCounted`
-
 - [ ] `DecRef` — `std::uint32_t () const`
 - [ ] `IncRef` — `std::uint32_t () const`
 - [ ] `QRefCount` — `std::uint32_t () const noexcept`
@@ -1912,8 +1607,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSLightingShaderMaterialBase.h</code></summary>
 
 ## [`RE/B/BSLightingShaderMaterialBase.h`](../native/lib/commonlibf4/include/RE/B/BSLightingShaderMaterialBase.h)
-
-### `RE::BSLightingShaderMaterialBase`
 
 - [ ] `ClearTextures` — `virtual void ()`
 - [ ] `DoReceiveValuesFromRootMaterial` — `virtual void (const BSShaderData &)`
@@ -1934,8 +1627,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSMaterialObject.h`](../native/lib/commonlibf4/include/RE/B/BSMaterialObject.h)
 
-### `RE::BSMaterialObject`
-
 - [ ] `EnsureLoaded` — `virtual void ()`
 
 </details>
@@ -1944,8 +1635,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSMemStorage.h</code></summary>
 
 ## [`RE/B/BSMemStorage.h`](../native/lib/commonlibf4/include/RE/B/BSMemStorage.h)
-
-### `RE::BSMemStorage`
 
 - [ ] `GetPosition` — `virtual std::size_t () const`
 - [ ] `GetSize` — `virtual std::size_t () const`
@@ -1960,8 +1649,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSModelDB.h`](../native/lib/commonlibf4/include/RE/B/BSModelDB.h)
 
-### `RE::BSModelDB`
-
 - [ ] `Demand` — `static BSResource::ErrorCode (const char *, Handle &, const DBTraits::ArgsType &)`
 - [ ] `Demand` — `static BSResource::ErrorCode (const char *, NiPointer<NiNode> *, const DBTraits::ArgsType &)`
 
@@ -1972,8 +1659,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSMultiBoundAABB.h`](../native/lib/commonlibf4/include/RE/B/BSMultiBoundAABB.h)
 
-### `RE::BSMultiBoundAABB`
-
 - [ ] `IntersectPlane` — `virtual bool (const NiPlane *)`
 
 </details>
@@ -1982,8 +1667,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSMultiBoundNode.h</code></summary>
 
 ## [`RE/B/BSMultiBoundNode.h`](../native/lib/commonlibf4/include/RE/B/BSMultiBoundNode.h)
-
-### `RE::BSMultiBoundNode`
 
 - [ ] `CheckBound` — `virtual BSMultiBoundShape::BSMBIntersectResult (const BSMultiBound *)`
 - [ ] `CheckBound` — `virtual BSMultiBoundShape::BSMBIntersectResult (const NiBound *)`
@@ -1996,8 +1679,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSMultiBoundShape.h</code></summary>
 
 ## [`RE/B/BSMultiBoundShape.h`](../native/lib/commonlibf4/include/RE/B/BSMultiBoundShape.h)
-
-### `RE::BSMultiBoundShape`
 
 - [ ] `CheckBound` — `virtual BSMBIntersectResult (const BSMultiBound *)`
 - [ ] `CheckBound` — `virtual BSMBIntersectResult (const NiBound *)`
@@ -2017,8 +1698,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSNavmesh.h`](../native/lib/commonlibf4/include/RE/B/BSNavmesh.h)
 
-### `RE::BSNavmesh`
-
 - [ ] `QNavmeshID` — `virtual std::uint32_t () const`
 
 </details>
@@ -2027,8 +1706,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSNavmeshInfoMap.h</code></summary>
 
 ## [`RE/B/BSNavmeshInfoMap.h`](../native/lib/commonlibf4/include/RE/B/BSNavmeshInfoMap.h)
-
-### `RE::BSNavmeshInfoMap`
 
 - [ ] `BuildListOfConnectedInfos` — `virtual void (const BSNavmeshInfo *, BSTArray<BSNavmeshInfo *> *)`
 - [ ] `ForEach` — `virtual void (IVisitor &)`
@@ -2043,8 +1720,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSOcclusionShape.h`](../native/lib/commonlibf4/include/RE/B/BSOcclusionShape.h)
 
-### `RE::BSOcclusionShape`
-
 - [ ] `GetIsBox` — `virtual bool () const`
 - [ ] `GetIsPlane` — `virtual bool () const`
 
@@ -2055,38 +1730,27 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSPointerHandle.h`](../native/lib/commonlibf4/include/RE/B/BSPointerHandle.h)
 
-### `RE::BSCRC32<BSPointerHandle<T>>`
-
-- [ ] `operator()` — `std::uint32_t (const BSPointerHandle<T> &) const noexcept`
-
-### `RE::BSPointerHandle<T, Handle>`
-
-- [ ] `BSPointerHandle<type-parameter-0-0, type-parameter-0-1>` — `template: void (BSPointerHandle<Y, Handle>) noexcept`
-- [ ] `BSPointerHandle<type-parameter-0-0, type-parameter-0-1>` — `template: void (Y *)`
-- [ ] `get` — `NiPointer<T> () const`
-- [ ] `get_handle` — `Handle::HandleType () noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `NiPointer<T> () const noexcept`
-- [ ] `operator->` — `NiPointer<T> () const noexcept`
-- [ ] `operator=` — `template: BSPointerHandle<type-parameter-0-0, type-parameter-0-1> &(BSPointerHandle<Y, Handle>) noexcept`
-- [ ] `operator=` — `template: BSPointerHandle<type-parameter-0-0, type-parameter-0-1> &(Y *)`
-- [ ] `reset` — `void () noexcept`
-
-### `RE::BSPointerHandleManagerInterface<T, Manager>`
-
-- [ ] `CreateHandle` — `static BSPointerHandle<T> (T *)`
-- [ ] `GetHandle` — `static BSPointerHandle<T> (T *)`
-- [ ] `GetSmartPointer` — `static NiPointer<T> (const BSPointerHandle<T> &)`
-- [ ] `GetSmartPointer` — `static bool (const BSPointerHandle<T> &, NiPointer<T> &)`
-
-### `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>`
-
-- [ ] `has_value` — `bool () const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator=` — `BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &(HandleType) noexcept`
-- [ ] `operator=` — `BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &(const BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &) noexcept`
-- [ ] `reset` — `void () noexcept`
-- [ ] `value` — `HandleType () const noexcept`
+- [ ] `RE::BSCRC32<BSPointerHandle<T>>::operator()` — `std::uint32_t (const BSPointerHandle<T> &) const noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::BSPointerHandle<type-parameter-0-0, type-parameter-0-1>` — `template: void (BSPointerHandle<Y, Handle>) noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::BSPointerHandle<type-parameter-0-0, type-parameter-0-1>` — `template: void (Y *)`
+- [ ] `RE::BSPointerHandle<T, Handle>::get` — `NiPointer<T> () const`
+- [ ] `RE::BSPointerHandle<T, Handle>::get_handle` — `Handle::HandleType () noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::operator bool` — `bool () const noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::operator*` — `NiPointer<T> () const noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::operator->` — `NiPointer<T> () const noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::operator=` — `template: BSPointerHandle<type-parameter-0-0, type-parameter-0-1> &(BSPointerHandle<Y, Handle>) noexcept`
+- [ ] `RE::BSPointerHandle<T, Handle>::operator=` — `template: BSPointerHandle<type-parameter-0-0, type-parameter-0-1> &(Y *)`
+- [ ] `RE::BSPointerHandle<T, Handle>::reset` — `void () noexcept`
+- [ ] `RE::BSPointerHandleManagerInterface<T, Manager>::CreateHandle` — `static BSPointerHandle<T> (T *)`
+- [ ] `RE::BSPointerHandleManagerInterface<T, Manager>::GetHandle` — `static BSPointerHandle<T> (T *)`
+- [ ] `RE::BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer` — `static NiPointer<T> (const BSPointerHandle<T> &)`
+- [ ] `RE::BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer` — `static bool (const BSPointerHandle<T> &, NiPointer<T> &)`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::has_value` — `bool () const noexcept`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::operator bool` — `bool () const noexcept`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::operator=` — `BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &(HandleType) noexcept`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::operator=` — `BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &(const BSUntypedPointerHandle<value-parameter-0-0, value-parameter-0-1> &) noexcept`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::reset` — `void () noexcept`
+- [ ] `RE::BSUntypedPointerHandle<FREE_LIST_BITS, AGE_SHIFT>::value` — `HandleType () const noexcept`
 
 </details>
 
@@ -2094,8 +1758,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSRandom.h</code></summary>
 
 ## [`RE/B/BSRandom.h`](../native/lib/commonlibf4/include/RE/B/BSRandom.h)
-
-### `RE::BSRandom`
 
 - [ ] `Float` — `float (float, float)`
 - [ ] `Float0To1` — `float ()`
@@ -2109,8 +1771,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSReloadShaderI.h`](../native/lib/commonlibf4/include/RE/B/BSReloadShaderI.h)
 
-### `RE::BSReloadShaderI`
-
 - [ ] `ReloadShaders` — `virtual void (BSIStream *)`
 
 </details>
@@ -2119,8 +1779,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSResource.h</code></summary>
 
 ## [`RE/B/BSResource.h`](../native/lib/commonlibf4/include/RE/B/BSResource.h)
-
-### `RE::BSResource`
 
 - [ ] `GetOrCreateStream` — `ErrorCode (const char *, BSTSmartPointer<Stream> &, bool, Location *)`
 - [ ] `RegisterLocation` — `void (Location *, std::uint32_t)`
@@ -2131,8 +1789,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSResourceNiBinaryStream.h</code></summary>
 
 ## [`RE/B/BSResourceNiBinaryStream.h`](../native/lib/commonlibf4/include/RE/B/BSResourceNiBinaryStream.h)
-
-### `RE::BSResourceNiBinaryStream`
 
 - [ ] `BinaryStreamWithRescan` — `static BSResourceNiBinaryStream *(const char *)`
 - [ ] `DoRead` — `virtual std::size_t (void *, std::size_t)`
@@ -2149,8 +1805,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResourceStreamParser.h`](../native/lib/commonlibf4/include/RE/B/BSResourceStreamParser.h)
 
-### `RE::BSResourceStreamParser`
-
 - [ ] `Begin` — `virtual bool ()`
 - [ ] `End` — `virtual void ()`
 - [ ] `GetStream` — `virtual NiBinaryStream *()`
@@ -2162,16 +1816,14 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_Archive2_AsyncReaderStream.h`](../native/lib/commonlibf4/include/RE/B/BSResource_Archive2_AsyncReaderStream.h)
 
-### `RE::BSResource::Archive2::AsyncReaderStream`
-
-- [ ] `DoClone` — `virtual void (BSTSmartPointer<AsyncStream> &) const`
-- [ ] `DoClose` — `virtual void ()`
-- [ ] `DoOpen` — `virtual ErrorCode ()`
-- [ ] `DoStartPacketAlignedBufferedRead` — `virtual ErrorCode (PacketAlignedBuffer *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoStartRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoStartWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoTruncate` — `virtual ErrorCode (std::uint64_t) const`
-- [ ] `DoWait` — `virtual ErrorCode (std::uint64_t &, bool)`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoClone` — `virtual void (BSTSmartPointer<AsyncStream> &) const`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoClose` — `virtual void ()`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoOpen` — `virtual ErrorCode ()`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoStartPacketAlignedBufferedRead` — `virtual ErrorCode (PacketAlignedBuffer *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoStartRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoStartWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoTruncate` — `virtual ErrorCode (std::uint64_t) const`
+- [ ] `RE::BSResource::Archive2::AsyncReaderStream::DoWait` — `virtual ErrorCode (std::uint64_t &, bool)`
 
 </details>
 
@@ -2180,10 +1832,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_Archive2_Index.h`](../native/lib/commonlibf4/include/RE/B/BSResource_Archive2_Index.h)
 
-### `RE::BSResource::Archive2::Index::EntryHeader`
-
-- [ ] `IsChunk` — `bool () const noexcept`
-- [ ] `IsLoose` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::Index::EntryHeader::IsChunk` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::Index::EntryHeader::IsLoose` — `bool () const noexcept`
 
 </details>
 
@@ -2192,26 +1842,24 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_Archive2_ReaderStream.h`](../native/lib/commonlibf4/include/RE/B/BSResource_Archive2_ReaderStream.h)
 
-### `RE::BSResource::Archive2::ReaderStream`
-
-- [ ] `CtxInFullRead` — `bool () const noexcept`
-- [ ] `CtxInScrapHeap` — `bool () const noexcept`
-- [ ] `CtxMultiplexed` — `bool () const noexcept`
-- [ ] `DoClone` — `virtual void (BSTSmartPointer<Stream> &) const`
-- [ ] `DoClose` — `virtual void ()`
-- [ ] `DoCreateAsync` — `virtual ErrorCode (BSTSmartPointer<AsyncStream> &) const`
-- [ ] `DoGetIsFromArchive` — `virtual bool () const`
-- [ ] `DoGetKey` — `virtual std::uint64_t () const`
-- [ ] `DoGetName` — `virtual bool (BSFixedString &) const`
-- [ ] `DoOpen` — `virtual ErrorCode ()`
-- [ ] `DoPrefetchAll` — `virtual ErrorCode (std::uint32_t) const`
-- [ ] `DoRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
-- [ ] `DoSeek` — `virtual ErrorCode (std::int64_t, SeekMode, std::uint64_t &) const`
-- [ ] `DoWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
-- [ ] `HasEmbeddedName` — `bool () const noexcept`
-- [ ] `IsCompressed` — `bool () const noexcept`
-- [ ] `IsCompressedPlatform` — `bool () const noexcept`
-- [ ] `IsCompressedStandard` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::CtxInFullRead` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::CtxInScrapHeap` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::CtxMultiplexed` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoClone` — `virtual void (BSTSmartPointer<Stream> &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoClose` — `virtual void ()`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoCreateAsync` — `virtual ErrorCode (BSTSmartPointer<AsyncStream> &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoGetIsFromArchive` — `virtual bool () const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoGetKey` — `virtual std::uint64_t () const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoGetName` — `virtual bool (BSFixedString &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoOpen` — `virtual ErrorCode ()`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoPrefetchAll` — `virtual ErrorCode (std::uint32_t) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoSeek` — `virtual ErrorCode (std::int64_t, SeekMode, std::uint64_t &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::DoWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Archive2::ReaderStream::HasEmbeddedName` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::IsCompressed` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::IsCompressedPlatform` — `bool () const noexcept`
+- [ ] `RE::BSResource::Archive2::ReaderStream::IsCompressedStandard` — `bool () const noexcept`
 
 </details>
 
@@ -2220,15 +1868,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_AsyncStream.h`](../native/lib/commonlibf4/include/RE/B/BSResource_AsyncStream.h)
 
-### `RE::BSResource::AsyncStream`
-
-- [ ] `DoClone` — `virtual void (BSTSmartPointer<AsyncStream> &) const`
-- [ ] `DoPrefetchAt` — `virtual ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
-- [ ] `DoStartPacketAlignedBufferedRead` — `virtual ErrorCode (PacketAlignedBuffer *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoStartRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoStartWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t) const`
-- [ ] `DoTruncate` — `virtual ErrorCode (std::uint64_t) const`
-- [ ] `DoWait` — `virtual ErrorCode (std::uint64_t &, bool)`
+- [ ] `RE::BSResource::AsyncStream::DoClone` — `virtual void (BSTSmartPointer<AsyncStream> &) const`
+- [ ] `RE::BSResource::AsyncStream::DoPrefetchAt` — `virtual ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
+- [ ] `RE::BSResource::AsyncStream::DoStartPacketAlignedBufferedRead` — `virtual ErrorCode (PacketAlignedBuffer *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::AsyncStream::DoStartRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::AsyncStream::DoStartWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t) const`
+- [ ] `RE::BSResource::AsyncStream::DoTruncate` — `virtual ErrorCode (std::uint64_t) const`
+- [ ] `RE::BSResource::AsyncStream::DoWait` — `virtual ErrorCode (std::uint64_t &, bool)`
 
 </details>
 
@@ -2237,9 +1883,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_EntryDBBaseUtil.h`](../native/lib/commonlibf4/include/RE/B/BSResource_EntryDBBaseUtil.h)
 
-### `RE::BSResource::EntryDBBaseUtil`
-
-- [ ] `ReleaseEntryAction` — `static bool (EntryBase *)`
+- [ ] `RE::BSResource::EntryDBBaseUtil::ReleaseEntryAction` — `static bool (EntryBase *)`
 
 </details>
 
@@ -2248,9 +1892,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_FileID.h`](../native/lib/commonlibf4/include/RE/B/BSResource_FileID.h)
 
-### `RE::BSResource::FileID`
-
-- [ ] `operator==` — `bool (const FileID &) const noexcept`
+- [ ] `RE::BSResource::FileID::operator==` — `bool (const FileID &) const noexcept`
 
 </details>
 
@@ -2259,9 +1901,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_GlobalLocations.h`](../native/lib/commonlibf4/include/RE/B/BSResource_GlobalLocations.h)
 
-### `RE::BSResource::GlobalLocations`
-
-- [ ] `GetSingleton` — `static GlobalLocations *()`
+- [ ] `RE::BSResource::GlobalLocations::GetSingleton` — `static GlobalLocations *()`
 
 </details>
 
@@ -2270,9 +1910,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_GlobalPaths.h`](../native/lib/commonlibf4/include/RE/B/BSResource_GlobalPaths.h)
 
-### `RE::BSResource::GlobalPaths`
-
-- [ ] `GetSingleton` — `static GlobalPaths *()`
+- [ ] `RE::BSResource::GlobalPaths::GetSingleton` — `static GlobalPaths *()`
 
 </details>
 
@@ -2281,13 +1919,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_ICacheDriveOp.h`](../native/lib/commonlibf4/include/RE/B/BSResource_ICacheDriveOp.h)
 
-### `RE::BSResource::ICacheDriveOp`
-
-- [ ] `OnComplete` — `virtual void (CacheDrive &)`
-- [ ] `OnError` — `virtual void (CacheDrive &)`
-- [ ] `OnInit` — `virtual void (CacheDrive &)`
-- [ ] `OnPacketWrite` — `virtual void (CacheDrive &, std::uint64_t)`
-- [ ] `OnValid` — `virtual void (CacheDrive &)`
+- [ ] `RE::BSResource::ICacheDriveOp::OnComplete` — `virtual void (CacheDrive &)`
+- [ ] `RE::BSResource::ICacheDriveOp::OnError` — `virtual void (CacheDrive &)`
+- [ ] `RE::BSResource::ICacheDriveOp::OnInit` — `virtual void (CacheDrive &)`
+- [ ] `RE::BSResource::ICacheDriveOp::OnPacketWrite` — `virtual void (CacheDrive &, std::uint64_t)`
+- [ ] `RE::BSResource::ICacheDriveOp::OnValid` — `virtual void (CacheDrive &)`
 
 </details>
 
@@ -2296,10 +1932,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_ID.h`](../native/lib/commonlibf4/include/RE/B/BSResource_ID.h)
 
-### `RE::BSResource::ID`
-
-- [ ] `GenerateFromPath` — `void (const char *)`
-- [ ] `operator==` — `bool (const ID &) const noexcept`
+- [ ] `RE::BSResource::ID::GenerateFromPath` — `void (const char *)`
+- [ ] `RE::BSResource::ID::operator==` — `bool (const ID &) const noexcept`
 
 </details>
 
@@ -2308,22 +1942,14 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_IEntryDB.h`](../native/lib/commonlibf4/include/RE/B/BSResource_IEntryDB.h)
 
-### `RE::BSResource::IEntryDB`
-
-- [ ] `CancelLoads` — `virtual void ()`
-- [ ] `DoLoadIfSameOrBetter` — `virtual bool (std::uint32_t)`
-- [ ] `DoMergeLoadsFromTo` — `virtual void (std::uint32_t, std::uint32_t)`
-- [ ] `FlushReleases` — `virtual void ()`
-- [ ] `UserFlush` — `virtual std::uint32_t (NotifyLoadDone *, std::uint32_t)`
-
-### `RE::BSResource::IEntryDB::NotifyLoadDone`
-
-- [ ] `operator()` — `virtual void ()`
-
-### `RE::BSResource::IEntryDB::PostFlushNotify`
-
-- [ ] `DoOnFinalize` — `virtual void ()`
-- [ ] `DoOnNotify` — `virtual bool ()`
+- [ ] `RE::BSResource::IEntryDB::CancelLoads` — `virtual void ()`
+- [ ] `RE::BSResource::IEntryDB::DoLoadIfSameOrBetter` — `virtual bool (std::uint32_t)`
+- [ ] `RE::BSResource::IEntryDB::DoMergeLoadsFromTo` — `virtual void (std::uint32_t, std::uint32_t)`
+- [ ] `RE::BSResource::IEntryDB::FlushReleases` — `virtual void ()`
+- [ ] `RE::BSResource::IEntryDB::UserFlush` — `virtual std::uint32_t (NotifyLoadDone *, std::uint32_t)`
+- [ ] `RE::BSResource::IEntryDB::NotifyLoadDone::operator()` — `virtual void ()`
+- [ ] `RE::BSResource::IEntryDB::PostFlushNotify::DoOnFinalize` — `virtual void ()`
+- [ ] `RE::BSResource::IEntryDB::PostFlushNotify::DoOnNotify` — `virtual bool ()`
 
 </details>
 
@@ -2332,19 +1958,17 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_Location.h`](../native/lib/commonlibf4/include/RE/B/BSResource_Location.h)
 
-### `RE::BSResource::Location`
-
-- [ ] `DoCreateAsyncStream` — `virtual ErrorCode (const char *, BSTSmartPointer<AsyncStream> &, Location *&, bool, LocationTraverser *)`
-- [ ] `DoCreateStream` — `virtual ErrorCode (const char *, BSTSmartPointer<Stream> &, Location *&, bool, LocationTraverser *)`
-- [ ] `DoDelete` — `virtual ErrorCode (const char *)`
-- [ ] `DoGetInfo` — `virtual ErrorCode (const char *, Info &, Location *&)`
-- [ ] `DoGetInfo` — `virtual ErrorCode (const char *, Info &, LocationTraverser *)`
-- [ ] `DoGetMinimumAsyncPacketSize` — `virtual std::uint32_t () const`
-- [ ] `DoGetName` — `virtual const char *() const`
-- [ ] `DoMount` — `virtual ErrorCode ()`
-- [ ] `DoQBufferHint` — `virtual std::uint32_t () const`
-- [ ] `DoTraversePrefix` — `virtual ErrorCode (const char *, LocationTraverser &)`
-- [ ] `DoUnmount` — `virtual void ()`
+- [ ] `RE::BSResource::Location::DoCreateAsyncStream` — `virtual ErrorCode (const char *, BSTSmartPointer<AsyncStream> &, Location *&, bool, LocationTraverser *)`
+- [ ] `RE::BSResource::Location::DoCreateStream` — `virtual ErrorCode (const char *, BSTSmartPointer<Stream> &, Location *&, bool, LocationTraverser *)`
+- [ ] `RE::BSResource::Location::DoDelete` — `virtual ErrorCode (const char *)`
+- [ ] `RE::BSResource::Location::DoGetInfo` — `virtual ErrorCode (const char *, Info &, Location *&)`
+- [ ] `RE::BSResource::Location::DoGetInfo` — `virtual ErrorCode (const char *, Info &, LocationTraverser *)`
+- [ ] `RE::BSResource::Location::DoGetMinimumAsyncPacketSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSResource::Location::DoGetName` — `virtual const char *() const`
+- [ ] `RE::BSResource::Location::DoMount` — `virtual ErrorCode ()`
+- [ ] `RE::BSResource::Location::DoQBufferHint` — `virtual std::uint32_t () const`
+- [ ] `RE::BSResource::Location::DoTraversePrefix` — `virtual ErrorCode (const char *, LocationTraverser &)`
+- [ ] `RE::BSResource::Location::DoUnmount` — `virtual void ()`
 
 </details>
 
@@ -2353,11 +1977,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_LooseFileStreamBase.h`](../native/lib/commonlibf4/include/RE/B/BSResource_LooseFileStreamBase.h)
 
-### `RE::BSResource::LooseFileStreamBase`
-
-- [ ] `GetDirName` — `std::string_view () const`
-- [ ] `GetFileName` — `std::string_view () const`
-- [ ] `GetPrefix` — `std::string_view () const`
+- [ ] `RE::BSResource::LooseFileStreamBase::GetDirName` — `std::string_view () const`
+- [ ] `RE::BSResource::LooseFileStreamBase::GetFileName` — `std::string_view () const`
+- [ ] `RE::BSResource::LooseFileStreamBase::GetPrefix` — `std::string_view () const`
 
 </details>
 
@@ -2366,39 +1988,37 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_Stream.h`](../native/lib/commonlibf4/include/RE/B/BSResource_Stream.h)
 
-### `RE::BSResource::Stream`
-
-- [ ] `CreateAsync` — `ErrorCode (BSTSmartPointer<AsyncStream> &) const`
-- [ ] `CreateOp` — `ErrorCode (BSTSmartPointer<ICacheDriveOp> &, const char *) const`
-- [ ] `DoClone` — `virtual void (BSTSmartPointer<Stream> &) const`
-- [ ] `DoCreateAsync` — `virtual ErrorCode (BSTSmartPointer<AsyncStream> &) const`
-- [ ] `DoCreateOp` — `virtual ErrorCode (BSTSmartPointer<ICacheDriveOp> &, const char *) const`
-- [ ] `DoGetIsFromArchive` — `virtual bool () const`
-- [ ] `DoGetName` — `virtual bool (BSFixedString &) const`
-- [ ] `DoPrefetchAll` — `virtual ErrorCode (std::uint32_t) const`
-- [ ] `DoPrefetchAt` — `virtual ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
-- [ ] `DoQTaggedPrioritizedReadSupported` — `virtual bool () const`
-- [ ] `DoRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
-- [ ] `DoReadAt` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint64_t &) const`
-- [ ] `DoSeek` — `virtual ErrorCode (std::int64_t, SeekMode, std::uint64_t &) const`
-- [ ] `DoSetEndOfStream` — `virtual ErrorCode ()`
-- [ ] `DoStartTaggedPrioritizedRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint32_t, volatile std::uint32_t *, std::uint32_t &, BSEventFlag *) const`
-- [ ] `DoWaitTags` — `virtual ErrorCode (volatile std::uint32_t *, std::uint32_t, BSEventFlag *) const`
-- [ ] `DoWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
-- [ ] `GetName` — `bool (BSFixedString &) const`
-- [ ] `Open` — `ErrorCode (bool, bool)`
-- [ ] `PrefetchAll` — `ErrorCode (std::uint32_t) const`
-- [ ] `PrefetchAt` — `ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
-- [ ] `QBuffered` — `std::uint32_t () const`
-- [ ] `QFullReadHint` — `std::uint32_t () const`
-- [ ] `QTaggedPrioritizedReadSupported` — `bool () const`
-- [ ] `Read` — `ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
-- [ ] `ReadAt` — `ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint64_t &) const`
-- [ ] `Seek` — `ErrorCode (std::uint64_t, SeekMode, std::uint64_t &) const`
-- [ ] `SetEndOfStream` — `ErrorCode ()`
-- [ ] `StartTaggedPrioritizedRead` — `ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint32_t, volatile std::uint32_t *, std::uint32_t &, BSEventFlag *) const`
-- [ ] `WaitTags` — `ErrorCode (volatile std::uint32_t *, std::uint32_t, BSEventFlag *) const`
-- [ ] `Write` — `ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::CreateAsync` — `ErrorCode (BSTSmartPointer<AsyncStream> &) const`
+- [ ] `RE::BSResource::Stream::CreateOp` — `ErrorCode (BSTSmartPointer<ICacheDriveOp> &, const char *) const`
+- [ ] `RE::BSResource::Stream::DoClone` — `virtual void (BSTSmartPointer<Stream> &) const`
+- [ ] `RE::BSResource::Stream::DoCreateAsync` — `virtual ErrorCode (BSTSmartPointer<AsyncStream> &) const`
+- [ ] `RE::BSResource::Stream::DoCreateOp` — `virtual ErrorCode (BSTSmartPointer<ICacheDriveOp> &, const char *) const`
+- [ ] `RE::BSResource::Stream::DoGetIsFromArchive` — `virtual bool () const`
+- [ ] `RE::BSResource::Stream::DoGetName` — `virtual bool (BSFixedString &) const`
+- [ ] `RE::BSResource::Stream::DoPrefetchAll` — `virtual ErrorCode (std::uint32_t) const`
+- [ ] `RE::BSResource::Stream::DoPrefetchAt` — `virtual ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
+- [ ] `RE::BSResource::Stream::DoQTaggedPrioritizedReadSupported` — `virtual bool () const`
+- [ ] `RE::BSResource::Stream::DoRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::DoReadAt` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::DoSeek` — `virtual ErrorCode (std::int64_t, SeekMode, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::DoSetEndOfStream` — `virtual ErrorCode ()`
+- [ ] `RE::BSResource::Stream::DoStartTaggedPrioritizedRead` — `virtual ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint32_t, volatile std::uint32_t *, std::uint32_t &, BSEventFlag *) const`
+- [ ] `RE::BSResource::Stream::DoWaitTags` — `virtual ErrorCode (volatile std::uint32_t *, std::uint32_t, BSEventFlag *) const`
+- [ ] `RE::BSResource::Stream::DoWrite` — `virtual ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::GetName` — `bool (BSFixedString &) const`
+- [ ] `RE::BSResource::Stream::Open` — `ErrorCode (bool, bool)`
+- [ ] `RE::BSResource::Stream::PrefetchAll` — `ErrorCode (std::uint32_t) const`
+- [ ] `RE::BSResource::Stream::PrefetchAt` — `ErrorCode (std::uint64_t, std::uint64_t, std::uint32_t) const`
+- [ ] `RE::BSResource::Stream::QBuffered` — `std::uint32_t () const`
+- [ ] `RE::BSResource::Stream::QFullReadHint` — `std::uint32_t () const`
+- [ ] `RE::BSResource::Stream::QTaggedPrioritizedReadSupported` — `bool () const`
+- [ ] `RE::BSResource::Stream::Read` — `ErrorCode (void *, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::ReadAt` — `ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::Seek` — `ErrorCode (std::uint64_t, SeekMode, std::uint64_t &) const`
+- [ ] `RE::BSResource::Stream::SetEndOfStream` — `ErrorCode ()`
+- [ ] `RE::BSResource::Stream::StartTaggedPrioritizedRead` — `ErrorCode (void *, std::uint64_t, std::uint64_t, std::uint32_t, volatile std::uint32_t *, std::uint32_t &, BSEventFlag *) const`
+- [ ] `RE::BSResource::Stream::WaitTags` — `ErrorCode (volatile std::uint32_t *, std::uint32_t, BSEventFlag *) const`
+- [ ] `RE::BSResource::Stream::Write` — `ErrorCode (const void *, std::uint64_t, std::uint64_t &) const`
 
 </details>
 
@@ -2407,15 +2027,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSResource_StreamBase.h`](../native/lib/commonlibf4/include/RE/B/BSResource_StreamBase.h)
 
-### `RE::BSResource::StreamBase`
-
-- [ ] `DecRef` — `std::uint32_t ()`
-- [ ] `DoClose` — `virtual void ()`
-- [ ] `DoGetInfo` — `virtual ErrorCode (Info &)`
-- [ ] `DoGetKey` — `virtual std::uint64_t () const`
-- [ ] `DoOpen` — `virtual ErrorCode ()`
-- [ ] `IncRef` — `std::uint32_t ()`
-- [ ] `IsWritable` — `bool () const`
+- [ ] `RE::BSResource::StreamBase::DecRef` — `std::uint32_t ()`
+- [ ] `RE::BSResource::StreamBase::DoClose` — `virtual void ()`
+- [ ] `RE::BSResource::StreamBase::DoGetInfo` — `virtual ErrorCode (Info &)`
+- [ ] `RE::BSResource::StreamBase::DoGetKey` — `virtual std::uint64_t () const`
+- [ ] `RE::BSResource::StreamBase::DoOpen` — `virtual ErrorCode ()`
+- [ ] `RE::BSResource::StreamBase::IncRef` — `std::uint32_t ()`
+- [ ] `RE::BSResource::StreamBase::IsWritable` — `bool () const`
 
 </details>
 
@@ -2423,8 +2041,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSScaleformManager.h</code></summary>
 
 ## [`RE/B/BSScaleformManager.h`](../native/lib/commonlibf4/include/RE/B/BSScaleformManager.h)
-
-### `RE::BSScaleformManager`
 
 - [ ] `GetSingleton` — `static BSScaleformManager *()`
 - [ ] `GetTranslator` — `BSScaleformTranslator *() const`
@@ -2439,8 +2055,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScaleformRenderer.h`](../native/lib/commonlibf4/include/RE/B/BSScaleformRenderer.h)
 
-### `RE::BSScaleformRenderer`
-
 - [ ] `Initialize` — `void ()`
 
 </details>
@@ -2449,8 +2063,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSScaleformTranslator.h</code></summary>
 
 ## [`RE/B/BSScaleformTranslator.h`](../native/lib/commonlibf4/include/RE/B/BSScaleformTranslator.h)
-
-### `RE::BSScaleformTranslator`
 
 - [ ] `AddTranslations` — `void (BSStreamParser<wchar_t> *)`
 - [ ] `AddTranslationsFile` — `void (const char *)`
@@ -2463,8 +2075,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSSceneGraph.h`](../native/lib/commonlibf4/include/RE/B/BSSceneGraph.h)
 
-### `RE::BSSceneGraph`
-
 - [ ] `GetFarDistance` — `virtual float ()`
 - [ ] `GetNearDistance` — `virtual float ()`
 - [ ] `SetViewDistanceBasedOnFrameRate` — `virtual void (float)`
@@ -2476,46 +2086,32 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScriptUtil.h`](../native/lib/commonlibf4/include/RE/B/BSScriptUtil.h)
 
-### `RE::BSScript`
-
-- [ ] `<deduction guide for NativeFunction>` — `template: auto (std::string_view, std::string_view, R (*)(IVirtualMachine &, std::uint32_t, S, Args...), bool) -> NativeFunction<R (IVirtualMachine &, std::uint32_t, S, Args...), true, R, S, Args...>`
-- [ ] `<deduction guide for NativeFunction>` — `template: auto (std::string_view, std::string_view, R (*)(S, Args...), bool) -> NativeFunction<R (S, Args...), false, R, S, Args...>`
-- [ ] `GetTypeInfo` — `template: std::optional<TypeInfo> ()`
-- [ ] `GetVMTypeID` — `template: std::uint32_t () noexcept`
-- [ ] `PackVariable` — `template: void (Variable &, T &&)`
-- [ ] `PackVariable` — `template: void (Variable &, T)`
-- [ ] `PackVariable` — `template: void (Variable &, const volatile T *)`
-- [ ] `UnpackVariable` — `template: T (const Variable &)`
-- [ ] `UnpackVariable` — `template: T *(const Variable &)`
-- [ ] `UnpackVariable` — `template: const T *(const Variable &)`
-- [ ] `UnpackVariable` — `template: std::monostate (const Variable &)`
-
-### `RE::BSScript::NativeFunction<F, LONG, R, S, Args>`
-
-- [ ] `HasStub` — `virtual bool () const`
-- [ ] `MarshallAndDispatch` — `virtual bool (Variable &, Internal::VirtualMachine &, std::uint32_t, Variable &, const StackFrame &) const`
-- [ ] `NativeFunction<F, LONG, R, S, Args...>` — `template: void (std::string_view, std::string_view, Fn, bool)`
-
-### `RE::BSScript::detail`
-
-- [ ] `DispatchHelper` — `template: decltype(auto) (Variable &, Internal::VirtualMachine &, std::uint32_t, const StackFrame &, Stack &, const std::function<F> &, std::index_sequence<I...>)`
-- [ ] `GetTypeInfo` — `template: std::optional<TypeInfo> ()`
-- [ ] `PackVariable` — `template: void (Variable &, T &&)`
-- [ ] `PackVariables` — `template: BSScrapArray<Variable> (Args &&...)`
-- [ ] `UnpackVariable` — `template: T (const Variable &)`
-- [ ] `ValidateParameter` — `template: bool () noexcept`
-- [ ] `ValidateReturn` — `template: bool () noexcept`
-- [ ] `make_structure_tag` — `template: auto (REX::TStaticString<CharT, N1>, REX::TStaticString<CharT, N2>) noexcept -> REX::TStaticString<CharT, N1 + 1 + N2>`
-
-### `RE::BSScript::detail::wrapper_accessor`
-
-- [ ] `construct` — `template: T (const Variable &)`
-- [ ] `get_proxy` — `template: auto (T &&)`
-
-### `RE::BSScript::structure_wrapper<Object, Structure>`
-
-- [ ] `find` — `template: std::optional<T> (std::string_view, bool) const`
-- [ ] `insert` — `template: bool (std::string_view, T &&)`
+- [ ] `RE::BSScript::<deduction guide for NativeFunction>` — `template: auto (std::string_view, std::string_view, R (*)(IVirtualMachine &, std::uint32_t, S, Args...), bool) -> NativeFunction<R (IVirtualMachine &, std::uint32_t, S, Args...), true, R, S, Args...>`
+- [ ] `RE::BSScript::<deduction guide for NativeFunction>` — `template: auto (std::string_view, std::string_view, R (*)(S, Args...), bool) -> NativeFunction<R (S, Args...), false, R, S, Args...>`
+- [ ] `RE::BSScript::GetTypeInfo` — `template: std::optional<TypeInfo> ()`
+- [ ] `RE::BSScript::GetVMTypeID` — `template: std::uint32_t () noexcept`
+- [ ] `RE::BSScript::PackVariable` — `template: void (Variable &, T &&)`
+- [ ] `RE::BSScript::PackVariable` — `template: void (Variable &, T)`
+- [ ] `RE::BSScript::PackVariable` — `template: void (Variable &, const volatile T *)`
+- [ ] `RE::BSScript::UnpackVariable` — `template: T (const Variable &)`
+- [ ] `RE::BSScript::UnpackVariable` — `template: T *(const Variable &)`
+- [ ] `RE::BSScript::UnpackVariable` — `template: const T *(const Variable &)`
+- [ ] `RE::BSScript::UnpackVariable` — `template: std::monostate (const Variable &)`
+- [ ] `RE::BSScript::NativeFunction<F, LONG, R, S, Args>::HasStub` — `virtual bool () const`
+- [ ] `RE::BSScript::NativeFunction<F, LONG, R, S, Args>::MarshallAndDispatch` — `virtual bool (Variable &, Internal::VirtualMachine &, std::uint32_t, Variable &, const StackFrame &) const`
+- [ ] `RE::BSScript::NativeFunction<F, LONG, R, S, Args>::NativeFunction<F, LONG, R, S, Args...>` — `template: void (std::string_view, std::string_view, Fn, bool)`
+- [ ] `RE::BSScript::detail::DispatchHelper` — `template: decltype(auto) (Variable &, Internal::VirtualMachine &, std::uint32_t, const StackFrame &, Stack &, const std::function<F> &, std::index_sequence<I...>)`
+- [ ] `RE::BSScript::detail::GetTypeInfo` — `template: std::optional<TypeInfo> ()`
+- [ ] `RE::BSScript::detail::PackVariable` — `template: void (Variable &, T &&)`
+- [ ] `RE::BSScript::detail::PackVariables` — `template: BSScrapArray<Variable> (Args &&...)`
+- [ ] `RE::BSScript::detail::UnpackVariable` — `template: T (const Variable &)`
+- [ ] `RE::BSScript::detail::ValidateParameter` — `template: bool () noexcept`
+- [ ] `RE::BSScript::detail::ValidateReturn` — `template: bool () noexcept`
+- [ ] `RE::BSScript::detail::make_structure_tag` — `template: auto (REX::TStaticString<CharT, N1>, REX::TStaticString<CharT, N2>) noexcept -> REX::TStaticString<CharT, N1 + 1 + N2>`
+- [ ] `RE::BSScript::detail::wrapper_accessor::construct` — `template: T (const Variable &)`
+- [ ] `RE::BSScript::detail::wrapper_accessor::get_proxy` — `template: auto (T &&)`
+- [ ] `RE::BSScript::structure_wrapper<Object, Structure>::find` — `template: std::optional<T> (std::string_view, bool) const`
+- [ ] `RE::BSScript::structure_wrapper<Object, Structure>::insert` — `template: bool (std::string_view, T &&)`
 
 </details>
 
@@ -2524,34 +2120,32 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Array.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Array.h)
 
-### `RE::BSScript::Array`
-
-- [ ] `back` — `const_reference () const`
-- [ ] `back` — `reference ()`
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `crbegin` — `const_reverse_iterator () const noexcept`
-- [ ] `crend` — `const_reverse_iterator () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `data` — `pointer () noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `front` — `const_reference () const`
-- [ ] `front` — `reference ()`
-- [ ] `max_size` — `size_type () const noexcept`
-- [ ] `operator[]` — `const_reference (size_type) const`
-- [ ] `operator[]` — `reference (size_type)`
-- [ ] `rbegin` — `const_reverse_iterator () const noexcept`
-- [ ] `rbegin` — `reverse_iterator () noexcept`
-- [ ] `rend` — `const_reverse_iterator () const noexcept`
-- [ ] `rend` — `reverse_iterator () noexcept`
-- [ ] `size` — `size_type () const noexcept`
-- [ ] `type` — `TypeInfo::RawType () const`
-- [ ] `type_info` — `TypeInfo &()`
-- [ ] `type_info` — `const TypeInfo &() const`
+- [ ] `RE::BSScript::Array::back` — `const_reference () const`
+- [ ] `RE::BSScript::Array::back` — `reference ()`
+- [ ] `RE::BSScript::Array::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::begin` — `iterator () noexcept`
+- [ ] `RE::BSScript::Array::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::crbegin` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::crend` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::data` — `const_pointer () const noexcept`
+- [ ] `RE::BSScript::Array::data` — `pointer () noexcept`
+- [ ] `RE::BSScript::Array::empty` — `bool () const noexcept`
+- [ ] `RE::BSScript::Array::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::end` — `iterator () noexcept`
+- [ ] `RE::BSScript::Array::front` — `const_reference () const`
+- [ ] `RE::BSScript::Array::front` — `reference ()`
+- [ ] `RE::BSScript::Array::max_size` — `size_type () const noexcept`
+- [ ] `RE::BSScript::Array::operator[]` — `const_reference (size_type) const`
+- [ ] `RE::BSScript::Array::operator[]` — `reference (size_type)`
+- [ ] `RE::BSScript::Array::rbegin` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::rbegin` — `reverse_iterator () noexcept`
+- [ ] `RE::BSScript::Array::rend` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSScript::Array::rend` — `reverse_iterator () noexcept`
+- [ ] `RE::BSScript::Array::size` — `size_type () const noexcept`
+- [ ] `RE::BSScript::Array::type` — `TypeInfo::RawType () const`
+- [ ] `RE::BSScript::Array::type_info` — `TypeInfo &()`
+- [ ] `RE::BSScript::Array::type_info` — `const TypeInfo &() const`
 
 </details>
 
@@ -2560,9 +2154,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ArrayWrapper.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ArrayWrapper.h)
 
-### `RE::BSScript::ArrayWrapper<BSScript::Variable>`
-
-- [ ] `ReplaceArray` — `void (BSScrapArray<Variable> &, IVirtualMachine &)`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::ReplaceArray` — `void (BSScrapArray<Variable> &, IVirtualMachine &)`
 
 </details>
 
@@ -2571,11 +2163,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_CompiledScriptLoader.h`](../native/lib/commonlibf4/include/RE/B/BSScript_CompiledScriptLoader.h)
 
-### `RE::BSScript::CompiledScriptLoader`
-
-- [ ] `Clone` — `virtual ILoader *() const`
-- [ ] `GetClass` — `virtual bool (const char *, UnlinkedTypes::Object &)`
-- [ ] `SetScriptStore` — `virtual void (const BSTSmartPointer<IStore> &)`
+- [ ] `RE::BSScript::CompiledScriptLoader::Clone` — `virtual ILoader *() const`
+- [ ] `RE::BSScript::CompiledScriptLoader::GetClass` — `virtual bool (const char *, UnlinkedTypes::Object &)`
+- [ ] `RE::BSScript::CompiledScriptLoader::SetScriptStore` — `virtual void (const BSTSmartPointer<IStore> &)`
 
 </details>
 
@@ -2584,10 +2174,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ErrorLogger.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ErrorLogger.h)
 
-### `RE::BSScript::ErrorLogger`
-
-- [ ] `PostErrorImpl` — `virtual void (const ICachedErrorMessage *, Severity)`
-- [ ] `ResetImpl` — `virtual void ()`
+- [ ] `RE::BSScript::ErrorLogger::PostErrorImpl` — `virtual void (const ICachedErrorMessage *, Severity)`
+- [ ] `RE::BSScript::ErrorLogger::ResetImpl` — `virtual void ()`
 
 </details>
 
@@ -2596,9 +2184,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ICachedErrorMessage.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ICachedErrorMessage.h)
 
-### `RE::BSScript::ICachedErrorMessage`
-
-- [ ] `GetErrorMsg` — `virtual void (BSFixedString &) const`
+- [ ] `RE::BSScript::ICachedErrorMessage::GetErrorMsg` — `virtual void (BSFixedString &) const`
 
 </details>
 
@@ -2607,10 +2193,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IClientVM.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IClientVM.h)
 
-### `RE::BSScript::IClientVM`
-
-- [ ] `IsVMFrozen` — `virtual bool () const`
-- [ ] `PreSave` — `virtual void ()`
+- [ ] `RE::BSScript::IClientVM::IsVMFrozen` — `virtual bool () const`
+- [ ] `RE::BSScript::IClientVM::PreSave` — `virtual void ()`
 
 </details>
 
@@ -2619,10 +2203,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IComplexType.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IComplexType.h)
 
-### `RE::BSScript::IComplexType`
-
-- [ ] `GetRawType` — `virtual TypeInfo::RawType () const`
-- [ ] `IsObject` — `bool () const`
+- [ ] `RE::BSScript::IComplexType::GetRawType` — `virtual TypeInfo::RawType () const`
+- [ ] `RE::BSScript::IComplexType::IsObject` — `bool () const`
 
 </details>
 
@@ -2631,12 +2213,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IHandleReaderWriter.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IHandleReaderWriter.h)
 
-### `RE::BSScript::IHandleReaderWriter`
-
-- [ ] `GetHandleVersion` — `virtual std::uint16_t () const`
-- [ ] `ReadHandle` — `virtual bool (const BSStorage &, std::uint64_t &) const`
-- [ ] `ReadHandleNoRemap` — `virtual bool (const BSStorage &, std::uint64_t &) const`
-- [ ] `WriteHandle` — `virtual bool (BSStorage &, std::uint64_t) const`
+- [ ] `RE::BSScript::IHandleReaderWriter::GetHandleVersion` — `virtual std::uint16_t () const`
+- [ ] `RE::BSScript::IHandleReaderWriter::ReadHandle` — `virtual bool (const BSStorage &, std::uint64_t &) const`
+- [ ] `RE::BSScript::IHandleReaderWriter::ReadHandleNoRemap` — `virtual bool (const BSStorage &, std::uint64_t &) const`
+- [ ] `RE::BSScript::IHandleReaderWriter::WriteHandle` — `virtual bool (BSStorage &, std::uint64_t) const`
 
 </details>
 
@@ -2645,11 +2225,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ILoader.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ILoader.h)
 
-### `RE::BSScript::ILoader`
-
-- [ ] `Clone` — `virtual ILoader *() const`
-- [ ] `GetClass` — `virtual bool (const char *, UnlinkedTypes::Object &)`
-- [ ] `SetScriptStore` — `virtual void (const BSTSmartPointer<IStore> &)`
+- [ ] `RE::BSScript::ILoader::Clone` — `virtual ILoader *() const`
+- [ ] `RE::BSScript::ILoader::GetClass` — `virtual bool (const char *, UnlinkedTypes::Object &)`
+- [ ] `RE::BSScript::ILoader::SetScriptStore` — `virtual void (const BSTSmartPointer<IStore> &)`
 
 </details>
 
@@ -2658,13 +2236,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IMemoryPagePolicy.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IMemoryPagePolicy.h)
 
-### `RE::BSScript::IMemoryPagePolicy`
-
-- [ ] `AllocatePage` — `virtual AllocationStatus (std::uint32_t, NewPageStrategy, BSTAutoPointer<MemoryPage> &)`
-- [ ] `DisposePage` — `virtual void (BSTAutoPointer<MemoryPage> &)`
-- [ ] `GetLargestAvailablePage` — `virtual AllocationStatus (BSTAutoPointer<MemoryPage> &)`
-- [ ] `MaximumPageSize` — `virtual std::uint32_t () const`
-- [ ] `MaximumStackDepth` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::IMemoryPagePolicy::AllocatePage` — `virtual AllocationStatus (std::uint32_t, NewPageStrategy, BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::IMemoryPagePolicy::DisposePage` — `virtual void (BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::IMemoryPagePolicy::GetLargestAvailablePage` — `virtual AllocationStatus (BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::IMemoryPagePolicy::MaximumPageSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::IMemoryPagePolicy::MaximumStackDepth` — `virtual std::uint32_t () const`
 
 </details>
 
@@ -2673,23 +2249,21 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IObjectHandlePolicy.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IObjectHandlePolicy.h)
 
-### `RE::BSScript::IObjectHandlePolicy`
-
-- [ ] `ConvertHandleToString` — `virtual void (std::size_t, BSFixedString &) const`
-- [ ] `EmptyHandle` — `virtual std::size_t () const`
-- [ ] `GetHandleForObject` — `virtual std::size_t (std::uint32_t, const void *) const`
-- [ ] `GetHandleScriptsMovedFrom` — `virtual std::size_t (std::size_t) const`
-- [ ] `GetHandleType` — `virtual bool (std::size_t, std::uint32_t &) const`
-- [ ] `GetObjectForHandle` — `virtual void *(std::uint32_t, std::size_t) const`
-- [ ] `GetParentHandle` — `virtual std::size_t (std::size_t) const`
-- [ ] `GetSaveRemappedHandle` — `virtual std::size_t (std::size_t) const`
-- [ ] `HandleIsType` — `virtual bool (std::uint32_t, std::size_t) const`
-- [ ] `HasParent` — `virtual bool (std::size_t) const`
-- [ ] `IsHandleLoaded` — `virtual bool (std::size_t) const`
-- [ ] `IsHandleObjectAvailable` — `virtual bool (std::size_t) const`
-- [ ] `PersistHandle` — `virtual void (std::size_t)`
-- [ ] `ReleaseHandle` — `virtual void (std::size_t)`
-- [ ] `ShouldAttemptToCleanHandle` — `virtual bool (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::ConvertHandleToString` — `virtual void (std::size_t, BSFixedString &) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::EmptyHandle` — `virtual std::size_t () const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetHandleForObject` — `virtual std::size_t (std::uint32_t, const void *) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetHandleScriptsMovedFrom` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetHandleType` — `virtual bool (std::size_t, std::uint32_t &) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetObjectForHandle` — `virtual void *(std::uint32_t, std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetParentHandle` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::GetSaveRemappedHandle` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::HandleIsType` — `virtual bool (std::uint32_t, std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::HasParent` — `virtual bool (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::IsHandleLoaded` — `virtual bool (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::IsHandleObjectAvailable` — `virtual bool (std::size_t) const`
+- [ ] `RE::BSScript::IObjectHandlePolicy::PersistHandle` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::IObjectHandlePolicy::ReleaseHandle` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::IObjectHandlePolicy::ShouldAttemptToCleanHandle` — `virtual bool (std::size_t) const`
 
 </details>
 
@@ -2698,11 +2272,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IObjectProcessor.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IObjectProcessor.h)
 
-### `RE::BSScript::IObjectProcessor`
-
-- [ ] `Clone` — `virtual IObjectProcessor *()`
-- [ ] `Process` — `virtual bool (const BSFixedString &)`
-- [ ] `SetLoader` — `virtual void (ILoader *)`
+- [ ] `RE::BSScript::IObjectProcessor::Clone` — `virtual IObjectProcessor *()`
+- [ ] `RE::BSScript::IObjectProcessor::Process` — `virtual bool (const BSFixedString &)`
+- [ ] `RE::BSScript::IObjectProcessor::SetLoader` — `virtual void (ILoader *)`
 
 </details>
 
@@ -2711,9 +2283,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ISavePatcherInterface.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ISavePatcherInterface.h)
 
-### `RE::BSScript::ISavePatcherInterface`
-
-- [ ] `PatchStackFrame` — `virtual void (StackFrame &, IVirtualMachine &)`
+- [ ] `RE::BSScript::ISavePatcherInterface::PatchStackFrame` — `virtual void (StackFrame &, IVirtualMachine &)`
 
 </details>
 
@@ -2722,14 +2292,12 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IStackCallbackFunctor.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IStackCallbackFunctor.h)
 
-### `RE::BSScript::IStackCallbackFunctor`
-
-- [ ] `CallCanceled` — `virtual void ()`
-- [ ] `CallQueued` — `virtual void ()`
-- [ ] `CanSave` — `virtual bool ()`
-- [ ] `EndMultiDispatch` — `virtual void ()`
-- [ ] `StartMultiDispatch` — `virtual void ()`
-- [ ] `operator()` — `virtual void (BSScript::Variable)`
+- [ ] `RE::BSScript::IStackCallbackFunctor::CallCanceled` — `virtual void ()`
+- [ ] `RE::BSScript::IStackCallbackFunctor::CallQueued` — `virtual void ()`
+- [ ] `RE::BSScript::IStackCallbackFunctor::CanSave` — `virtual bool ()`
+- [ ] `RE::BSScript::IStackCallbackFunctor::EndMultiDispatch` — `virtual void ()`
+- [ ] `RE::BSScript::IStackCallbackFunctor::StartMultiDispatch` — `virtual void ()`
+- [ ] `RE::BSScript::IStackCallbackFunctor::operator()` — `virtual void (BSScript::Variable)`
 
 </details>
 
@@ -2738,10 +2306,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IStackCallbackSaveInterface.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IStackCallbackSaveInterface.h)
 
-### `RE::BSScript::IStackCallbackSaveInterface`
-
-- [ ] `LoadStackCallback` — `virtual bool (const BSStorage &, bool &, BSTSmartPointer<IStackCallbackFunctor> &) const`
-- [ ] `SaveStackCallback` — `virtual bool (BSStorage &, const BSTSmartPointer<IStackCallbackFunctor> &) const`
+- [ ] `RE::BSScript::IStackCallbackSaveInterface::LoadStackCallback` — `virtual bool (const BSStorage &, bool &, BSTSmartPointer<IStackCallbackFunctor> &) const`
+- [ ] `RE::BSScript::IStackCallbackSaveInterface::SaveStackCallback` — `virtual bool (BSStorage &, const BSTSmartPointer<IStackCallbackFunctor> &) const`
 
 </details>
 
@@ -2750,13 +2316,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IVMDebugInterface.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IVMDebugInterface.h)
 
-### `RE::BSScript::IVMDebugInterface`
-
-- [ ] `DumpEventRelayInformationToLog` — `virtual void (const char *, uint64_t, const BSFixedString &) const`
-- [ ] `DumpPersistenceInformationToLog` — `virtual void (const char *, uint64_t) const`
-- [ ] `DumpRunningStacksToLog` — `virtual void ()`
-- [ ] `DumpStackFrameToLog` — `virtual void (std::uint32_t, std::uint32_t, bool)`
-- [ ] `GetStackFrame` — `virtual void (std::uint32_t, std::uint32_t, bool, BSFixedString &)`
+- [ ] `RE::BSScript::IVMDebugInterface::DumpEventRelayInformationToLog` — `virtual void (const char *, uint64_t, const BSFixedString &) const`
+- [ ] `RE::BSScript::IVMDebugInterface::DumpPersistenceInformationToLog` — `virtual void (const char *, uint64_t) const`
+- [ ] `RE::BSScript::IVMDebugInterface::DumpRunningStacksToLog` — `virtual void ()`
+- [ ] `RE::BSScript::IVMDebugInterface::DumpStackFrameToLog` — `virtual void (std::uint32_t, std::uint32_t, bool)`
+- [ ] `RE::BSScript::IVMDebugInterface::GetStackFrame` — `virtual void (std::uint32_t, std::uint32_t, bool, BSFixedString &)`
 
 </details>
 
@@ -2765,18 +2329,16 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IVMObjectBindInterface.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IVMObjectBindInterface.h)
 
-### `RE::BSScript::IVMObjectBindInterface`
-
-- [ ] `BindObject` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
-- [ ] `CreateObjectWithProperties` — `virtual bool (const BSFixedString &, std::uint32_t, BSTSmartPointer<Object> &)`
-- [ ] `GetBoundHandle` — `virtual std::uint64_t (const BSTSmartPointer<Object> &) const`
-- [ ] `HandleCObjectDeletion` — `virtual void (std::uint64_t)`
-- [ ] `HandleLoadedBinding` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
-- [ ] `InitObjectProperties` — `virtual bool (BSTSmartPointer<Object> &, void *, bool)`
-- [ ] `RemoveAllBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `RemoveAllDiskLoadedBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `TypeCanBeBound` — `virtual void (const BSFixedString &, std::uint64_t)`
-- [ ] `UnbindObject` — `virtual void (const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::BindObject` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::CreateObjectWithProperties` — `virtual bool (const BSFixedString &, std::uint32_t, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::GetBoundHandle` — `virtual std::uint64_t (const BSTSmartPointer<Object> &) const`
+- [ ] `RE::BSScript::IVMObjectBindInterface::HandleCObjectDeletion` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::HandleLoadedBinding` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::InitObjectProperties` — `virtual bool (BSTSmartPointer<Object> &, void *, bool)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::RemoveAllBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::RemoveAllDiskLoadedBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::TypeCanBeBound` — `virtual void (const BSFixedString &, std::uint64_t)`
+- [ ] `RE::BSScript::IVMObjectBindInterface::UnbindObject` — `virtual void (const BSTSmartPointer<Object> &)`
 
 </details>
 
@@ -2785,73 +2347,71 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_IVirtualMachine.h`](../native/lib/commonlibf4/include/RE/B/BSScript_IVirtualMachine.h)
 
-### `RE::BSScript::IVirtualMachine`
-
-- [ ] `AddEventRelay` — `virtual bool (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
-- [ ] `BindNativeMethod` — `template: void (std::string_view, std::string_view, F, std::optional<bool>, bool)`
-- [ ] `BindNativeMethod` — `virtual bool (IFunction *)`
-- [ ] `CalculateFullReloadList` — `virtual void (const BSTSet<BSFixedString> &, BSTObjectArena<BSFixedString> &) const`
-- [ ] `CastObject` — `virtual bool (const BSTSmartPointer<Object> &, const BSTSmartPointer<ObjectTypeInfo> &, BSTSmartPointer<Object> &)`
-- [ ] `CreateArray` — `virtual bool (TypeInfo::RawType, const BSFixedString &, std::uint32_t, BSTSmartPointer<Array> &)`
-- [ ] `CreateArray` — `virtual bool (const TypeInfo &, std::uint32_t, BSTSmartPointer<Array> &)`
-- [ ] `CreateObject` — `virtual bool (const BSFixedString &, BSTSmartPointer<Object> &)`
-- [ ] `CreateObject` — `virtual bool (const BSFixedString &, const BSTScrapHashMap<BSFixedString, Variable> &, BSTSmartPointer<Object> &)`
-- [ ] `CreateStruct` — `virtual bool (const BSFixedString &, BSTSmartPointer<Struct> &)`
-- [ ] `DispatchMethodCall` — `template: bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTSmartPointer<IStackCallbackFunctor> &, Args...)`
-- [ ] `DispatchMethodCall` — `virtual bool (const BSTSmartPointer<Object> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchMethodCall` — `virtual bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchStaticCall` — `template: bool (const BSFixedString &, const BSFixedString &, const BSTSmartPointer<IStackCallbackFunctor> &, Args...)`
-- [ ] `DispatchStaticCall` — `virtual bool (const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchUnboundMethodCall` — `virtual bool (std::uint64_t, const BSTSmartPointer<BoundScript> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `FindBoundObject` — `virtual bool (std::uint64_t, const char *, bool, BSTSmartPointer<Object> &, bool) const`
-- [ ] `ForEachBoundObject` — `virtual void (std::uint64_t, const BSTThreadScrapFunction<BSContainer::ForEachResult (Object *)> &)`
-- [ ] `GetChildStructTypes` — `virtual bool (const BSFixedString &, BSTObjectArena<BSFixedString> &) const`
-- [ ] `GetErrorLogger` — `virtual ErrorLogger &() const`
-- [ ] `GetObjectBindPolicy` — `virtual ObjectBindPolicy &()`
-- [ ] `GetObjectBindPolicy` — `virtual const ObjectBindPolicy &() const`
-- [ ] `GetObjectHandlePolicy` — `virtual IObjectHandlePolicy &()`
-- [ ] `GetObjectHandlePolicy` — `virtual const IObjectHandlePolicy &() const`
-- [ ] `GetParentNativeType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `GetSavePatcherInterface` — `virtual ISavePatcherInterface &()`
-- [ ] `GetScriptObjectType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetScriptObjectType` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetScriptObjectTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &) const`
-- [ ] `GetScriptObjectTypeNoLoad` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &) const`
-- [ ] `GetScriptObjectsWithATypeID` — `virtual void (BSScrapArray<BSFixedString> &) const`
-- [ ] `GetScriptStructType` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &)`
-- [ ] `GetScriptStructTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &) const`
-- [ ] `GetTypeIDForScriptObject` — `virtual bool (const BSFixedString &, std::uint32_t &) const`
-- [ ] `GetVariableValue` — `virtual bool (const BSTSmartPointer<Object> &, std::uint32_t, Variable &) const`
-- [ ] `GetVariableValue` — `virtual bool (std::uint64_t, const BSFixedString &, std::uint32_t, Variable &) const`
-- [ ] `HandleImplementsEvent` — `virtual bool (std::uint64_t, const BSFixedString &) const`
-- [ ] `IsCompletelyFrozen` — `virtual bool () const`
-- [ ] `IsWaitingOnLatent` — `virtual bool (std::uint32_t) const`
-- [ ] `MoveBoundObjects` — `virtual void (std::uint64_t, std::uint64_t)`
-- [ ] `PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, ErrorLogger::Severity) const`
-- [ ] `PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, std::uint32_t, ErrorLogger::Severity) const`
-- [ ] `PostError` — `void (std::string_view, std::uint32_t, ErrorLogger::Severity)`
-- [ ] `RegisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
-- [ ] `RegisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
-- [ ] `RegisterObjectType` — `virtual bool (std::uint32_t, const char *)`
-- [ ] `ReloadType` — `virtual bool (const char *)`
-- [ ] `RemoveAllEventRelays` — `virtual void (const BSTSmartPointer<Object> &)`
-- [ ] `RemoveEventRelay` — `virtual void (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
-- [ ] `ResetAllBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `ReturnFromLatent` — `virtual void (std::uint32_t, const Variable &)`
-- [ ] `SendEvent` — `virtual void (std::uint64_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<Object> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `SetCallableFromTasklets` — `virtual void (const char *, const char *, bool)`
-- [ ] `SetCallableFromTasklets` — `virtual void (const char *, const char *, const char *, bool)`
-- [ ] `SetLinkedCallback` — `virtual void (ITypeLinkedCallback *)`
-- [ ] `SetLoader` — `virtual void (ILoader *)`
-- [ ] `SetOverstressed` — `virtual void (bool)`
-- [ ] `SetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const Variable &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `TasksToJobs` — `virtual void (JobList &)`
-- [ ] `TypeIsValid` — `virtual bool (const BSFixedString &)`
-- [ ] `UnregisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
-- [ ] `UnregisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
-- [ ] `Update` — `virtual void (float)`
-- [ ] `UpdateTasklets` — `virtual void (float)`
+- [ ] `RE::BSScript::IVirtualMachine::AddEventRelay` — `virtual bool (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::BindNativeMethod` — `template: void (std::string_view, std::string_view, F, std::optional<bool>, bool)`
+- [ ] `RE::BSScript::IVirtualMachine::BindNativeMethod` — `virtual bool (IFunction *)`
+- [ ] `RE::BSScript::IVirtualMachine::CalculateFullReloadList` — `virtual void (const BSTSet<BSFixedString> &, BSTObjectArena<BSFixedString> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::CastObject` — `virtual bool (const BSTSmartPointer<Object> &, const BSTSmartPointer<ObjectTypeInfo> &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::CreateArray` — `virtual bool (TypeInfo::RawType, const BSFixedString &, std::uint32_t, BSTSmartPointer<Array> &)`
+- [ ] `RE::BSScript::IVirtualMachine::CreateArray` — `virtual bool (const TypeInfo &, std::uint32_t, BSTSmartPointer<Array> &)`
+- [ ] `RE::BSScript::IVirtualMachine::CreateObject` — `virtual bool (const BSFixedString &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::CreateObject` — `virtual bool (const BSFixedString &, const BSTScrapHashMap<BSFixedString, Variable> &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::CreateStruct` — `virtual bool (const BSFixedString &, BSTSmartPointer<Struct> &)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchMethodCall` — `template: bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTSmartPointer<IStackCallbackFunctor> &, Args...)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchMethodCall` — `virtual bool (const BSTSmartPointer<Object> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchMethodCall` — `virtual bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchStaticCall` — `template: bool (const BSFixedString &, const BSFixedString &, const BSTSmartPointer<IStackCallbackFunctor> &, Args...)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchStaticCall` — `virtual bool (const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::DispatchUnboundMethodCall` — `virtual bool (std::uint64_t, const BSTSmartPointer<BoundScript> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::FindBoundObject` — `virtual bool (std::uint64_t, const char *, bool, BSTSmartPointer<Object> &, bool) const`
+- [ ] `RE::BSScript::IVirtualMachine::ForEachBoundObject` — `virtual void (std::uint64_t, const BSTThreadScrapFunction<BSContainer::ForEachResult (Object *)> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetChildStructTypes` — `virtual bool (const BSFixedString &, BSTObjectArena<BSFixedString> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetErrorLogger` — `virtual ErrorLogger &() const`
+- [ ] `RE::BSScript::IVirtualMachine::GetObjectBindPolicy` — `virtual ObjectBindPolicy &()`
+- [ ] `RE::BSScript::IVirtualMachine::GetObjectBindPolicy` — `virtual const ObjectBindPolicy &() const`
+- [ ] `RE::BSScript::IVirtualMachine::GetObjectHandlePolicy` — `virtual IObjectHandlePolicy &()`
+- [ ] `RE::BSScript::IVirtualMachine::GetObjectHandlePolicy` — `virtual const IObjectHandlePolicy &() const`
+- [ ] `RE::BSScript::IVirtualMachine::GetParentNativeType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetSavePatcherInterface` — `virtual ISavePatcherInterface &()`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptObjectType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptObjectType` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptObjectTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptObjectTypeNoLoad` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptObjectsWithATypeID` — `virtual void (BSScrapArray<BSFixedString> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptStructType` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &)`
+- [ ] `RE::BSScript::IVirtualMachine::GetScriptStructTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetTypeIDForScriptObject` — `virtual bool (const BSFixedString &, std::uint32_t &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetVariableValue` — `virtual bool (const BSTSmartPointer<Object> &, std::uint32_t, Variable &) const`
+- [ ] `RE::BSScript::IVirtualMachine::GetVariableValue` — `virtual bool (std::uint64_t, const BSFixedString &, std::uint32_t, Variable &) const`
+- [ ] `RE::BSScript::IVirtualMachine::HandleImplementsEvent` — `virtual bool (std::uint64_t, const BSFixedString &) const`
+- [ ] `RE::BSScript::IVirtualMachine::IsCompletelyFrozen` — `virtual bool () const`
+- [ ] `RE::BSScript::IVirtualMachine::IsWaitingOnLatent` — `virtual bool (std::uint32_t) const`
+- [ ] `RE::BSScript::IVirtualMachine::MoveBoundObjects` — `virtual void (std::uint64_t, std::uint64_t)`
+- [ ] `RE::BSScript::IVirtualMachine::PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, ErrorLogger::Severity) const`
+- [ ] `RE::BSScript::IVirtualMachine::PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, std::uint32_t, ErrorLogger::Severity) const`
+- [ ] `RE::BSScript::IVirtualMachine::PostError` — `void (std::string_view, std::uint32_t, ErrorLogger::Severity)`
+- [ ] `RE::BSScript::IVirtualMachine::RegisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
+- [ ] `RE::BSScript::IVirtualMachine::RegisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
+- [ ] `RE::BSScript::IVirtualMachine::RegisterObjectType` — `virtual bool (std::uint32_t, const char *)`
+- [ ] `RE::BSScript::IVirtualMachine::ReloadType` — `virtual bool (const char *)`
+- [ ] `RE::BSScript::IVirtualMachine::RemoveAllEventRelays` — `virtual void (const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::RemoveEventRelay` — `virtual void (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::IVirtualMachine::ResetAllBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::IVirtualMachine::ReturnFromLatent` — `virtual void (std::uint32_t, const Variable &)`
+- [ ] `RE::BSScript::IVirtualMachine::SendEvent` — `virtual void (std::uint64_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<Object> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::SetCallableFromTasklets` — `virtual void (const char *, const char *, bool)`
+- [ ] `RE::BSScript::IVirtualMachine::SetCallableFromTasklets` — `virtual void (const char *, const char *, const char *, bool)`
+- [ ] `RE::BSScript::IVirtualMachine::SetLinkedCallback` — `virtual void (ITypeLinkedCallback *)`
+- [ ] `RE::BSScript::IVirtualMachine::SetLoader` — `virtual void (ILoader *)`
+- [ ] `RE::BSScript::IVirtualMachine::SetOverstressed` — `virtual void (bool)`
+- [ ] `RE::BSScript::IVirtualMachine::SetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const Variable &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::IVirtualMachine::TasksToJobs` — `virtual void (JobList &)`
+- [ ] `RE::BSScript::IVirtualMachine::TypeIsValid` — `virtual bool (const BSFixedString &)`
+- [ ] `RE::BSScript::IVirtualMachine::UnregisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
+- [ ] `RE::BSScript::IVirtualMachine::UnregisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
+- [ ] `RE::BSScript::IVirtualMachine::Update` — `virtual void (float)`
+- [ ] `RE::BSScript::IVirtualMachine::UpdateTasklets` — `virtual void (float)`
 
 </details>
 
@@ -2860,9 +2420,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_CodeTasklet.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_CodeTasklet.h)
 
-### `RE::BSScript::Internal::CodeTasklet`
-
-- [ ] `GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
+- [ ] `RE::BSScript::Internal::CodeTasklet::GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
 
 </details>
 
@@ -2871,9 +2429,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_IFuncCallQuery.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_IFuncCallQuery.h)
 
-### `RE::BSScript::Internal::IFuncCallQuery`
-
-- [ ] `GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
+- [ ] `RE::BSScript::Internal::IFuncCallQuery::GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
 
 </details>
 
@@ -2882,28 +2438,26 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_IFunction.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_IFunction.h)
 
-### `RE::BSScript::IFunction`
-
-- [ ] `Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
-- [ ] `CanBeCalledFromTasklets` — `virtual bool () const`
-- [ ] `GetDocString` — `virtual const BSFixedString &() const`
-- [ ] `GetFunctionType` — `virtual FunctionType () const`
-- [ ] `GetIsEmpty` — `virtual bool () const`
-- [ ] `GetIsNative` — `virtual bool () const`
-- [ ] `GetIsStatic` — `virtual bool () const`
-- [ ] `GetName` — `virtual const BSFixedString &() const`
-- [ ] `GetObjectTypeName` — `virtual const BSFixedString &() const`
-- [ ] `GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
-- [ ] `GetParamCount` — `virtual std::uint32_t () const`
-- [ ] `GetReturnType` — `virtual TypeInfo () const`
-- [ ] `GetSourceFilename` — `virtual const BSFixedString &() const`
-- [ ] `GetStackFrameSize` — `virtual std::uint32_t () const`
-- [ ] `GetStateName` — `virtual const BSFixedString &() const`
-- [ ] `GetUserFlags` — `virtual std::uint32_t () const`
-- [ ] `GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
-- [ ] `InsertLocals` — `virtual void (StackFrame &) const`
-- [ ] `SetCallableFromTasklets` — `virtual void (bool)`
-- [ ] `TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
+- [ ] `RE::BSScript::IFunction::Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
+- [ ] `RE::BSScript::IFunction::CanBeCalledFromTasklets` — `virtual bool () const`
+- [ ] `RE::BSScript::IFunction::GetDocString` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::IFunction::GetFunctionType` — `virtual FunctionType () const`
+- [ ] `RE::BSScript::IFunction::GetIsEmpty` — `virtual bool () const`
+- [ ] `RE::BSScript::IFunction::GetIsNative` — `virtual bool () const`
+- [ ] `RE::BSScript::IFunction::GetIsStatic` — `virtual bool () const`
+- [ ] `RE::BSScript::IFunction::GetName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::IFunction::GetObjectTypeName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::IFunction::GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
+- [ ] `RE::BSScript::IFunction::GetParamCount` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::IFunction::GetReturnType` — `virtual TypeInfo () const`
+- [ ] `RE::BSScript::IFunction::GetSourceFilename` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::IFunction::GetStackFrameSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::IFunction::GetStateName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::IFunction::GetUserFlags` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::IFunction::GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
+- [ ] `RE::BSScript::IFunction::InsertLocals` — `virtual void (StackFrame &) const`
+- [ ] `RE::BSScript::IFunction::SetCallableFromTasklets` — `virtual void (bool)`
+- [ ] `RE::BSScript::IFunction::TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
 
 </details>
 
@@ -2912,12 +2466,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_IProfilePolicy.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_IProfilePolicy.h)
 
-### `RE::BSScript::IProfilePolicy`
-
-- [ ] `StackFramePopQueued` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
-- [ ] `StackFramePopped` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
-- [ ] `StackFramePushQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSTSmartPointer<Internal::IFuncCallQuery> &)`
-- [ ] `StackFramePushed` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::BSScript::IProfilePolicy::StackFramePopQueued` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::BSScript::IProfilePolicy::StackFramePopped` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::BSScript::IProfilePolicy::StackFramePushQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSTSmartPointer<Internal::IFuncCallQuery> &)`
+- [ ] `RE::BSScript::IProfilePolicy::StackFramePushed` — `virtual void (std::uint32_t, std::uint32_t, const Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
 
 </details>
 
@@ -2926,33 +2478,31 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_IVMSaveLoadInterface.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_IVMSaveLoadInterface.h)
 
-### `RE::BSScript::IVMSaveLoadInterface`
-
-- [ ] `CleanupLoad` — `virtual void ()`
-- [ ] `CleanupSave` — `virtual void ()`
-- [ ] `CreateEmptyTasklet` — `virtual bool (Stack *, BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> &)`
-- [ ] `DropAllRunningData` — `virtual void ()`
-- [ ] `GetArrayBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetObjectBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetObjectBySaveHandle` — `virtual bool (std::uint64_t, const TypeInfo &, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetReadableStringTable` — `virtual Internal::ReadableStringTable &() const`
-- [ ] `GetReadableTypeTable` — `virtual const Internal::ReadableTypeTable &() const`
-- [ ] `GetSaveGameVersion` — `virtual unsigned short () const`
-- [ ] `GetSaveHandleForArray` — `virtual std::uint64_t (const Array *) const`
-- [ ] `GetSaveHandleForObject` — `virtual std::uint64_t (const Object *) const`
-- [ ] `GetSaveHandleForStruct` — `virtual std::uint64_t (const Struct *) const`
-- [ ] `GetStackByID` — `virtual bool (std::uint32_t, BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetStructBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetWritableStringTable` — `virtual const Internal::WritableStringTable &()`
-- [ ] `GetWritableStringTable` — `virtual const Internal::WritableStringTable &() const`
-- [ ] `GetWritableTypeTable` — `virtual Internal::WritableTypeTable &()`
-- [ ] `GetWritableTypeTable` — `virtual const Internal::WritableTypeTable &() const`
-- [ ] `LoadGame` — `virtual bool (const BSStorage &, const IHandleReaderWriter &, bool &, bool &)`
-- [ ] `MarkSaveInvalid` — `virtual void (BSStorage &)`
-- [ ] `SaveGame` — `virtual bool (BSStorage &, const IHandleReaderWriter &, bool)`
-- [ ] `SetSaveHandleForArray` — `virtual void (const Array *, std::uint64_t)`
-- [ ] `SetSaveHandleForObject` — `virtual void (const Object *, std::uint64_t)`
-- [ ] `SetSaveHandleForStruct` — `virtual void (const Struct *, std::uint64_t)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::CleanupLoad` — `virtual void ()`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::CleanupSave` — `virtual void ()`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::CreateEmptyTasklet` — `virtual bool (Stack *, BSTSmartPointer<Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> &)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::DropAllRunningData` — `virtual void ()`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetArrayBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetObjectBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetObjectBySaveHandle` — `virtual bool (std::uint64_t, const TypeInfo &, BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetReadableStringTable` — `virtual Internal::ReadableStringTable &() const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetReadableTypeTable` — `virtual const Internal::ReadableTypeTable &() const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetSaveGameVersion` — `virtual unsigned short () const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetSaveHandleForArray` — `virtual std::uint64_t (const Array *) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetSaveHandleForObject` — `virtual std::uint64_t (const Object *) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetSaveHandleForStruct` — `virtual std::uint64_t (const Struct *) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetStackByID` — `virtual bool (std::uint32_t, BSTSmartPointer<Stack, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetStructBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetWritableStringTable` — `virtual const Internal::WritableStringTable &()`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetWritableStringTable` — `virtual const Internal::WritableStringTable &() const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetWritableTypeTable` — `virtual Internal::WritableTypeTable &()`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::GetWritableTypeTable` — `virtual const Internal::WritableTypeTable &() const`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::LoadGame` — `virtual bool (const BSStorage &, const IHandleReaderWriter &, bool &, bool &)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::MarkSaveInvalid` — `virtual void (BSStorage &)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::SaveGame` — `virtual bool (BSStorage &, const IHandleReaderWriter &, bool)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::SetSaveHandleForArray` — `virtual void (const Array *, std::uint64_t)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::SetSaveHandleForObject` — `virtual void (const Object *, std::uint64_t)`
+- [ ] `RE::BSScript::IVMSaveLoadInterface::SetSaveHandleForStruct` — `virtual void (const Struct *, std::uint64_t)`
 
 </details>
 
@@ -2961,11 +2511,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_LinkerProcessor.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_LinkerProcessor.h)
 
-### `RE::BSScript::LinkerProcessor`
-
-- [ ] `Clone` — `virtual IObjectProcessor *()`
-- [ ] `Process` — `virtual bool (const BSFixedString &)`
-- [ ] `SetLoader` — `virtual void (ILoader *)`
+- [ ] `RE::BSScript::LinkerProcessor::Clone` — `virtual IObjectProcessor *()`
+- [ ] `RE::BSScript::LinkerProcessor::Process` — `virtual bool (const BSFixedString &)`
+- [ ] `RE::BSScript::LinkerProcessor::SetLoader` — `virtual void (ILoader *)`
 
 </details>
 
@@ -2974,30 +2522,28 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_NativeFunctionBase.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_NativeFunctionBase.h)
 
-### `RE::BSScript::NF_util::NativeFunctionBase`
-
-- [ ] `Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
-- [ ] `CanBeCalledFromTasklets` — `virtual bool () const`
-- [ ] `GetDocString` — `virtual const BSFixedString &() const`
-- [ ] `GetFunctionType` — `virtual FunctionType () const`
-- [ ] `GetIsEmpty` — `virtual bool () const`
-- [ ] `GetIsNative` — `virtual bool () const`
-- [ ] `GetIsStatic` — `virtual bool () const`
-- [ ] `GetName` — `virtual const BSFixedString &() const`
-- [ ] `GetObjectTypeName` — `virtual const BSFixedString &() const`
-- [ ] `GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
-- [ ] `GetParamCount` — `virtual std::uint32_t () const`
-- [ ] `GetReturnType` — `virtual TypeInfo () const`
-- [ ] `GetSourceFilename` — `virtual const BSFixedString &() const`
-- [ ] `GetStackFrameSize` — `virtual std::uint32_t () const`
-- [ ] `GetStateName` — `virtual const BSFixedString &() const`
-- [ ] `GetUserFlags` — `virtual std::uint32_t () const`
-- [ ] `GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
-- [ ] `HasStub` — `virtual bool () const`
-- [ ] `InsertLocals` — `virtual void (StackFrame &) const`
-- [ ] `MarshallAndDispatch` — `virtual bool (Variable &, Internal::VirtualMachine &, std::uint32_t, Variable &, const StackFrame &) const`
-- [ ] `SetCallableFromTasklets` — `virtual void (bool)`
-- [ ] `TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::CanBeCalledFromTasklets` — `virtual bool () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetDocString` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetFunctionType` — `virtual FunctionType () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetIsEmpty` — `virtual bool () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetIsNative` — `virtual bool () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetIsStatic` — `virtual bool () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetObjectTypeName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetParamCount` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetReturnType` — `virtual TypeInfo () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetSourceFilename` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetStackFrameSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetStateName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetUserFlags` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::HasStub` — `virtual bool () const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::InsertLocals` — `virtual void (StackFrame &) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::MarshallAndDispatch` — `virtual bool (Variable &, Internal::VirtualMachine &, std::uint32_t, Variable &, const StackFrame &) const`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::SetCallableFromTasklets` — `virtual void (bool)`
+- [ ] `RE::BSScript::NF_util::NativeFunctionBase::TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
 
 </details>
 
@@ -3006,9 +2552,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_RawFuncCallQuery.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_RawFuncCallQuery.h)
 
-### `RE::BSScript::Internal::RawFuncCallQuery`
-
-- [ ] `GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
+- [ ] `RE::BSScript::Internal::RawFuncCallQuery::GetFunctionCallInfo` — `virtual bool (CallType &, BSTSmartPointer<ObjectTypeInfo> &, BSFixedString &, Variable &, BSScrapArray<Variable> &) const`
 
 </details>
 
@@ -3017,28 +2561,26 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_ScriptFunction.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_ScriptFunction.h)
 
-### `RE::BSScript::Internal::ScriptFunction`
-
-- [ ] `Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
-- [ ] `CanBeCalledFromTasklets` — `virtual bool () const`
-- [ ] `GetDocString` — `virtual const BSFixedString &() const`
-- [ ] `GetFunctionType` — `virtual FunctionType () const`
-- [ ] `GetIsEmpty` — `virtual bool () const`
-- [ ] `GetIsNative` — `virtual bool () const`
-- [ ] `GetIsStatic` — `virtual bool () const`
-- [ ] `GetName` — `virtual const BSFixedString &() const`
-- [ ] `GetObjectTypeName` — `virtual const BSFixedString &() const`
-- [ ] `GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
-- [ ] `GetParamCount` — `virtual std::uint32_t () const`
-- [ ] `GetReturnType` — `virtual TypeInfo () const`
-- [ ] `GetSourceFilename` — `virtual const BSFixedString &() const`
-- [ ] `GetStackFrameSize` — `virtual std::uint32_t () const`
-- [ ] `GetStateName` — `virtual const BSFixedString &() const`
-- [ ] `GetUserFlags` — `virtual std::uint32_t () const`
-- [ ] `GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
-- [ ] `InsertLocals` — `virtual void (StackFrame &) const`
-- [ ] `SetCallableFromTasklets` — `virtual void (bool)`
-- [ ] `TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::Call` — `virtual CallResult (const BSTSmartPointer<Stack> &, ErrorLogger &, Internal::VirtualMachine &, bool) const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::CanBeCalledFromTasklets` — `virtual bool () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetDocString` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetFunctionType` — `virtual FunctionType () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetIsEmpty` — `virtual bool () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetIsNative` — `virtual bool () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetIsStatic` — `virtual bool () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetObjectTypeName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetParam` — `virtual void (std::uint32_t, BSFixedString &, TypeInfo &) const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetParamCount` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetReturnType` — `virtual TypeInfo () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetSourceFilename` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetStackFrameSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetStateName` — `virtual const BSFixedString &() const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetUserFlags` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::GetVarNameForStackIndex` — `virtual bool (std::uint32_t, BSFixedString &) const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::InsertLocals` — `virtual void (StackFrame &) const`
+- [ ] `RE::BSScript::Internal::ScriptFunction::SetCallableFromTasklets` — `virtual void (bool)`
+- [ ] `RE::BSScript::Internal::ScriptFunction::TranslateIPToLineNumber` — `virtual bool (std::uint32_t, std::uint32_t &) const`
 
 </details>
 
@@ -3047,10 +2589,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_Stack.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_Stack.h)
 
-### `RE::BSScript::Stack`
-
-- [ ] `GetPageForFrame` — `std::uint32_t (const StackFrame *) const`
-- [ ] `GetStackFrameVariable` — `Variable &(const StackFrame *, std::uint32_t, std::uint32_t)`
+- [ ] `RE::BSScript::Stack::GetPageForFrame` — `std::uint32_t (const StackFrame *) const`
+- [ ] `RE::BSScript::Stack::GetStackFrameVariable` — `Variable &(const StackFrame *, std::uint32_t, std::uint32_t)`
 
 </details>
 
@@ -3059,110 +2599,108 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Internal_VirtualMachine.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Internal_VirtualMachine.h)
 
-### `RE::BSScript::Internal::VirtualMachine`
-
-- [ ] `AddEventRelay` — `virtual bool (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
-- [ ] `BindNativeMethod` — `virtual bool (IFunction *)`
-- [ ] `BindObject` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
-- [ ] `CalculateFullReloadList` — `virtual void (const BSTSet<BSFixedString> &, BSTObjectArena<BSFixedString> &) const`
-- [ ] `CastObject` — `virtual bool (const BSTSmartPointer<Object> &, const BSTSmartPointer<ObjectTypeInfo> &, BSTSmartPointer<Object> &)`
-- [ ] `CleanupLoad` — `virtual void ()`
-- [ ] `CleanupSave` — `virtual void ()`
-- [ ] `CreateArray` — `virtual bool (TypeInfo::RawType, const BSFixedString &, std::uint32_t, BSTSmartPointer<Array> &)`
-- [ ] `CreateArray` — `virtual bool (const TypeInfo &, std::uint32_t, BSTSmartPointer<Array> &)`
-- [ ] `CreateEmptyTasklet` — `virtual bool (BSScript::Stack *, BSTSmartPointer<BSScript::Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> &)`
-- [ ] `CreateObject` — `virtual bool (const BSFixedString &, BSTSmartPointer<Object> &)`
-- [ ] `CreateObject` — `virtual bool (const BSFixedString &, const BSTScrapHashMap<BSFixedString, Variable> &, BSTSmartPointer<Object> &)`
-- [ ] `CreateObjectWithProperties` — `virtual bool (const BSFixedString &, std::uint32_t, BSTSmartPointer<Object> &)`
-- [ ] `CreateStruct` — `virtual bool (const BSFixedString &, BSTSmartPointer<Struct> &)`
-- [ ] `DispatchMethodCall` — `virtual bool (const BSTSmartPointer<Object> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchMethodCall` — `virtual bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchStaticCall` — `virtual bool (const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DispatchUnboundMethodCall` — `virtual bool (std::uint64_t, const BSTSmartPointer<BoundScript> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `DropAllRunningData` — `virtual void ()`
-- [ ] `DumpEventRelayInformationToLog` — `virtual void (const char *, uint64_t, const BSFixedString &) const`
-- [ ] `DumpPersistenceInformationToLog` — `virtual void (const char *, uint64_t) const`
-- [ ] `DumpRunningStacksToLog` — `virtual void ()`
-- [ ] `DumpStackFrameToLog` — `virtual void (std::uint32_t, std::uint32_t, bool)`
-- [ ] `FindBoundObject` — `virtual bool (std::uint64_t, const char *, bool, BSTSmartPointer<Object> &, bool) const`
-- [ ] `ForEachBoundObject` — `virtual void (std::uint64_t, const BSTThreadScrapFunction<BSContainer::ForEachResult (Object *)> &)`
-- [ ] `GetArrayBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetBoundHandle` — `virtual std::uint64_t (const BSTSmartPointer<Object> &) const`
-- [ ] `GetChildStructTypes` — `virtual bool (const BSFixedString &, BSTObjectArena<BSFixedString> &) const`
-- [ ] `GetErrorLogger` — `virtual ErrorLogger &() const`
-- [ ] `GetObjectBindPolicy` — `virtual ObjectBindPolicy &()`
-- [ ] `GetObjectBindPolicy` — `virtual const ObjectBindPolicy &() const`
-- [ ] `GetObjectBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetObjectBySaveHandle` — `virtual bool (std::uint64_t, const BSScript::TypeInfo &, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetObjectHandlePolicy` — `virtual IObjectHandlePolicy &()`
-- [ ] `GetObjectHandlePolicy` — `virtual const IObjectHandlePolicy &() const`
-- [ ] `GetParentNativeType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `GetReadableStringTable` — `virtual BSScript::Internal::ReadableStringTable &() const`
-- [ ] `GetReadableTypeTable` — `virtual const BSScript::Internal::ReadableTypeTable &() const`
-- [ ] `GetSaveGameVersion` — `virtual unsigned short () const`
-- [ ] `GetSaveHandleForArray` — `virtual std::uint64_t (const BSScript::Array *) const`
-- [ ] `GetSaveHandleForObject` — `virtual std::uint64_t (const BSScript::Object *) const`
-- [ ] `GetSaveHandleForStruct` — `virtual std::uint64_t (const BSScript::Struct *) const`
-- [ ] `GetSavePatcherInterface` — `virtual ISavePatcherInterface &()`
-- [ ] `GetScriptObjectType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetScriptObjectType` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &)`
-- [ ] `GetScriptObjectTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &) const`
-- [ ] `GetScriptObjectTypeNoLoad` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &) const`
-- [ ] `GetScriptObjectsWithATypeID` — `virtual void (BSScrapArray<BSFixedString> &) const`
-- [ ] `GetScriptStructType` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &)`
-- [ ] `GetScriptStructTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &) const`
-- [ ] `GetSingleton` — `static VirtualMachine *()`
-- [ ] `GetStackByID` — `virtual bool (std::uint32_t, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetStackFrame` — `virtual void (std::uint32_t, std::uint32_t, bool, BSFixedString &)`
-- [ ] `GetStructBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> &) const`
-- [ ] `GetTypeIDForScriptObject` — `virtual bool (const BSFixedString &, std::uint32_t &) const`
-- [ ] `GetVariableValue` — `virtual bool (const BSTSmartPointer<Object> &, std::uint32_t, Variable &) const`
-- [ ] `GetVariableValue` — `virtual bool (std::uint64_t, const BSFixedString &, std::uint32_t, Variable &) const`
-- [ ] `GetWritableStringTable` — `virtual const BSScript::Internal::WritableStringTable &()`
-- [ ] `GetWritableStringTable` — `virtual const BSScript::Internal::WritableStringTable &() const`
-- [ ] `GetWritableTypeTable` — `virtual BSScript::Internal::WritableTypeTable &()`
-- [ ] `GetWritableTypeTable` — `virtual const BSScript::Internal::WritableTypeTable &() const`
-- [ ] `HandleCObjectDeletion` — `virtual void (std::uint64_t)`
-- [ ] `HandleImplementsEvent` — `virtual bool (std::uint64_t, const BSFixedString &) const`
-- [ ] `HandleLoadedBinding` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
-- [ ] `InitObjectProperties` — `virtual bool (BSTSmartPointer<Object> &, void *, bool)`
-- [ ] `IsCompletelyFrozen` — `virtual bool () const`
-- [ ] `IsWaitingOnLatent` — `virtual bool (std::uint32_t) const`
-- [ ] `LoadGame` — `virtual bool (const BSStorage &, const BSScript::IHandleReaderWriter &, bool &, bool &)`
-- [ ] `MarkSaveInvalid` — `virtual void (BSStorage &)`
-- [ ] `MoveBoundObjects` — `virtual void (std::uint64_t, std::uint64_t)`
-- [ ] `PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, ErrorLogger::Severity) const`
-- [ ] `PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, std::uint32_t, ErrorLogger::Severity) const`
-- [ ] `RegisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
-- [ ] `RegisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
-- [ ] `RegisterObjectType` — `virtual bool (std::uint32_t, const char *)`
-- [ ] `ReloadType` — `virtual bool (const char *)`
-- [ ] `RemoveAllBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `RemoveAllDiskLoadedBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `RemoveAllEventRelays` — `virtual void (const BSTSmartPointer<Object> &)`
-- [ ] `RemoveEventRelay` — `virtual void (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
-- [ ] `ResetAllBoundObjects` — `virtual void (std::uint64_t)`
-- [ ] `ReturnFromLatent` — `virtual void (std::uint32_t, const Variable &)`
-- [ ] `SaveGame` — `virtual bool (BSStorage &, const BSScript::IHandleReaderWriter &, bool)`
-- [ ] `SendEvent` — `virtual void (std::uint64_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<Object> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `SetCallableFromTasklets` — `virtual void (const char *, const char *, bool)`
-- [ ] `SetCallableFromTasklets` — `virtual void (const char *, const char *, const char *, bool)`
-- [ ] `SetLinkedCallback` — `virtual void (ITypeLinkedCallback *)`
-- [ ] `SetLoader` — `virtual void (ILoader *)`
-- [ ] `SetOverstressed` — `virtual void (bool)`
-- [ ] `SetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const Variable &, const BSTSmartPointer<IStackCallbackFunctor> &)`
-- [ ] `SetSaveHandleForArray` — `virtual void (const BSScript::Array *, std::uint64_t)`
-- [ ] `SetSaveHandleForObject` — `virtual void (const BSScript::Object *, std::uint64_t)`
-- [ ] `SetSaveHandleForStruct` — `virtual void (const BSScript::Struct *, std::uint64_t)`
-- [ ] `TasksToJobs` — `virtual void (JobList &)`
-- [ ] `TypeCanBeBound` — `virtual void (const BSFixedString &, std::uint64_t)`
-- [ ] `TypeIsValid` — `virtual bool (const BSFixedString &)`
-- [ ] `UnbindObject` — `virtual void (const BSTSmartPointer<Object> &)`
-- [ ] `UnregisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
-- [ ] `UnregisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
-- [ ] `Update` — `virtual void (float)`
-- [ ] `UpdateTasklets` — `virtual void (float)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::AddEventRelay` — `virtual bool (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::BindNativeMethod` — `virtual bool (IFunction *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::BindObject` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CalculateFullReloadList` — `virtual void (const BSTSet<BSFixedString> &, BSTObjectArena<BSFixedString> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CastObject` — `virtual bool (const BSTSmartPointer<Object> &, const BSTSmartPointer<ObjectTypeInfo> &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CleanupLoad` — `virtual void ()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CleanupSave` — `virtual void ()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateArray` — `virtual bool (TypeInfo::RawType, const BSFixedString &, std::uint32_t, BSTSmartPointer<Array> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateArray` — `virtual bool (const TypeInfo &, std::uint32_t, BSTSmartPointer<Array> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateEmptyTasklet` — `virtual bool (BSScript::Stack *, BSTSmartPointer<BSScript::Internal::CodeTasklet, BSTSmartPointerIntrusiveRefCount> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateObject` — `virtual bool (const BSFixedString &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateObject` — `virtual bool (const BSFixedString &, const BSTScrapHashMap<BSFixedString, Variable> &, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateObjectWithProperties` — `virtual bool (const BSFixedString &, std::uint32_t, BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::CreateStruct` — `virtual bool (const BSFixedString &, BSTSmartPointer<Struct> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DispatchMethodCall` — `virtual bool (const BSTSmartPointer<Object> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DispatchMethodCall` — `virtual bool (std::uint64_t, const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DispatchStaticCall` — `virtual bool (const BSFixedString &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DispatchUnboundMethodCall` — `virtual bool (std::uint64_t, const BSTSmartPointer<BoundScript> &, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DropAllRunningData` — `virtual void ()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DumpEventRelayInformationToLog` — `virtual void (const char *, uint64_t, const BSFixedString &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DumpPersistenceInformationToLog` — `virtual void (const char *, uint64_t) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DumpRunningStacksToLog` — `virtual void ()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::DumpStackFrameToLog` — `virtual void (std::uint32_t, std::uint32_t, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::FindBoundObject` — `virtual bool (std::uint64_t, const char *, bool, BSTSmartPointer<Object> &, bool) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::ForEachBoundObject` — `virtual void (std::uint64_t, const BSTThreadScrapFunction<BSContainer::ForEachResult (Object *)> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetArrayBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Array, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetBoundHandle` — `virtual std::uint64_t (const BSTSmartPointer<Object> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetChildStructTypes` — `virtual bool (const BSFixedString &, BSTObjectArena<BSFixedString> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetErrorLogger` — `virtual ErrorLogger &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectBindPolicy` — `virtual ObjectBindPolicy &()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectBindPolicy` — `virtual const ObjectBindPolicy &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectBySaveHandle` — `virtual bool (std::uint64_t, const BSScript::TypeInfo &, BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectHandlePolicy` — `virtual IObjectHandlePolicy &()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetObjectHandlePolicy` — `virtual const IObjectHandlePolicy &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetParentNativeType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetReadableStringTable` — `virtual BSScript::Internal::ReadableStringTable &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetReadableTypeTable` — `virtual const BSScript::Internal::ReadableTypeTable &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSaveGameVersion` — `virtual unsigned short () const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSaveHandleForArray` — `virtual std::uint64_t (const BSScript::Array *) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSaveHandleForObject` — `virtual std::uint64_t (const BSScript::Object *) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSaveHandleForStruct` — `virtual std::uint64_t (const BSScript::Struct *) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSavePatcherInterface` — `virtual ISavePatcherInterface &()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptObjectType` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptObjectType` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptObjectTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<ObjectTypeInfo> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptObjectTypeNoLoad` — `virtual bool (std::uint32_t, BSTSmartPointer<ObjectTypeInfo> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptObjectsWithATypeID` — `virtual void (BSScrapArray<BSFixedString> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptStructType` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetScriptStructTypeNoLoad` — `virtual bool (const BSFixedString &, BSTSmartPointer<StructTypeInfo> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetSingleton` — `static VirtualMachine *()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetStackByID` — `virtual bool (std::uint32_t, BSTSmartPointer<BSScript::Stack, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetStackFrame` — `virtual void (std::uint32_t, std::uint32_t, bool, BSFixedString &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetStructBySaveHandle` — `virtual bool (std::uint64_t, BSTSmartPointer<BSScript::Struct, BSTSmartPointerIntrusiveRefCount> &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetTypeIDForScriptObject` — `virtual bool (const BSFixedString &, std::uint32_t &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetVariableValue` — `virtual bool (const BSTSmartPointer<Object> &, std::uint32_t, Variable &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetVariableValue` — `virtual bool (std::uint64_t, const BSFixedString &, std::uint32_t, Variable &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetWritableStringTable` — `virtual const BSScript::Internal::WritableStringTable &()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetWritableStringTable` — `virtual const BSScript::Internal::WritableStringTable &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetWritableTypeTable` — `virtual BSScript::Internal::WritableTypeTable &()`
+- [ ] `RE::BSScript::Internal::VirtualMachine::GetWritableTypeTable` — `virtual const BSScript::Internal::WritableTypeTable &() const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::HandleCObjectDeletion` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::HandleImplementsEvent` — `virtual bool (std::uint64_t, const BSFixedString &) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::HandleLoadedBinding` — `virtual void (BSTSmartPointer<Object> &, std::uint64_t, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::InitObjectProperties` — `virtual bool (BSTSmartPointer<Object> &, void *, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::IsCompletelyFrozen` — `virtual bool () const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::IsWaitingOnLatent` — `virtual bool (std::uint32_t) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::LoadGame` — `virtual bool (const BSStorage &, const BSScript::IHandleReaderWriter &, bool &, bool &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::MarkSaveInvalid` — `virtual void (BSStorage &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::MoveBoundObjects` — `virtual void (std::uint64_t, std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, ErrorLogger::Severity) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::PostCachedErrorToLogger` — `virtual void (const ICachedErrorMessage &, std::uint32_t, ErrorLogger::Severity) const`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RegisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RegisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RegisterObjectType` — `virtual bool (std::uint32_t, const char *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::ReloadType` — `virtual bool (const char *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RemoveAllBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RemoveAllDiskLoadedBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RemoveAllEventRelays` — `virtual void (const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::RemoveEventRelay` — `virtual void (std::uint64_t, const BSFixedString &, const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::ResetAllBoundObjects` — `virtual void (std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::ReturnFromLatent` — `virtual void (std::uint32_t, const Variable &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SaveGame` — `virtual bool (BSStorage &, const BSScript::IHandleReaderWriter &, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SendEvent` — `virtual void (std::uint64_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<Object> &)> &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetCallableFromTasklets` — `virtual void (const char *, const char *, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetCallableFromTasklets` — `virtual void (const char *, const char *, const char *, bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetLinkedCallback` — `virtual void (ITypeLinkedCallback *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetLoader` — `virtual void (ILoader *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetOverstressed` — `virtual void (bool)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetPropertyValue` — `virtual bool (const BSTSmartPointer<Object> &, const char *, const Variable &, const BSTSmartPointer<IStackCallbackFunctor> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetSaveHandleForArray` — `virtual void (const BSScript::Array *, std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetSaveHandleForObject` — `virtual void (const BSScript::Object *, std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::SetSaveHandleForStruct` — `virtual void (const BSScript::Struct *, std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::TasksToJobs` — `virtual void (JobList &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::TypeCanBeBound` — `virtual void (const BSFixedString &, std::uint64_t)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::TypeIsValid` — `virtual bool (const BSFixedString &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::UnbindObject` — `virtual void (const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::UnregisterForLogEvent` — `virtual void (BSTEventSink<LogEvent> *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::UnregisterForStatsEvent` — `virtual void (BSTEventSink<StatsEvent> *)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::Update` — `virtual void (float)`
+- [ ] `RE::BSScript::Internal::VirtualMachine::UpdateTasklets` — `virtual void (float)`
 
 </details>
 
@@ -3171,19 +2709,17 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Object.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Object.h)
 
-### `RE::BSScript::Object`
-
-- [ ] `DecRef` — `std::uint32_t () const`
-- [ ] `GetHandle` — `std::size_t () const`
-- [ ] `GetProperty` — `Variable *(const BSFixedString &)`
-- [ ] `GetProperty` — `const Variable *(const BSFixedString &) const`
-- [ ] `GetTypeInfo` — `ObjectTypeInfo *()`
-- [ ] `GetTypeInfo` — `const ObjectTypeInfo *() const`
-- [ ] `IncRef` — `void () const`
-- [ ] `IsConstructed` — `bool () const noexcept`
-- [ ] `IsInitialized` — `bool () const noexcept`
-- [ ] `IsValid` — `bool () const noexcept`
-- [ ] `Resolve` — `void *(std::uint32_t) const`
+- [ ] `RE::BSScript::Object::DecRef` — `std::uint32_t () const`
+- [ ] `RE::BSScript::Object::GetHandle` — `std::size_t () const`
+- [ ] `RE::BSScript::Object::GetProperty` — `Variable *(const BSFixedString &)`
+- [ ] `RE::BSScript::Object::GetProperty` — `const Variable *(const BSFixedString &) const`
+- [ ] `RE::BSScript::Object::GetTypeInfo` — `ObjectTypeInfo *()`
+- [ ] `RE::BSScript::Object::GetTypeInfo` — `const ObjectTypeInfo *() const`
+- [ ] `RE::BSScript::Object::IncRef` — `void () const`
+- [ ] `RE::BSScript::Object::IsConstructed` — `bool () const noexcept`
+- [ ] `RE::BSScript::Object::IsInitialized` — `bool () const noexcept`
+- [ ] `RE::BSScript::Object::IsValid` — `bool () const noexcept`
+- [ ] `RE::BSScript::Object::Resolve` — `void *(std::uint32_t) const`
 
 </details>
 
@@ -3192,25 +2728,23 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ObjectBindPolicy.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ObjectBindPolicy.h)
 
-### `RE::BSScript::ObjectBindPolicy`
-
-- [ ] `AddBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `BindObject` — `void (const BSTSmartPointer<Object> &, std::size_t)`
-- [ ] `ClearAllBoundInfoImpl` — `virtual void ()`
-- [ ] `ClearBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `ClearDiskLoadedBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `ConvertProperties` — `virtual void (std::size_t, const BSTSmartPointer<BoundScript> &, bool, BSTScrapHashMap<BSFixedString, Variable> &, std::uint32_t &) const`
-- [ ] `ConvertProperties` — `virtual void (std::size_t, const MergedBoundScript &, bool, BSTScrapHashMap<BSFixedString, Variable> &, std::uint32_t &) const`
-- [ ] `EnsureBaseDataLoaded` — `virtual void (std::size_t)`
-- [ ] `GetExtraInfoSize` — `virtual std::uint32_t (std::size_t) const`
-- [ ] `IsIgnoringClear` — `virtual bool () const`
-- [ ] `ObjectNoLongerNeeded` — `virtual void (std::size_t)`
-- [ ] `PostBindObject` — `virtual void (std::size_t)`
-- [ ] `ReadExtraInfo` — `virtual void (std::size_t, std::uint16_t, const IHandleReaderWriter &, const BSStorage &)`
-- [ ] `ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<Object> &, const BSTSmartPointer<BoundScript> &, bool)`
-- [ ] `ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<Object> &, const MergedBoundScript &, bool)`
-- [ ] `UnbindObject` — `void (const BSTSmartPointer<Object> &)`
-- [ ] `WriteExtraInfo` — `virtual void (std::size_t, const IHandleReaderWriter &, BSStorage &) const`
+- [ ] `RE::BSScript::ObjectBindPolicy::AddBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::BindObject` — `void (const BSTSmartPointer<Object> &, std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ClearAllBoundInfoImpl` — `virtual void ()`
+- [ ] `RE::BSScript::ObjectBindPolicy::ClearBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ConvertProperties` — `virtual void (std::size_t, const BSTSmartPointer<BoundScript> &, bool, BSTScrapHashMap<BSFixedString, Variable> &, std::uint32_t &) const`
+- [ ] `RE::BSScript::ObjectBindPolicy::ConvertProperties` — `virtual void (std::size_t, const MergedBoundScript &, bool, BSTScrapHashMap<BSFixedString, Variable> &, std::uint32_t &) const`
+- [ ] `RE::BSScript::ObjectBindPolicy::EnsureBaseDataLoaded` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::GetExtraInfoSize` — `virtual std::uint32_t (std::size_t) const`
+- [ ] `RE::BSScript::ObjectBindPolicy::IsIgnoringClear` — `virtual bool () const`
+- [ ] `RE::BSScript::ObjectBindPolicy::ObjectNoLongerNeeded` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::PostBindObject` — `virtual void (std::size_t)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ReadExtraInfo` — `virtual void (std::size_t, std::uint16_t, const IHandleReaderWriter &, const BSStorage &)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<Object> &, const BSTSmartPointer<BoundScript> &, bool)`
+- [ ] `RE::BSScript::ObjectBindPolicy::ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<Object> &, const MergedBoundScript &, bool)`
+- [ ] `RE::BSScript::ObjectBindPolicy::UnbindObject` — `void (const BSTSmartPointer<Object> &)`
+- [ ] `RE::BSScript::ObjectBindPolicy::WriteExtraInfo` — `virtual void (std::size_t, const IHandleReaderWriter &, BSStorage &) const`
 
 </details>
 
@@ -3219,52 +2753,44 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_ObjectTypeInfo.h`](../native/lib/commonlibf4/include/RE/B/BSScript_ObjectTypeInfo.h)
 
-### `RE::BSScript::ObjectTypeInfo`
-
-- [ ] `GetGlobalFuncIter` — `GlobalFuncInfo *()`
-- [ ] `GetGlobalFuncIter` — `const GlobalFuncInfo *() const`
-- [ ] `GetInitialState` — `const BSFixedString *() const`
-- [ ] `GetInitialValueIter` — `InitialValueInfo *()`
-- [ ] `GetInitialValueIter` — `const InitialValueInfo *() const`
-- [ ] `GetMemberFuncIter` — `MemberFuncInfo *()`
-- [ ] `GetMemberFuncIter` — `const MemberFuncInfo *() const`
-- [ ] `GetName` — `const char *() const`
-- [ ] `GetNamedStateIter` — `NamedStateInfo *()`
-- [ ] `GetNamedStateIter` — `const NamedStateInfo *() const`
-- [ ] `GetNumGlobalFuncs` — `std::uint32_t () const noexcept`
-- [ ] `GetNumInitalValues` — `std::uint32_t () const noexcept`
-- [ ] `GetNumMemberFuncs` — `std::uint32_t () const noexcept`
-- [ ] `GetNumNamedStates` — `std::uint32_t () const noexcept`
-- [ ] `GetNumProperties` — `std::uint32_t () const noexcept`
-- [ ] `GetNumUserFlags` — `std::uint32_t () const noexcept`
-- [ ] `GetNumVariables` — `std::uint32_t () const noexcept`
-- [ ] `GetParent` — `ObjectTypeInfo *()`
-- [ ] `GetParent` — `const ObjectTypeInfo *() const`
-- [ ] `GetPropertyIndex` — `std::uint32_t (const BSFixedString &) const`
-- [ ] `GetPropertyIter` — `PropertyInfo *()`
-- [ ] `GetPropertyIter` — `const PropertyInfo *() const`
-- [ ] `GetRawType` — `virtual TypeInfo::RawType () const`
-- [ ] `GetTotalNumVariables` — `std::uint32_t () const`
-- [ ] `GetUnlinkedFunctionIter` — `UnlinkedNativeFunction *()`
-- [ ] `GetUnlinkedFunctionIter` — `const UnlinkedNativeFunction *() const`
-- [ ] `GetUserFlagIter` — `UserFlagInfo *()`
-- [ ] `GetUserFlagIter` — `const UserFlagInfo *() const`
-- [ ] `GetVariableCount` — `std::uint32_t () const noexcept`
-- [ ] `GetVariableIter` — `VariableInfo *()`
-- [ ] `GetVariableIter` — `const VariableInfo *() const`
-- [ ] `HasPropertyGroups` — `bool () const`
-- [ ] `IsLinked` — `bool () const noexcept`
-- [ ] `Valid` — `bool () const noexcept`
-
-### `RE::BSScript::ObjectTypeInfo::NamedStateInfo`
-
-- [ ] `GetFuncIter` — `Func *()`
-- [ ] `GetFuncIter` — `const Func *() const`
-- [ ] `GetNumFuncs` — `std::uint32_t () const noexcept`
-
-### `RE::BSScript::ObjectTypeInfo::UserFlagInfo`
-
-- [ ] `GetUserFlag` — `BSFixedString () const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetGlobalFuncIter` — `GlobalFuncInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetGlobalFuncIter` — `const GlobalFuncInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetInitialState` — `const BSFixedString *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetInitialValueIter` — `InitialValueInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetInitialValueIter` — `const InitialValueInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetMemberFuncIter` — `MemberFuncInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetMemberFuncIter` — `const MemberFuncInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetName` — `const char *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNamedStateIter` — `NamedStateInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNamedStateIter` — `const NamedStateInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumGlobalFuncs` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumInitalValues` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumMemberFuncs` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumNamedStates` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumProperties` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumUserFlags` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetNumVariables` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetParent` — `ObjectTypeInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetParent` — `const ObjectTypeInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetPropertyIndex` — `std::uint32_t (const BSFixedString &) const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetPropertyIter` — `PropertyInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetPropertyIter` — `const PropertyInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetRawType` — `virtual TypeInfo::RawType () const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetTotalNumVariables` — `std::uint32_t () const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetUnlinkedFunctionIter` — `UnlinkedNativeFunction *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetUnlinkedFunctionIter` — `const UnlinkedNativeFunction *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetUserFlagIter` — `UserFlagInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetUserFlagIter` — `const UserFlagInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetVariableCount` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetVariableIter` — `VariableInfo *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::GetVariableIter` — `const VariableInfo *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::HasPropertyGroups` — `bool () const`
+- [ ] `RE::BSScript::ObjectTypeInfo::IsLinked` — `bool () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::Valid` — `bool () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::NamedStateInfo::GetFuncIter` — `Func *()`
+- [ ] `RE::BSScript::ObjectTypeInfo::NamedStateInfo::GetFuncIter` — `const Func *() const`
+- [ ] `RE::BSScript::ObjectTypeInfo::NamedStateInfo::GetNumFuncs` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSScript::ObjectTypeInfo::UserFlagInfo::GetUserFlag` — `BSFixedString () const`
 
 </details>
 
@@ -3273,13 +2799,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_SimpleAllocMemoryPagePolicy.h`](../native/lib/commonlibf4/include/RE/B/BSScript_SimpleAllocMemoryPagePolicy.h)
 
-### `RE::BSScript::SimpleAllocMemoryPagePolicy`
-
-- [ ] `AllocatePage` — `virtual AllocationStatus (std::uint32_t, NewPageStrategy, BSTAutoPointer<MemoryPage> &)`
-- [ ] `DisposePage` — `virtual void (BSTAutoPointer<MemoryPage> &)`
-- [ ] `GetLargestAvailablePage` — `virtual AllocationStatus (BSTAutoPointer<MemoryPage> &)`
-- [ ] `MaximumPageSize` — `virtual std::uint32_t () const`
-- [ ] `MaximumStackDepth` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::SimpleAllocMemoryPagePolicy::AllocatePage` — `virtual AllocationStatus (std::uint32_t, NewPageStrategy, BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::SimpleAllocMemoryPagePolicy::DisposePage` — `virtual void (BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::SimpleAllocMemoryPagePolicy::GetLargestAvailablePage` — `virtual AllocationStatus (BSTAutoPointer<MemoryPage> &)`
+- [ ] `RE::BSScript::SimpleAllocMemoryPagePolicy::MaximumPageSize` — `virtual std::uint32_t () const`
+- [ ] `RE::BSScript::SimpleAllocMemoryPagePolicy::MaximumStackDepth` — `virtual std::uint32_t () const`
 
 </details>
 
@@ -3288,10 +2812,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_StackFrame.h`](../native/lib/commonlibf4/include/RE/B/BSScript_StackFrame.h)
 
-### `RE::BSScript::StackFrame`
-
-- [ ] `GetPageForFrame` — `std::uint32_t () const`
-- [ ] `GetStackFrameVariable` — `Variable &(std::uint32_t, std::uint32_t) const`
+- [ ] `RE::BSScript::StackFrame::GetPageForFrame` — `std::uint32_t () const`
+- [ ] `RE::BSScript::StackFrame::GetStackFrameVariable` — `Variable &(std::uint32_t, std::uint32_t) const`
 
 </details>
 
@@ -3300,10 +2822,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_StructTypeInfo.h`](../native/lib/commonlibf4/include/RE/B/BSScript_StructTypeInfo.h)
 
-### `RE::BSScript::StructTypeInfo`
-
-- [ ] `GetName` — `const char *() const`
-- [ ] `GetRawType` — `virtual TypeInfo::RawType () const`
+- [ ] `RE::BSScript::StructTypeInfo::GetName` — `const char *() const`
+- [ ] `RE::BSScript::StructTypeInfo::GetRawType` — `virtual TypeInfo::RawType () const`
 
 </details>
 
@@ -3312,24 +2832,22 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_TypeInfo.h`](../native/lib/commonlibf4/include/RE/B/BSScript_TypeInfo.h)
 
-### `RE::BSScript::TypeInfo`
-
-- [ ] `GetComplexType` — `IComplexType *() const`
-- [ ] `GetObjectTypeInfo` — `ObjectTypeInfo *() const`
-- [ ] `GetRawType` — `RawType () const`
-- [ ] `GetStructTypeInfo` — `StructTypeInfo *() const`
-- [ ] `IsArray` — `bool () const noexcept`
-- [ ] `IsComplex` — `bool () const noexcept`
-- [ ] `IsComplexTypeArray` — `bool () const noexcept`
-- [ ] `IsObject` — `bool () const`
-- [ ] `IsObjectArray` — `bool () const noexcept`
-- [ ] `IsStruct` — `bool () const`
-- [ ] `IsStructArray` — `bool () const noexcept`
-- [ ] `SetArray` — `void (bool) noexcept`
-- [ ] `operator=` — `TypeInfo &(IComplexType *) noexcept`
-- [ ] `operator=` — `TypeInfo &(RawType) noexcept`
-- [ ] `operator=` — `TypeInfo &(TypeInfo &&) noexcept`
-- [ ] `operator=` — `TypeInfo &(const TypeInfo &) noexcept`
+- [ ] `RE::BSScript::TypeInfo::GetComplexType` — `IComplexType *() const`
+- [ ] `RE::BSScript::TypeInfo::GetObjectTypeInfo` — `ObjectTypeInfo *() const`
+- [ ] `RE::BSScript::TypeInfo::GetRawType` — `RawType () const`
+- [ ] `RE::BSScript::TypeInfo::GetStructTypeInfo` — `StructTypeInfo *() const`
+- [ ] `RE::BSScript::TypeInfo::IsArray` — `bool () const noexcept`
+- [ ] `RE::BSScript::TypeInfo::IsComplex` — `bool () const noexcept`
+- [ ] `RE::BSScript::TypeInfo::IsComplexTypeArray` — `bool () const noexcept`
+- [ ] `RE::BSScript::TypeInfo::IsObject` — `bool () const`
+- [ ] `RE::BSScript::TypeInfo::IsObjectArray` — `bool () const noexcept`
+- [ ] `RE::BSScript::TypeInfo::IsStruct` — `bool () const`
+- [ ] `RE::BSScript::TypeInfo::IsStructArray` — `bool () const noexcept`
+- [ ] `RE::BSScript::TypeInfo::SetArray` — `void (bool) noexcept`
+- [ ] `RE::BSScript::TypeInfo::operator=` — `TypeInfo &(IComplexType *) noexcept`
+- [ ] `RE::BSScript::TypeInfo::operator=` — `TypeInfo &(RawType) noexcept`
+- [ ] `RE::BSScript::TypeInfo::operator=` — `TypeInfo &(TypeInfo &&) noexcept`
+- [ ] `RE::BSScript::TypeInfo::operator=` — `TypeInfo &(const TypeInfo &) noexcept`
 
 </details>
 
@@ -3338,39 +2856,31 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSScript_Variable.h`](../native/lib/commonlibf4/include/RE/B/BSScript_Variable.h)
 
-### `RE::BSScript`
-
-- [ ] `get` — `template: BSFixedString (const Variable &)`
-- [ ] `get` — `template: BSTSmartPointer<Array> (const Variable &)`
-- [ ] `get` — `template: BSTSmartPointer<Object> (const Variable &)`
-- [ ] `get` — `template: BSTSmartPointer<Struct> (const Variable &)`
-- [ ] `get` — `template: Variable *(const Variable &)`
-- [ ] `get` — `template: bool (const Variable &)`
-- [ ] `get` — `template: float (const Variable &)`
-- [ ] `get` — `template: std::int32_t (const Variable &)`
-- [ ] `get` — `template: std::uint32_t (const Variable &)`
-
-### `RE::BSScript::Variable`
-
-- [ ] `GetType` — `TypeInfo () const`
-- [ ] `is` — `template: bool () const`
-- [ ] `operator=` — `Variable &(BSFixedString)`
-- [ ] `operator=` — `Variable &(BSTSmartPointer<Array>)`
-- [ ] `operator=` — `Variable &(BSTSmartPointer<Object>)`
-- [ ] `operator=` — `Variable &(BSTSmartPointer<Struct>)`
-- [ ] `operator=` — `Variable &(Variable &&) noexcept`
-- [ ] `operator=` — `Variable &(Variable *)`
-- [ ] `operator=` — `Variable &(bool)`
-- [ ] `operator=` — `Variable &(const Variable &)`
-- [ ] `operator=` — `Variable &(float)`
-- [ ] `operator=` — `Variable &(std::int32_t)`
-- [ ] `operator=` — `Variable &(std::nullptr_t)`
-- [ ] `operator=` — `Variable &(std::uint32_t)`
-- [ ] `reset` — `void ()`
-
-### `RE::BSScript::detail::variable_raw_accessor`
-
-- [ ] `get_raw` — `template: auto &&(T &&)`
+- [ ] `RE::BSScript::get` — `template: BSFixedString (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: BSTSmartPointer<Array> (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: BSTSmartPointer<Object> (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: BSTSmartPointer<Struct> (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: Variable *(const Variable &)`
+- [ ] `RE::BSScript::get` — `template: bool (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: float (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: std::int32_t (const Variable &)`
+- [ ] `RE::BSScript::get` — `template: std::uint32_t (const Variable &)`
+- [ ] `RE::BSScript::Variable::GetType` — `TypeInfo () const`
+- [ ] `RE::BSScript::Variable::is` — `template: bool () const`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(BSFixedString)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(BSTSmartPointer<Array>)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(BSTSmartPointer<Object>)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(BSTSmartPointer<Struct>)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(Variable &&) noexcept`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(Variable *)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(bool)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(const Variable &)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(float)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(std::int32_t)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(std::nullptr_t)`
+- [ ] `RE::BSScript::Variable::operator=` — `Variable &(std::uint32_t)`
+- [ ] `RE::BSScript::Variable::reset` — `void ()`
+- [ ] `RE::BSScript::detail::variable_raw_accessor::get_raw` — `template: auto &&(T &&)`
 
 </details>
 
@@ -3378,8 +2888,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSShader.h</code></summary>
 
 ## [`RE/B/BSShader.h`](../native/lib/commonlibf4/include/RE/B/BSShader.h)
-
-### `RE::BSShader`
 
 - [ ] `GetBonesVertexConstant` — `virtual std::uint32_t () const`
 - [ ] `GetTechniqueName` — `virtual void (std::uint32_t, char *, std::uint32_t)`
@@ -3400,8 +2908,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSShaderAccumulator.h`](../native/lib/commonlibf4/include/RE/B/BSShaderAccumulator.h)
 
-### `RE::BSShaderAccumulator`
-
 - [ ] `FinishAccumulatingPostResolveDepth` — `virtual void ()`
 - [ ] `FinishAccumulatingPreResolveDepth` — `virtual void ()`
 
@@ -3411,8 +2917,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSShaderMaterial.h</code></summary>
 
 ## [`RE/B/BSShaderMaterial.h`](../native/lib/commonlibf4/include/RE/B/BSShaderMaterial.h)
-
-### `RE::BSShaderMaterial`
 
 - [ ] `ComputeCRC32` — `virtual std::uint32_t (std::uint32_t, bool)`
 - [ ] `CopyMembers` — `virtual void (const BSShaderMaterial *)`
@@ -3429,8 +2933,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSShaderProperty.h</code></summary>
 
 ## [`RE/B/BSShaderProperty.h`](../native/lib/commonlibf4/include/RE/B/BSShaderProperty.h)
-
-### `RE::BSShaderProperty`
 
 - [ ] `AcceptsEffectData` — `virtual bool () const`
 - [ ] `CanMerge` — `virtual bool (const BSShaderProperty *)`
@@ -3461,8 +2963,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSShaderResourceManager.h</code></summary>
 
 ## [`RE/B/BSShaderResourceManager.h`](../native/lib/commonlibf4/include/RE/B/BSShaderResourceManager.h)
-
-### `RE::BSShaderResourceManager`
 
 - [ ] `ApplyMaterials` — `virtual void (NiAVObject *)`
 - [ ] `ConvertBSTriShapeToBSDynamicTriShape` — `virtual void (NiNode *, NiDefaultAVObjectPalette *)`
@@ -3524,13 +3024,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSShaderTechniqueIDMap.h`](../native/lib/commonlibf4/include/RE/B/BSShaderTechniqueIDMap.h)
 
-### `RE::BSShaderTechniqueIDMap::ComparePolicy<T>`
-
-- [ ] `operator()` — `bool (const T, const T) const noexcept`
-
-### `RE::BSShaderTechniqueIDMap::HashPolicy<T>`
-
-- [ ] `operator()` — `std::uint32_t (const T) const noexcept`
+- [ ] `RE::BSShaderTechniqueIDMap::ComparePolicy<T>::operator()` — `bool (const T, const T) const noexcept`
+- [ ] `RE::BSShaderTechniqueIDMap::HashPolicy<T>::operator()` — `std::uint32_t (const T) const noexcept`
 
 </details>
 
@@ -3538,8 +3033,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSShaderTextureSet.h</code></summary>
 
 ## [`RE/B/BSShaderTextureSet.h`](../native/lib/commonlibf4/include/RE/B/BSShaderTextureSet.h)
-
-### `RE::BSShaderTextureSet`
 
 - [ ] `CreateObject` — `static BSShaderTextureSet *()`
 
@@ -3550,8 +3043,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSShaderUtil.h`](../native/lib/commonlibf4/include/RE/B/BSShaderUtil.h)
 
-### `RE::BSShaderUtil`
-
 - [ ] `SetMaterialAlpha` — `void (NiAvObject *, float, bool)`
 
 </details>
@@ -3561,47 +3052,42 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSSimpleList.h`](../native/lib/commonlibf4/include/RE/B/BSSimpleList.h)
 
-### `RE`
-
-- [ ] `swap` — `template: void (BSSimpleList<T> &, BSSimpleList<T> &)`
-
-### `RE::BSSimpleList<T>`
-
-- [ ] `BSSimpleList<T>` — `template: void (InputIt, InputIt)`
-- [ ] `assign` — `template: void (InputIt, InputIt)`
-- [ ] `assign` — `void (size_type, const_reference)`
-- [ ] `assign` — `void (std::initializer_list<T>)`
-- [ ] `before_begin` — `const_iterator () const noexcept`
-- [ ] `before_begin` — `iterator () noexcept`
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbefore_begin` — `const_iterator () const noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `clear` — `void () noexcept`
-- [ ] `emplace_after` — `template: iterator (const_iterator, Args &&...)`
-- [ ] `emplace_front` — `template: reference (Args &&...)`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `erase_after` — `iterator (const_iterator)`
-- [ ] `erase_after` — `iterator (const_iterator, const_iterator)`
-- [ ] `front` — `const_reference () const noexcept`
-- [ ] `front` — `reference () noexcept`
-- [ ] `insert_after` — `iterator (const_iterator, const_reference)`
-- [ ] `insert_after` — `iterator (const_iterator, size_type, const_reference)`
-- [ ] `insert_after` — `iterator (const_iterator, std::initializer_list<T>)`
-- [ ] `insert_after` — `iterator (const_iterator, value_type &&)`
-- [ ] `insert_after` — `template: iterator (const_iterator, InputIt, InputIt)`
-- [ ] `operator=` — `BSSimpleList<T> &(BSSimpleList<T> &&) noexcept`
-- [ ] `operator=` — `BSSimpleList<T> &(const BSSimpleList<T> &)`
-- [ ] `operator=` — `BSSimpleList<T> &(std::initializer_list<value_type>)`
-- [ ] `pop_front` — `void ()`
-- [ ] `push_front` — `void (const_reference)`
-- [ ] `push_front` — `void (value_type &&)`
-- [ ] `resize` — `void (size_type)`
-- [ ] `resize` — `void (size_type, const value_type &)`
-- [ ] `swap` — `void (BSSimpleList<T> &)`
+- [ ] `RE::swap` — `template: void (BSSimpleList<T> &, BSSimpleList<T> &)`
+- [ ] `RE::BSSimpleList<T>::BSSimpleList<T>` — `template: void (InputIt, InputIt)`
+- [ ] `RE::BSSimpleList<T>::assign` — `template: void (InputIt, InputIt)`
+- [ ] `RE::BSSimpleList<T>::assign` — `void (size_type, const_reference)`
+- [ ] `RE::BSSimpleList<T>::assign` — `void (std::initializer_list<T>)`
+- [ ] `RE::BSSimpleList<T>::before_begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::before_begin` — `iterator () noexcept`
+- [ ] `RE::BSSimpleList<T>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::begin` — `iterator () noexcept`
+- [ ] `RE::BSSimpleList<T>::cbefore_begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::clear` — `void () noexcept`
+- [ ] `RE::BSSimpleList<T>::emplace_after` — `template: iterator (const_iterator, Args &&...)`
+- [ ] `RE::BSSimpleList<T>::emplace_front` — `template: reference (Args &&...)`
+- [ ] `RE::BSSimpleList<T>::empty` — `bool () const noexcept`
+- [ ] `RE::BSSimpleList<T>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSSimpleList<T>::end` — `iterator () noexcept`
+- [ ] `RE::BSSimpleList<T>::erase_after` — `iterator (const_iterator)`
+- [ ] `RE::BSSimpleList<T>::erase_after` — `iterator (const_iterator, const_iterator)`
+- [ ] `RE::BSSimpleList<T>::front` — `const_reference () const noexcept`
+- [ ] `RE::BSSimpleList<T>::front` — `reference () noexcept`
+- [ ] `RE::BSSimpleList<T>::insert_after` — `iterator (const_iterator, const_reference)`
+- [ ] `RE::BSSimpleList<T>::insert_after` — `iterator (const_iterator, size_type, const_reference)`
+- [ ] `RE::BSSimpleList<T>::insert_after` — `iterator (const_iterator, std::initializer_list<T>)`
+- [ ] `RE::BSSimpleList<T>::insert_after` — `iterator (const_iterator, value_type &&)`
+- [ ] `RE::BSSimpleList<T>::insert_after` — `template: iterator (const_iterator, InputIt, InputIt)`
+- [ ] `RE::BSSimpleList<T>::operator=` — `BSSimpleList<T> &(BSSimpleList<T> &&) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator=` — `BSSimpleList<T> &(const BSSimpleList<T> &)`
+- [ ] `RE::BSSimpleList<T>::operator=` — `BSSimpleList<T> &(std::initializer_list<value_type>)`
+- [ ] `RE::BSSimpleList<T>::pop_front` — `void ()`
+- [ ] `RE::BSSimpleList<T>::push_front` — `void (const_reference)`
+- [ ] `RE::BSSimpleList<T>::push_front` — `void (value_type &&)`
+- [ ] `RE::BSSimpleList<T>::resize` — `void (size_type)`
+- [ ] `RE::BSSimpleList<T>::resize` — `void (size_type, const value_type &)`
+- [ ] `RE::BSSimpleList<T>::swap` — `void (BSSimpleList<T> &)`
 
 </details>
 
@@ -3609,8 +3095,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSSoundHandle.h</code></summary>
 
 ## [`RE/B/BSSoundHandle.h`](../native/lib/commonlibf4/include/RE/B/BSSoundHandle.h)
-
-### `RE::BSSoundHandle`
 
 - [ ] `ClearFollowedObject` — `void ()`
 - [ ] `FadeInPlay` — `bool (std::uint16_t)`
@@ -3639,37 +3123,20 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSSpinLock.h`](../native/lib/commonlibf4/include/RE/B/BSSpinLock.h)
 
-### `RE`
-
-- [ ] `<deduction guide for BSAutoLock>` — `template: auto (Mutex &) -> BSAutoLock<Mutex>`
-- [ ] `<deduction guide for BSAutoLock>` — `template: auto (Mutex *) -> BSAutoLock<Mutex>`
-
-### `RE::BSAutoLockDefaultPolicy<Mutex>`
-
-- [ ] `lock` — `static void (Mutex &)`
-- [ ] `unlock` — `static void (Mutex &)`
-
-### `RE::BSAutoLockReadLockPolicy<Mutex>`
-
-- [ ] `lock` — `static void (Mutex &)`
-- [ ] `unlock` — `static void (Mutex &)`
-
-### `RE::BSAutoLockWriteLockPolicy<Mutex>`
-
-- [ ] `lock` — `static void (Mutex &)`
-- [ ] `unlock` — `static void (Mutex &)`
-
-### `RE::BSReadWriteLock`
-
-- [ ] `lock_read` — `void ()`
-- [ ] `lock_write` — `void ()`
-- [ ] `try_lock_read` — `bool ()`
-- [ ] `try_lock_write` — `bool ()`
-- [ ] `unlock_read` — `void ()`
-- [ ] `unlock_write` — `void ()`
-
-### `RE::BSSpinLock`
-
+- [ ] `RE::<deduction guide for BSAutoLock>` — `template: auto (Mutex &) -> BSAutoLock<Mutex>`
+- [ ] `RE::<deduction guide for BSAutoLock>` — `template: auto (Mutex *) -> BSAutoLock<Mutex>`
+- [ ] `RE::BSAutoLockDefaultPolicy<Mutex>::lock` — `static void (Mutex &)`
+- [ ] `RE::BSAutoLockDefaultPolicy<Mutex>::unlock` — `static void (Mutex &)`
+- [ ] `RE::BSAutoLockReadLockPolicy<Mutex>::lock` — `static void (Mutex &)`
+- [ ] `RE::BSAutoLockReadLockPolicy<Mutex>::unlock` — `static void (Mutex &)`
+- [ ] `RE::BSAutoLockWriteLockPolicy<Mutex>::lock` — `static void (Mutex &)`
+- [ ] `RE::BSAutoLockWriteLockPolicy<Mutex>::unlock` — `static void (Mutex &)`
+- [ ] `RE::BSReadWriteLock::lock_read` — `void ()`
+- [ ] `RE::BSReadWriteLock::lock_write` — `void ()`
+- [ ] `RE::BSReadWriteLock::try_lock_read` — `bool ()`
+- [ ] `RE::BSReadWriteLock::try_lock_write` — `bool ()`
+- [ ] `RE::BSReadWriteLock::unlock_read` — `void ()`
+- [ ] `RE::BSReadWriteLock::unlock_write` — `void ()`
 - [ ] `lock` — `void (const char *)`
 - [ ] `try_lock` — `bool ()`
 - [ ] `unlock` — `void ()`
@@ -3680,8 +3147,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSStorage.h</code></summary>
 
 ## [`RE/B/BSStorage.h`](../native/lib/commonlibf4/include/RE/B/BSStorage.h)
-
-### `RE::BSStorage`
 
 - [ ] `GetPosition` — `virtual std::size_t () const`
 - [ ] `GetSize` — `virtual std::size_t () const`
@@ -3696,8 +3161,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSStreamParserData.h`](../native/lib/commonlibf4/include/RE/B/BSStreamParserData.h)
 
-### `RE::BSStreamParserData`
-
 - [ ] `Begin` — `virtual bool ()`
 - [ ] `End` — `virtual void ()`
 - [ ] `GetStream` — `virtual NiBinaryStream *()`
@@ -3709,27 +3172,22 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSStringPool.h`](../native/lib/commonlibf4/include/RE/B/BSStringPool.h)
 
-### `RE`
-
-- [ ] `GetEntry` — `template: void (BSStringPool::Entry *&, const T *, bool)`
-- [ ] `GetEntry` — `void (BSStringPool::Entry *&, const char *, bool)`
-- [ ] `GetEntry` — `void (BSStringPool::Entry *&, const wchar_t *, bool)`
-
-### `RE::BSStringPool::Entry`
-
-- [ ] `acquire` — `void ()`
-- [ ] `crc` — `std::uint16_t () const noexcept`
-- [ ] `data` — `const char *() const noexcept`
-- [ ] `data` — `const wchar_t *() const noexcept`
-- [ ] `data` — `template: const T *() const noexcept`
-- [ ] `leaf` — `const Entry *() const noexcept`
-- [ ] `length` — `std::uint32_t () const noexcept`
-- [ ] `release` — `static void (Entry *&)`
-- [ ] `shallow` — `bool () const noexcept`
-- [ ] `size` — `std::uint32_t () const noexcept`
-- [ ] `u16` — `const wchar_t *() const noexcept`
-- [ ] `u8` — `const char *() const noexcept`
-- [ ] `wide` — `bool () const noexcept`
+- [ ] `RE::GetEntry` — `template: void (BSStringPool::Entry *&, const T *, bool)`
+- [ ] `RE::GetEntry` — `void (BSStringPool::Entry *&, const char *, bool)`
+- [ ] `RE::GetEntry` — `void (BSStringPool::Entry *&, const wchar_t *, bool)`
+- [ ] `RE::BSStringPool::Entry::acquire` — `void ()`
+- [ ] `RE::BSStringPool::Entry::crc` — `std::uint16_t () const noexcept`
+- [ ] `RE::BSStringPool::Entry::data` — `const char *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::data` — `const wchar_t *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::data` — `template: const T *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::leaf` — `const Entry *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::length` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSStringPool::Entry::release` — `static void (Entry *&)`
+- [ ] `RE::BSStringPool::Entry::shallow` — `bool () const noexcept`
+- [ ] `RE::BSStringPool::Entry::size` — `std::uint32_t () const noexcept`
+- [ ] `RE::BSStringPool::Entry::u16` — `const wchar_t *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::u8` — `const char *() const noexcept`
+- [ ] `RE::BSStringPool::Entry::wide` — `bool () const noexcept`
 
 </details>
 
@@ -3738,29 +3196,21 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSStringT.h`](../native/lib/commonlibf4/include/RE/B/BSStringT.h)
 
-### `RE::BSStringT<CharT, N, Allocator>`
-
-- [ ] `Set` — `bool (const char *, std::uint64_t)`
-- [ ] `c_str` — `const_pointer () const noexcept`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `data` — `pointer () noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `length` — `size_type () const noexcept`
-- [ ] `operator basic_string_view<type-parameter-0-0, char_traits<type-parameter-0-0>>` — `std::basic_string_view<value_type, traits_type> () const noexcept`
-- [ ] `operator=` — `BSStringT<CharT, N, Allocator> &(BSStringT<CharT, N, Allocator> &&) noexcept`
-- [ ] `operator=` — `BSStringT<CharT, N, Allocator> &(const BSStringT<CharT, N, Allocator> &)`
-- [ ] `size` — `size_type () const noexcept`
-
-### `RE::DynamicMemoryManagementPol<CharT, std::uint16_t>`
-
-- [ ] `allocate` — `value_type *(size_type)`
-- [ ] `deallocate` — `void (value_type *, size_type)`
-
-### `RE::FixedLengthMemoryManagementPol<CharT, N>`
-
-- [ ] `allocate` — `value_type *(size_type)`
-- [ ] `deallocate` — `void (value_type *, size_type)`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::Set` — `bool (const char *, std::uint64_t)`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::c_str` — `const_pointer () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::data` — `const_pointer () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::data` — `pointer () noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::empty` — `bool () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::length` — `size_type () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::operator basic_string_view<type-parameter-0-0, char_traits<type-parameter-0-0>>` — `std::basic_string_view<value_type, traits_type> () const noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::operator=` — `BSStringT<CharT, N, Allocator> &(BSStringT<CharT, N, Allocator> &&) noexcept`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::operator=` — `BSStringT<CharT, N, Allocator> &(const BSStringT<CharT, N, Allocator> &)`
+- [ ] `RE::BSStringT<CharT, N, Allocator>::size` — `size_type () const noexcept`
+- [ ] `RE::DynamicMemoryManagementPol<CharT, std::uint16_t>::allocate` — `value_type *(size_type)`
+- [ ] `RE::DynamicMemoryManagementPol<CharT, std::uint16_t>::deallocate` — `void (value_type *, size_type)`
+- [ ] `RE::FixedLengthMemoryManagementPol<CharT, N>::allocate` — `value_type *(size_type)`
+- [ ] `RE::FixedLengthMemoryManagementPol<CharT, N>::deallocate` — `void (value_type *, size_type)`
 
 </details>
 
@@ -3768,8 +3218,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSSystemFileStreamer.h</code></summary>
 
 ## [`RE/B/BSSystemFileStreamer.h`](../native/lib/commonlibf4/include/RE/B/BSSystemFileStreamer.h)
-
-### `RE::BSSystemFileStreamer`
 
 - [ ] `UncacheAll` — `void (bool)`
 
@@ -3780,139 +3228,119 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTArray.h`](../native/lib/commonlibf4/include/RE/B/BSTArray.h)
 
-### `RE::BSScrapArrayAllocator`
-
-- [ ] `allocate` — `void *(uint32_t)`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `data` — `const void *() const noexcept`
-- [ ] `data` — `void *() noexcept`
-- [ ] `deallocate` — `void (void *)`
-- [ ] `operator=` — `BSScrapArrayAllocator &(BSScrapArrayAllocator &&)`
-- [ ] `operator=` — `BSScrapArrayAllocator &(const BSScrapArrayAllocator &)`
-- [ ] `set_capacity` — `void (size_type, size_type) noexcept`
-- [ ] `set_data` — `void (void *) noexcept`
-
-### `RE::BSStaticArray<T>`
-
-- [ ] `back` — `const_reference () const noexcept`
-- [ ] `back` — `reference () noexcept`
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `data` — `pointer () noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `front` — `const_reference () const noexcept`
-- [ ] `front` — `reference () noexcept`
-- [ ] `operator[]` — `const_reference (size_type) const noexcept`
-- [ ] `operator[]` — `reference (size_type) noexcept`
-- [ ] `size` — `size_type () const noexcept`
-
-### `RE::BSTAlignedHeapArrayAllocator<N>::Allocator`
-
-- [ ] `allocate` — `void *(uint32_t)`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `data` — `const void *() const noexcept`
-- [ ] `data` — `void *() noexcept`
-- [ ] `deallocate` — `void (void *)`
-- [ ] `operator=` — `Allocator &(Allocator &&) noexcept`
-- [ ] `operator=` — `Allocator &(const Allocator &)`
-- [ ] `set_capacity` — `void (size_type, size_type) noexcept`
-- [ ] `set_data` — `void (void *) noexcept`
-
-### `RE::BSTArray<T, Allocator>`
-
-- [ ] `BSTArray<T, Allocator>` — `template: void (InputIt, InputIt)`
-- [ ] `assign` — `template: void (ForwardIt, ForwardIt)`
-- [ ] `assign` — `void (std::initializer_list<value_type>)`
-- [ ] `at` — `reference (size_type)`
-- [ ] `at` — `reference (size_type) const`
-- [ ] `back` — `const_reference () const noexcept`
-- [ ] `back` — `reference () noexcept`
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `clear` — `void ()`
-- [ ] `crbegin` — `const_reverse_iterator () const noexcept`
-- [ ] `crend` — `const_reverse_iterator () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `data` — `pointer () noexcept`
-- [ ] `emplace` — `template: iterator (const_iterator, Args &&...)`
-- [ ] `emplace_back` — `template: reference (Args &&...)`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `erase` — `iterator (const_iterator)`
-- [ ] `erase` — `iterator (const_iterator, const_iterator)`
-- [ ] `front` — `const_reference () const noexcept`
-- [ ] `front` — `reference () noexcept`
-- [ ] `insert` — `iterator (const_iterator, const value_type &)`
-- [ ] `insert` — `iterator (const_iterator, std::initializer_list<value_type>)`
-- [ ] `insert` — `iterator (const_iterator, value_type &&)`
-- [ ] `insert` — `template: iterator (const_iterator, ForwardIt, ForwardIt)`
-- [ ] `max_size` — `size_type () const noexcept`
-- [ ] `operator=` — `BSTArray<T, Allocator> &(BSTArray<T, Allocator> &&)`
-- [ ] `operator=` — `BSTArray<T, Allocator> &(const BSTArray<T, Allocator> &)`
-- [ ] `operator=` — `auto (std::initializer_list<value_type>)`
-- [ ] `operator[]` — `const_reference (size_type) const noexcept`
-- [ ] `operator[]` — `reference (size_type) noexcept`
-- [ ] `pop_back` — `void ()`
-- [ ] `push_back` — `void (const value_type &)`
-- [ ] `push_back` — `void (value_type &&)`
-- [ ] `rbegin` — `const_reverse_iterator () const noexcept`
-- [ ] `rbegin` — `reverse_iterator () noexcept`
-- [ ] `rend` — `const_reverse_iterator () const noexcept`
-- [ ] `rend` — `reverse_iterator () noexcept`
-- [ ] `reserve` — `void (size_type)`
-- [ ] `resize` — `void (size_type)`
-- [ ] `resize` — `void (size_type, const value_type &)`
-- [ ] `shrink_to_fit` — `void ()`
-- [ ] `size` — `size_type () const noexcept`
-- [ ] `swap` — `void (BSTArray<T, Allocator> &)`
-
-### `RE::BSTArrayHeapAllocator`
-
-- [ ] `allocate` — `void *(uint32_t)`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `data` — `const void *() const noexcept`
-- [ ] `data` — `void *() noexcept`
-- [ ] `deallocate` — `void (void *)`
-- [ ] `operator=` — `BSTArrayHeapAllocator &(BSTArrayHeapAllocator &&) noexcept`
-- [ ] `operator=` — `BSTArrayHeapAllocator &(const BSTArrayHeapAllocator &)`
-- [ ] `set_capacity` — `void (size_type, size_type) noexcept`
-- [ ] `set_data` — `void (void *) noexcept`
-
-### `RE::BSTSmallArrayHeapAllocator<N>`
-
-- [ ] `allocate` — `void *(uint32_t)`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `data` — `const void *() const noexcept`
-- [ ] `data` — `void *() noexcept`
-- [ ] `deallocate` — `void (void *)`
-- [ ] `operator=` — `BSTSmallArrayHeapAllocator<N> &(BSTSmallArrayHeapAllocator<N> &&)`
-- [ ] `operator=` — `BSTSmallArrayHeapAllocator<N> &(const BSTSmallArrayHeapAllocator<N> &)`
-- [ ] `set_capacity` — `void (size_type, size_type) noexcept`
-- [ ] `set_data` — `void (void *) noexcept`
-
-### `RE::BSTSmallSharedArray<T>`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `data` — `pointer () noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `operator[]` — `const_reference (size_type) const noexcept`
-- [ ] `operator[]` — `reference (size_type) noexcept`
-- [ ] `size` — `size_type () const noexcept`
+- [ ] `RE::BSScrapArrayAllocator::allocate` — `void *(uint32_t)`
+- [ ] `RE::BSScrapArrayAllocator::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSScrapArrayAllocator::data` — `const void *() const noexcept`
+- [ ] `RE::BSScrapArrayAllocator::data` — `void *() noexcept`
+- [ ] `RE::BSScrapArrayAllocator::deallocate` — `void (void *)`
+- [ ] `RE::BSScrapArrayAllocator::operator=` — `BSScrapArrayAllocator &(BSScrapArrayAllocator &&)`
+- [ ] `RE::BSScrapArrayAllocator::operator=` — `BSScrapArrayAllocator &(const BSScrapArrayAllocator &)`
+- [ ] `RE::BSScrapArrayAllocator::set_capacity` — `void (size_type, size_type) noexcept`
+- [ ] `RE::BSScrapArrayAllocator::set_data` — `void (void *) noexcept`
+- [ ] `RE::BSStaticArray<T>::back` — `const_reference () const noexcept`
+- [ ] `RE::BSStaticArray<T>::back` — `reference () noexcept`
+- [ ] `RE::BSStaticArray<T>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSStaticArray<T>::begin` — `iterator () noexcept`
+- [ ] `RE::BSStaticArray<T>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSStaticArray<T>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSStaticArray<T>::data` — `const_pointer () const noexcept`
+- [ ] `RE::BSStaticArray<T>::data` — `pointer () noexcept`
+- [ ] `RE::BSStaticArray<T>::empty` — `bool () const noexcept`
+- [ ] `RE::BSStaticArray<T>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSStaticArray<T>::end` — `iterator () noexcept`
+- [ ] `RE::BSStaticArray<T>::front` — `const_reference () const noexcept`
+- [ ] `RE::BSStaticArray<T>::front` — `reference () noexcept`
+- [ ] `RE::BSStaticArray<T>::operator[]` — `const_reference (size_type) const noexcept`
+- [ ] `RE::BSStaticArray<T>::operator[]` — `reference (size_type) noexcept`
+- [ ] `RE::BSStaticArray<T>::size` — `size_type () const noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::allocate` — `void *(uint32_t)`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::data` — `const void *() const noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::data` — `void *() noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::deallocate` — `void (void *)`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::operator=` — `Allocator &(Allocator &&) noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::operator=` — `Allocator &(const Allocator &)`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::set_capacity` — `void (size_type, size_type) noexcept`
+- [ ] `RE::BSTAlignedHeapArrayAllocator<N>::Allocator::set_data` — `void (void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::BSTArray<T, Allocator>` — `template: void (InputIt, InputIt)`
+- [ ] `RE::BSTArray<T, Allocator>::assign` — `template: void (ForwardIt, ForwardIt)`
+- [ ] `RE::BSTArray<T, Allocator>::assign` — `void (std::initializer_list<value_type>)`
+- [ ] `RE::BSTArray<T, Allocator>::at` — `reference (size_type)`
+- [ ] `RE::BSTArray<T, Allocator>::at` — `reference (size_type) const`
+- [ ] `RE::BSTArray<T, Allocator>::back` — `const_reference () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::back` — `reference () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::begin` — `iterator () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::clear` — `void ()`
+- [ ] `RE::BSTArray<T, Allocator>::crbegin` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::crend` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::data` — `const_pointer () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::data` — `pointer () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::emplace` — `template: iterator (const_iterator, Args &&...)`
+- [ ] `RE::BSTArray<T, Allocator>::emplace_back` — `template: reference (Args &&...)`
+- [ ] `RE::BSTArray<T, Allocator>::empty` — `bool () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::end` — `iterator () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::erase` — `iterator (const_iterator)`
+- [ ] `RE::BSTArray<T, Allocator>::erase` — `iterator (const_iterator, const_iterator)`
+- [ ] `RE::BSTArray<T, Allocator>::front` — `const_reference () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::front` — `reference () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::insert` — `iterator (const_iterator, const value_type &)`
+- [ ] `RE::BSTArray<T, Allocator>::insert` — `iterator (const_iterator, std::initializer_list<value_type>)`
+- [ ] `RE::BSTArray<T, Allocator>::insert` — `iterator (const_iterator, value_type &&)`
+- [ ] `RE::BSTArray<T, Allocator>::insert` — `template: iterator (const_iterator, ForwardIt, ForwardIt)`
+- [ ] `RE::BSTArray<T, Allocator>::max_size` — `size_type () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator=` — `BSTArray<T, Allocator> &(BSTArray<T, Allocator> &&)`
+- [ ] `RE::BSTArray<T, Allocator>::operator=` — `BSTArray<T, Allocator> &(const BSTArray<T, Allocator> &)`
+- [ ] `RE::BSTArray<T, Allocator>::operator=` — `auto (std::initializer_list<value_type>)`
+- [ ] `RE::BSTArray<T, Allocator>::operator[]` — `const_reference (size_type) const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator[]` — `reference (size_type) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::pop_back` — `void ()`
+- [ ] `RE::BSTArray<T, Allocator>::push_back` — `void (const value_type &)`
+- [ ] `RE::BSTArray<T, Allocator>::push_back` — `void (value_type &&)`
+- [ ] `RE::BSTArray<T, Allocator>::rbegin` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::rbegin` — `reverse_iterator () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::rend` — `const_reverse_iterator () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::rend` — `reverse_iterator () noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::reserve` — `void (size_type)`
+- [ ] `RE::BSTArray<T, Allocator>::resize` — `void (size_type)`
+- [ ] `RE::BSTArray<T, Allocator>::resize` — `void (size_type, const value_type &)`
+- [ ] `RE::BSTArray<T, Allocator>::shrink_to_fit` — `void ()`
+- [ ] `RE::BSTArray<T, Allocator>::size` — `size_type () const noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::swap` — `void (BSTArray<T, Allocator> &)`
+- [ ] `RE::BSTArrayHeapAllocator::allocate` — `void *(uint32_t)`
+- [ ] `RE::BSTArrayHeapAllocator::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSTArrayHeapAllocator::data` — `const void *() const noexcept`
+- [ ] `RE::BSTArrayHeapAllocator::data` — `void *() noexcept`
+- [ ] `RE::BSTArrayHeapAllocator::deallocate` — `void (void *)`
+- [ ] `RE::BSTArrayHeapAllocator::operator=` — `BSTArrayHeapAllocator &(BSTArrayHeapAllocator &&) noexcept`
+- [ ] `RE::BSTArrayHeapAllocator::operator=` — `BSTArrayHeapAllocator &(const BSTArrayHeapAllocator &)`
+- [ ] `RE::BSTArrayHeapAllocator::set_capacity` — `void (size_type, size_type) noexcept`
+- [ ] `RE::BSTArrayHeapAllocator::set_data` — `void (void *) noexcept`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::allocate` — `void *(uint32_t)`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::data` — `const void *() const noexcept`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::data` — `void *() noexcept`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::deallocate` — `void (void *)`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::operator=` — `BSTSmallArrayHeapAllocator<N> &(BSTSmallArrayHeapAllocator<N> &&)`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::operator=` — `BSTSmallArrayHeapAllocator<N> &(const BSTSmallArrayHeapAllocator<N> &)`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::set_capacity` — `void (size_type, size_type) noexcept`
+- [ ] `RE::BSTSmallArrayHeapAllocator<N>::set_data` — `void (void *) noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::begin` — `iterator () noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::data` — `const_pointer () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::data` — `pointer () noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::empty` — `bool () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::end` — `iterator () noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::operator[]` — `const_reference (size_type) const noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::operator[]` — `reference (size_type) noexcept`
+- [ ] `RE::BSTSmallSharedArray<T>::size` — `size_type () const noexcept`
 
 </details>
 
@@ -3921,14 +3349,12 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTAtomicValue.h`](../native/lib/commonlibf4/include/RE/B/BSTAtomicValue.h)
 
-### `RE::BSTAtomicValue<T>`
-
-- [ ] `load_unchecked` — `const value_type &() const noexcept`
-- [ ] `load_unchecked` — `value_type &() noexcept`
-- [ ] `operator++` — `T ()`
-- [ ] `operator++` — `T (int)`
-- [ ] `operator--` — `T ()`
-- [ ] `operator--` — `T (int)`
+- [ ] `RE::BSTAtomicValue<T>::load_unchecked` — `const value_type &() const noexcept`
+- [ ] `RE::BSTAtomicValue<T>::load_unchecked` — `value_type &() noexcept`
+- [ ] `RE::BSTAtomicValue<T>::operator++` — `T ()`
+- [ ] `RE::BSTAtomicValue<T>::operator++` — `T (int)`
+- [ ] `RE::BSTAtomicValue<T>::operator--` — `T ()`
+- [ ] `RE::BSTAtomicValue<T>::operator--` — `T (int)`
 
 </details>
 
@@ -3937,28 +3363,23 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTBTree.h`](../native/lib/commonlibf4/include/RE/B/BSTBTree.h)
 
-### `RE::BSTBTree<Key, T, Compare>`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `find` — `const_iterator (const key_type &) const`
-- [ ] `find` — `iterator (const key_type &)`
-- [ ] `find` — `template: const_iterator (const K &) const`
-- [ ] `find` — `template: iterator (const K &)`
-- [ ] `key_comp` — `key_compare () const`
-
-### `RE::BSTBTree<Key, T, Compare>::node_type`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::begin` — `iterator () noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::end` — `iterator () noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::find` — `const_iterator (const key_type &) const`
+- [ ] `RE::BSTBTree<Key, T, Compare>::find` — `iterator (const key_type &)`
+- [ ] `RE::BSTBTree<Key, T, Compare>::find` — `template: const_iterator (const K &) const`
+- [ ] `RE::BSTBTree<Key, T, Compare>::find` — `template: iterator (const K &)`
+- [ ] `RE::BSTBTree<Key, T, Compare>::key_comp` — `key_compare () const`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::begin` — `iterator () noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTBTree<Key, T, Compare>::node_type::end` — `iterator () noexcept`
 
 </details>
 
@@ -3967,10 +3388,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTDataBuffer.h`](../native/lib/commonlibf4/include/RE/B/BSTDataBuffer.h)
 
-### `RE::BSTDataBuffer<N, Allocator>`
-
-- [ ] `GetBlock` — `std::pair<const Block *, std::uint32_t> (std::uint8_t) const noexcept`
-- [ ] `GetBuffer` — `template: std::span<T> (std::uint8_t) const noexcept`
+- [ ] `RE::BSTDataBuffer<N, Allocator>::GetBlock` — `std::pair<const Block *, std::uint32_t> (std::uint8_t) const noexcept`
+- [ ] `RE::BSTDataBuffer<N, Allocator>::GetBuffer` — `template: std::span<T> (std::uint8_t) const noexcept`
 
 </details>
 
@@ -3979,31 +3398,14 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTEvent.h`](../native/lib/commonlibf4/include/RE/B/BSTEvent.h)
 
-### `RE::BSTEventSink<Event>`
-
-- [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const Event &, BSTEventSource<Event> *)`
-
-### `RE::BSTEventSource<Event>`
-
-- [ ] `Notify` — `void (const event_type &)`
-- [ ] `RegisterSink` — `void (BSTEventSink<event_type> *)`
-- [ ] `UnregisterSink` — `void (BSTEventSink<event_type> *)`
-
-### `RE::BSTGlobalEvent`
-
-- [ ] `GetSingleton` — `static BSTGlobalEvent *()`
-
-### `RE::BSTGlobalEvent::EventSource<Event>`
-
-- [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const KillSDMEvent &, BSTEventSource<KillSDMEvent> *)`
-
-### `RE::BSTValueEventSink<T>`
-
-- [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const T &, BSTEventSource<T> *)`
-
-### `RE::BSTValueEventSource<T>`
-
-- [ ] `ProcessEvent` — `BSEventNotifyControl (const event_type &, BSTEventSource<event_type> *)`
+- [ ] `RE::BSTEventSink<Event>::ProcessEvent` — `virtual BSEventNotifyControl (const Event &, BSTEventSource<Event> *)`
+- [ ] `RE::BSTEventSource<Event>::Notify` — `void (const event_type &)`
+- [ ] `RE::BSTEventSource<Event>::RegisterSink` — `void (BSTEventSink<event_type> *)`
+- [ ] `RE::BSTEventSource<Event>::UnregisterSink` — `void (BSTEventSink<event_type> *)`
+- [ ] `RE::BSTGlobalEvent::GetSingleton` — `static BSTGlobalEvent *()`
+- [ ] `RE::BSTGlobalEvent::EventSource<Event>::ProcessEvent` — `virtual BSEventNotifyControl (const KillSDMEvent &, BSTEventSource<KillSDMEvent> *)`
+- [ ] `RE::BSTValueEventSink<T>::ProcessEvent` — `virtual BSEventNotifyControl (const T &, BSTEventSource<T> *)`
+- [ ] `RE::BSTValueEventSource<T>::ProcessEvent` — `BSEventNotifyControl (const event_type &, BSTEventSource<event_type> *)`
 
 </details>
 
@@ -4012,68 +3414,51 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTHashMap.h`](../native/lib/commonlibf4/include/RE/B/BSTHashMap.h)
 
-### `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `clear` — `void ()`
-- [ ] `contains` — `bool (const key_type &) const`
-- [ ] `emplace` — `template: std::pair<iterator, bool> (Args &&...)`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `erase` — `iterator (const_iterator)`
-- [ ] `erase` — `iterator (iterator)`
-- [ ] `erase` — `size_type (const key_type &)`
-- [ ] `find` — `const_iterator (const key_type &) const`
-- [ ] `find` — `iterator (const key_type &)`
-- [ ] `insert` — `std::pair<iterator, bool> (const value_type &)`
-- [ ] `insert` — `std::pair<iterator, bool> (value_type &&)`
-- [ ] `insert` — `template: void (InputIt, InputIt)`
-- [ ] `operator=` — `BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &(BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &&)`
-- [ ] `operator=` — `BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &(const BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &)`
-- [ ] `reserve` — `void (size_type)`
-- [ ] `size` — `size_type () const noexcept`
-
-### `RE::BSTScatterTableHeapAllocator<S, A>`
-
-- [ ] `allocate_bytes` — `void *(std::size_t)`
-- [ ] `deallocate_bytes` — `void (void *)`
-- [ ] `get_entries` — `void *() const noexcept`
-- [ ] `min_size` — `static size_type () noexcept`
-- [ ] `operator=` — `BSTScatterTableHeapAllocator<S, A> &(BSTScatterTableHeapAllocator<S, A> &&) noexcept`
-- [ ] `operator=` — `BSTScatterTableHeapAllocator<S, A> &(const BSTScatterTableHeapAllocator<S, A> &)`
-- [ ] `set_entries` — `void (void *) noexcept`
-
-### `RE::BSTScatterTableScrapAllocator<S, A>`
-
-- [ ] `allocate_bytes` — `void *(std::size_t)`
-- [ ] `deallocate_bytes` — `void (void *)`
-- [ ] `get_entries` — `void *() const noexcept`
-- [ ] `min_size` — `static size_type () noexcept`
-- [ ] `operator=` — `BSTScatterTableScrapAllocator<S, A> &(BSTScatterTableScrapAllocator<S, A> &&)`
-- [ ] `operator=` — `BSTScatterTableScrapAllocator<S, A> &(const BSTScatterTableScrapAllocator<S, A> &)`
-- [ ] `set_entries` — `void (void *) noexcept`
-
-### `RE::BSTScatterTableTraits<Key, T>`
-
-- [ ] `unwrap_key` — `static const key_type &(const value_type &) noexcept`
-
-### `RE::BSTSetTraits<Key>`
-
-- [ ] `unwrap_key` — `static const key_type &(const value_type &) noexcept`
-
-### `RE::BSTStaticHashMapBase<N>::Allocator<S, A>`
-
-- [ ] `allocate_bytes` — `void *(std::size_t)`
-- [ ] `deallocate_bytes` — `void (void *)`
-- [ ] `get_entries` — `void *() const noexcept`
-- [ ] `min_size` — `static size_type () noexcept`
-- [ ] `operator=` — `Allocator<S, A> &(Allocator<S, A> &&)`
-- [ ] `operator=` — `Allocator<S, A> &(const Allocator<S, A> &)`
-- [ ] `set_entries` — `void (void *) noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::begin` — `iterator () noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::clear` — `void ()`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::contains` — `bool (const key_type &) const`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::emplace` — `template: std::pair<iterator, bool> (Args &&...)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::empty` — `bool () const noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::end` — `iterator () noexcept`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::erase` — `iterator (const_iterator)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::erase` — `iterator (iterator)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::erase` — `size_type (const key_type &)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::find` — `const_iterator (const key_type &) const`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::find` — `iterator (const key_type &)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::insert` — `std::pair<iterator, bool> (const value_type &)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::insert` — `std::pair<iterator, bool> (value_type &&)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::insert` — `template: void (InputIt, InputIt)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::operator=` — `BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &(BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &&)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::operator=` — `BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &(const BSTScatterTable<Hash, KeyEqual, Traits, Allocator> &)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::reserve` — `void (size_type)`
+- [ ] `RE::BSTScatterTable<Hash, KeyEqual, Traits, Allocator>::size` — `size_type () const noexcept`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::allocate_bytes` — `void *(std::size_t)`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::deallocate_bytes` — `void (void *)`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::get_entries` — `void *() const noexcept`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::min_size` — `static size_type () noexcept`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::operator=` — `BSTScatterTableHeapAllocator<S, A> &(BSTScatterTableHeapAllocator<S, A> &&) noexcept`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::operator=` — `BSTScatterTableHeapAllocator<S, A> &(const BSTScatterTableHeapAllocator<S, A> &)`
+- [ ] `RE::BSTScatterTableHeapAllocator<S, A>::set_entries` — `void (void *) noexcept`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::allocate_bytes` — `void *(std::size_t)`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::deallocate_bytes` — `void (void *)`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::get_entries` — `void *() const noexcept`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::min_size` — `static size_type () noexcept`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::operator=` — `BSTScatterTableScrapAllocator<S, A> &(BSTScatterTableScrapAllocator<S, A> &&)`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::operator=` — `BSTScatterTableScrapAllocator<S, A> &(const BSTScatterTableScrapAllocator<S, A> &)`
+- [ ] `RE::BSTScatterTableScrapAllocator<S, A>::set_entries` — `void (void *) noexcept`
+- [ ] `RE::BSTScatterTableTraits<Key, T>::unwrap_key` — `static const key_type &(const value_type &) noexcept`
+- [ ] `RE::BSTSetTraits<Key>::unwrap_key` — `static const key_type &(const value_type &) noexcept`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::allocate_bytes` — `void *(std::size_t)`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::deallocate_bytes` — `void (void *)`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::get_entries` — `void *() const noexcept`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::min_size` — `static size_type () noexcept`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::operator=` — `Allocator<S, A> &(Allocator<S, A> &&)`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::operator=` — `Allocator<S, A> &(const Allocator<S, A> &)`
+- [ ] `RE::BSTStaticHashMapBase<N>::Allocator<S, A>::set_entries` — `void (void *) noexcept`
 
 </details>
 
@@ -4082,26 +3467,18 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTMessageQueue.h`](../native/lib/commonlibf4/include/RE/B/BSTMessageQueue.h)
 
-### `RE::BSTCommonMessageQueue<T>`
-
-- [ ] `DoTryPop` — `virtual bool (T &)`
-- [ ] `DoTryPush` — `virtual bool (const T &)`
-- [ ] `Pop` — `bool (T &)`
-- [ ] `Push` — `bool (const T &)`
-- [ ] `TryPop` — `bool (T &)`
-- [ ] `TryPush` — `bool (const T &)`
-
-### `RE::BSTCommonScrapHeapMessageQueue<T>`
-
-- [ ] `DoTryPop` — `virtual bool (T &)`
-- [ ] `DoTryPush` — `virtual bool (const T &)`
-
-### `RE::BSTMessageQueue<T>`
-
-- [ ] `Pop` — `virtual bool (T &)`
-- [ ] `Push` — `virtual bool (const T &)`
-- [ ] `TryPop` — `virtual bool (T &)`
-- [ ] `TryPush` — `virtual bool (const T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::DoTryPop` — `virtual bool (T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::DoTryPush` — `virtual bool (const T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::Pop` — `bool (T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::Push` — `bool (const T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::TryPop` — `bool (T &)`
+- [ ] `RE::BSTCommonMessageQueue<T>::TryPush` — `bool (const T &)`
+- [ ] `RE::BSTCommonScrapHeapMessageQueue<T>::DoTryPop` — `virtual bool (T &)`
+- [ ] `RE::BSTCommonScrapHeapMessageQueue<T>::DoTryPush` — `virtual bool (const T &)`
+- [ ] `RE::BSTMessageQueue<T>::Pop` — `virtual bool (T &)`
+- [ ] `RE::BSTMessageQueue<T>::Push` — `virtual bool (const T &)`
+- [ ] `RE::BSTMessageQueue<T>::TryPop` — `virtual bool (T &)`
+- [ ] `RE::BSTMessageQueue<T>::TryPush` — `virtual bool (const T &)`
 
 </details>
 
@@ -4110,35 +3487,27 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTObjectArena.h`](../native/lib/commonlibf4/include/RE/B/BSTObjectArena.h)
 
-### `RE::BSTObjectArena<T, Allocator, N>`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `clear` — `void ()`
-- [ ] `emplace_back` — `template: iterator (Args &&...)`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `push_back` — `iterator (const value_type &)`
-- [ ] `push_back` — `iterator (value_type &&)`
-- [ ] `size` — `size_type () const noexcept`
-
-### `RE::BSTObjectArena<T, Allocator, N>::Page`
-
-- [ ] `begin` — `const std::byte *() const noexcept`
-- [ ] `begin` — `std::byte *() noexcept`
-- [ ] `cbegin` — `const std::byte *() const noexcept`
-- [ ] `cend` — `const std::byte *() const noexcept`
-- [ ] `end` — `const std::byte *() const noexcept`
-- [ ] `end` — `std::byte *() noexcept`
-
-### `RE::BSTObjectArenaScrapAlloc`
-
-- [ ] `allocate_bytes` — `void *(std::size_t)`
-- [ ] `deallocate_bytes` — `void (void *)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::begin` — `iterator () noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::capacity` — `size_type () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::clear` — `void ()`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::emplace_back` — `template: iterator (Args &&...)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::empty` — `bool () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::end` — `const_iterator () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::end` — `iterator () noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::push_back` — `iterator (const value_type &)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::push_back` — `iterator (value_type &&)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::size` — `size_type () const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::begin` — `const std::byte *() const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::begin` — `std::byte *() noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::cbegin` — `const std::byte *() const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::cend` — `const std::byte *() const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::end` — `const std::byte *() const noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::end` — `std::byte *() noexcept`
+- [ ] `RE::BSTObjectArenaScrapAlloc::allocate_bytes` — `void *(std::size_t)`
+- [ ] `RE::BSTObjectArenaScrapAlloc::deallocate_bytes` — `void (void *)`
 
 </details>
 
@@ -4147,42 +3516,37 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTOptional.h`](../native/lib/commonlibf4/include/RE/B/BSTOptional.h)
 
-### `RE`
-
-- [ ] `<deduction guide for BSTOptional>` — `template: auto (T) -> BSTOptional<T>`
-
-### `RE::BSTOptional<T>`
-
-- [ ] `BSTOptional<T>` — `template: void (BSTOptional<U> &&) noexcept(std::is_nothrow_constructible_v<value_type, U &&>)`
-- [ ] `BSTOptional<T>` — `template: void (U &&) noexcept(std::is_nothrow_constructible_v<value_type, U &&>)`
-- [ ] `BSTOptional<T>` — `template: void (const BSTOptional<U> &) noexcept(std::is_nothrow_constructible_v<value_type, const U &>)`
-- [ ] `BSTOptional<T>` — `template: void (std::in_place_t, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, Args &&...>)`
-- [ ] `BSTOptional<T>` — `template: void (std::in_place_t, std::initializer_list<U>, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, std::initializer_list<U> &, Args &&...>)`
-- [ ] `emplace` — `template: value_type &(Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, Args &&...>)`
-- [ ] `emplace` — `template: value_type &(std::initializer_list<U>, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, std::initializer_list<U> &, Args &&...>)`
-- [ ] `has_value` — `bool () const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `const value_type &&() const && noexcept`
-- [ ] `operator*` — `const value_type &() const & noexcept`
-- [ ] `operator*` — `value_type &&() && noexcept`
-- [ ] `operator*` — `value_type &() & noexcept`
-- [ ] `operator->` — `const value_type *() const noexcept`
-- [ ] `operator->` — `value_type *() noexcept`
-- [ ] `operator=` — `BSTOptional<T> &(BSTOptional<T> &&)`
-- [ ] `operator=` — `BSTOptional<T> &(BSTOptional<T> &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_move_constructible_v<value_type> && std::is_nothrow_move_assignable_v<value_type>))`
-- [ ] `operator=` — `BSTOptional<T> &(const BSTOptional<T> &)`
-- [ ] `operator=` — `BSTOptional<T> &(const BSTOptional<T> &) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_copy_constructible_v<value_type> && std::is_nothrow_copy_assignable_v<value_type>))`
-- [ ] `operator=` — `BSTOptional<T> &(std::nullopt_t) noexcept(noexcept(this->reset()))`
-- [ ] `operator=` — `template: BSTOptional<T> &(BSTOptional<U> &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, U> && std::is_nothrow_assignable_v<value_type &, U>))`
-- [ ] `operator=` — `template: BSTOptional<T> &(U &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, U &&> && std::is_nothrow_assignable_v<value_type &, U &&>))`
-- [ ] `operator=` — `template: BSTOptional<T> &(const BSTOptional<U> &) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, const U &> && std::is_nothrow_assignable_v<value_type &, const U &>))`
-- [ ] `reset` — `void () noexcept(noexcept(this->do_reset()))`
-- [ ] `value` — `const value_type &&() const && noexcept`
-- [ ] `value` — `const value_type &() const & noexcept`
-- [ ] `value` — `value_type &&() && noexcept`
-- [ ] `value` — `value_type &() & noexcept`
-- [ ] `value_or` — `template: value_type (U &&) &&`
-- [ ] `value_or` — `template: value_type (U &&) const &`
+- [ ] `RE::<deduction guide for BSTOptional>` — `template: auto (T) -> BSTOptional<T>`
+- [ ] `RE::BSTOptional<T>::BSTOptional<T>` — `template: void (BSTOptional<U> &&) noexcept(std::is_nothrow_constructible_v<value_type, U &&>)`
+- [ ] `RE::BSTOptional<T>::BSTOptional<T>` — `template: void (U &&) noexcept(std::is_nothrow_constructible_v<value_type, U &&>)`
+- [ ] `RE::BSTOptional<T>::BSTOptional<T>` — `template: void (const BSTOptional<U> &) noexcept(std::is_nothrow_constructible_v<value_type, const U &>)`
+- [ ] `RE::BSTOptional<T>::BSTOptional<T>` — `template: void (std::in_place_t, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, Args &&...>)`
+- [ ] `RE::BSTOptional<T>::BSTOptional<T>` — `template: void (std::in_place_t, std::initializer_list<U>, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, std::initializer_list<U> &, Args &&...>)`
+- [ ] `RE::BSTOptional<T>::emplace` — `template: value_type &(Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, Args &&...>)`
+- [ ] `RE::BSTOptional<T>::emplace` — `template: value_type &(std::initializer_list<U>, Args &&...) noexcept(std::is_nothrow_constructible_v<value_type, std::initializer_list<U> &, Args &&...>)`
+- [ ] `RE::BSTOptional<T>::has_value` — `bool () const noexcept`
+- [ ] `RE::BSTOptional<T>::operator bool` — `bool () const noexcept`
+- [ ] `RE::BSTOptional<T>::operator*` — `const value_type &&() const && noexcept`
+- [ ] `RE::BSTOptional<T>::operator*` — `const value_type &() const & noexcept`
+- [ ] `RE::BSTOptional<T>::operator*` — `value_type &&() && noexcept`
+- [ ] `RE::BSTOptional<T>::operator*` — `value_type &() & noexcept`
+- [ ] `RE::BSTOptional<T>::operator->` — `const value_type *() const noexcept`
+- [ ] `RE::BSTOptional<T>::operator->` — `value_type *() noexcept`
+- [ ] `RE::BSTOptional<T>::operator=` — `BSTOptional<T> &(BSTOptional<T> &&)`
+- [ ] `RE::BSTOptional<T>::operator=` — `BSTOptional<T> &(BSTOptional<T> &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_move_constructible_v<value_type> && std::is_nothrow_move_assignable_v<value_type>))`
+- [ ] `RE::BSTOptional<T>::operator=` — `BSTOptional<T> &(const BSTOptional<T> &)`
+- [ ] `RE::BSTOptional<T>::operator=` — `BSTOptional<T> &(const BSTOptional<T> &) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_copy_constructible_v<value_type> && std::is_nothrow_copy_assignable_v<value_type>))`
+- [ ] `RE::BSTOptional<T>::operator=` — `BSTOptional<T> &(std::nullopt_t) noexcept(noexcept(this->reset()))`
+- [ ] `RE::BSTOptional<T>::operator=` — `template: BSTOptional<T> &(BSTOptional<U> &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, U> && std::is_nothrow_assignable_v<value_type &, U>))`
+- [ ] `RE::BSTOptional<T>::operator=` — `template: BSTOptional<T> &(U &&) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, U &&> && std::is_nothrow_assignable_v<value_type &, U &&>))`
+- [ ] `RE::BSTOptional<T>::operator=` — `template: BSTOptional<T> &(const BSTOptional<U> &) noexcept((std::is_nothrow_destructible_v<value_type> && std::is_nothrow_constructible_v<value_type, const U &> && std::is_nothrow_assignable_v<value_type &, const U &>))`
+- [ ] `RE::BSTOptional<T>::reset` — `void () noexcept(noexcept(this->do_reset()))`
+- [ ] `RE::BSTOptional<T>::value` — `const value_type &&() const && noexcept`
+- [ ] `RE::BSTOptional<T>::value` — `const value_type &() const & noexcept`
+- [ ] `RE::BSTOptional<T>::value` — `value_type &&() && noexcept`
+- [ ] `RE::BSTOptional<T>::value` — `value_type &() & noexcept`
+- [ ] `RE::BSTOptional<T>::value_or` — `template: value_type (U &&) &&`
+- [ ] `RE::BSTOptional<T>::value_or` — `template: value_type (U &&) const &`
 
 </details>
 
@@ -4191,15 +3555,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTPointerAndFlags.h`](../native/lib/commonlibf4/include/RE/B/BSTPointerAndFlags.h)
 
-### `RE::BSTPointerAndFlags<T, MASK>`
-
-- [ ] `get` — `element_type *() const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `element_type &() const noexcept`
-- [ ] `operator->` — `element_type *() const noexcept`
-- [ ] `operator=` — `BSTPointerAndFlags<T, MASK> &(BSTPointerAndFlags<T, MASK> &&) noexcept`
-- [ ] `operator=` — `BSTPointerAndFlags<T, MASK> &(const BSTPointerAndFlags<T, MASK> &)`
-- [ ] `reset` — `void () noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::get` — `element_type *() const noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::operator bool` — `bool () const noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::operator*` — `element_type &() const noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::operator->` — `element_type *() const noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::operator=` — `BSTPointerAndFlags<T, MASK> &(BSTPointerAndFlags<T, MASK> &&) noexcept`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::operator=` — `BSTPointerAndFlags<T, MASK> &(const BSTPointerAndFlags<T, MASK> &)`
+- [ ] `RE::BSTPointerAndFlags<T, MASK>::reset` — `void () noexcept`
 
 </details>
 
@@ -4208,47 +3570,30 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTSmartPointer.h`](../native/lib/commonlibf4/include/RE/B/BSTSmartPointer.h)
 
-### `RE`
-
-- [ ] `<deduction guide for BSTSmartPointer>` — `template: auto (T *) -> BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>`
-- [ ] `make_smart` — `template: BSTSmartPointer<T> (Args &&...)`
-- [ ] `operator==` — `template: bool (const BSTSmartPointer<T, R> &, std::nullptr_t) noexcept`
-- [ ] `operator==` — `template: bool (const BSTSmartPointer<T1, R> &, const BSTSmartPointer<T2, R> &)`
-
-### `RE::BSCRC32<BSTSmartPointer<T, R>>`
-
-- [ ] `operator()` — `std::uint32_t (const BSTSmartPointer<T, R> &) const noexcept`
-
-### `RE::BSTSmartPointer<T, RefManager>`
-
-- [ ] `BSTSmartPointer<T, RefManager>` — `template: void (BSTSmartPointer<Y> &&) noexcept`
-- [ ] `BSTSmartPointer<T, RefManager>` — `template: void (Y *)`
-- [ ] `BSTSmartPointer<T, RefManager>` — `template: void (const BSTSmartPointer<Y> &)`
-- [ ] `get` — `element_type *() const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `element_type &() const noexcept`
-- [ ] `operator->` — `element_type *() const noexcept`
-- [ ] `operator=` — `BSTSmartPointer<T, RefManager> &(BSTSmartPointer<T, RefManager> &&)`
-- [ ] `operator=` — `BSTSmartPointer<T, RefManager> &(const BSTSmartPointer<T, RefManager> &)`
-- [ ] `operator=` — `template: BSTSmartPointer<T, RefManager> &(BSTSmartPointer<Y> &&)`
-- [ ] `operator=` — `template: BSTSmartPointer<T, RefManager> &(const BSTSmartPointer<Y> &)`
-- [ ] `reset` — `template: void (Y *)`
-- [ ] `reset` — `void ()`
-
-### `RE::BSTSmartPointerAutoPtr<T>`
-
-- [ ] `Acquire` — `static void (T *)`
-- [ ] `Release` — `static void (T *)`
-
-### `RE::BSTSmartPointerGamebryoRefCount<T>`
-
-- [ ] `Acquire` — `static void (T *)`
-- [ ] `Release` — `static void (T *)`
-
-### `RE::BSTSmartPointerIntrusiveRefCount<T>`
-
-- [ ] `Acquire` — `static void (T *)`
-- [ ] `Release` — `static void (T *)`
+- [ ] `RE::<deduction guide for BSTSmartPointer>` — `template: auto (T *) -> BSTSmartPointer<T, BSTSmartPointerIntrusiveRefCount>`
+- [ ] `RE::make_smart` — `template: BSTSmartPointer<T> (Args &&...)`
+- [ ] `RE::operator==` — `template: bool (const BSTSmartPointer<T, R> &, std::nullptr_t) noexcept`
+- [ ] `RE::operator==` — `template: bool (const BSTSmartPointer<T1, R> &, const BSTSmartPointer<T2, R> &)`
+- [ ] `RE::BSCRC32<BSTSmartPointer<T, R>>::operator()` — `std::uint32_t (const BSTSmartPointer<T, R> &) const noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::BSTSmartPointer<T, RefManager>` — `template: void (BSTSmartPointer<Y> &&) noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::BSTSmartPointer<T, RefManager>` — `template: void (Y *)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::BSTSmartPointer<T, RefManager>` — `template: void (const BSTSmartPointer<Y> &)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::get` — `element_type *() const noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator bool` — `bool () const noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator*` — `element_type &() const noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator->` — `element_type *() const noexcept`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator=` — `BSTSmartPointer<T, RefManager> &(BSTSmartPointer<T, RefManager> &&)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator=` — `BSTSmartPointer<T, RefManager> &(const BSTSmartPointer<T, RefManager> &)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator=` — `template: BSTSmartPointer<T, RefManager> &(BSTSmartPointer<Y> &&)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::operator=` — `template: BSTSmartPointer<T, RefManager> &(const BSTSmartPointer<Y> &)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::reset` — `template: void (Y *)`
+- [ ] `RE::BSTSmartPointer<T, RefManager>::reset` — `void ()`
+- [ ] `RE::BSTSmartPointerAutoPtr<T>::Acquire` — `static void (T *)`
+- [ ] `RE::BSTSmartPointerAutoPtr<T>::Release` — `static void (T *)`
+- [ ] `RE::BSTSmartPointerGamebryoRefCount<T>::Acquire` — `static void (T *)`
+- [ ] `RE::BSTSmartPointerGamebryoRefCount<T>::Release` — `static void (T *)`
+- [ ] `RE::BSTSmartPointerIntrusiveRefCount<T>::Acquire` — `static void (T *)`
+- [ ] `RE::BSTSmartPointerIntrusiveRefCount<T>::Release` — `static void (T *)`
 
 </details>
 
@@ -4257,26 +3602,21 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTTuple.h`](../native/lib/commonlibf4/include/RE/B/BSTTuple.h)
 
-### `RE`
-
-- [ ] `<deduction guide for BSTTuple>` — `template: auto (T1, T2) -> BSTTuple<T1, T2>`
-- [ ] `make_pair` — `template: auto (T1 &&, T2 &&)`
-- [ ] `make_tuple` — `template: auto (T1 &&, T2 &&)`
-- [ ] `operator<` — `template: bool (const BSTTuple<T1, T2> &, const BSTTuple<T1, T2> &)`
-- [ ] `operator==` — `template: bool (const BSTTuple<T1, T2> &, const BSTTuple<T1, T2> &)`
-- [ ] `swap` — `template: void (BSTTuple<T1, T2> &, BSTTuple<T1, T2> &) noexcept(noexcept(a_lhs.swap(a_rhs)))`
-
-### `RE::BSTTuple<T1, T2>`
-
-- [ ] `BSTTuple<T1, T2>` — `template: void (BSTTuple<U1, U2> &&) noexcept(std::is_nothrow_constructible_v<first_type, U1 &&> && std::is_nothrow_constructible_v<second_type, U2 &&>)`
-- [ ] `BSTTuple<T1, T2>` — `template: void (U1 &&, U2 &&) noexcept(std::is_nothrow_constructible_v<first_type, U1 &&> && std::is_nothrow_constructible_v<second_type, U2 &&>)`
-- [ ] `BSTTuple<T1, T2>` — `template: void (const BSTTuple<U1, U2> &) noexcept(std::is_nothrow_constructible_v<first_type, const U1 &> && std::is_nothrow_constructible_v<second_type, const U2 &>)`
-- [ ] `BSTTuple<T1, T2>` — `template: void (std::piecewise_construct_t, std::tuple<Args1...>, std::tuple<Args2...>)`
-- [ ] `operator=` — `BSTTuple<T1, T2> &(BSTTuple<T1, T2> &&) noexcept(std::is_nothrow_move_assignable_v<first_type> && std::is_nothrow_move_assignable_v<second_type>)`
-- [ ] `operator=` — `BSTTuple<T1, T2> &(const BSTTuple<T1, T2> &) noexcept(std::is_nothrow_copy_assignable_v<first_type> && std::is_nothrow_copy_assignable_v<second_type>)`
-- [ ] `operator=` — `template: BSTTuple<T1, T2> &(BSTTuple<U1, U2> &&) noexcept(std::is_nothrow_assignable_v<first_type &, U1> && std::is_nothrow_assignable_v<second_type &, U2>)`
-- [ ] `operator=` — `template: BSTTuple<T1, T2> &(const BSTTuple<U1, U2> &) noexcept(std::is_nothrow_assignable_v<first_type &, const U1 &> && std::is_nothrow_assignable_v<second_type &, const U2 &>)`
-- [ ] `swap` — `void (BSTTuple<T1, T2> &) noexcept(std::is_nothrow_swappable_v<first_type> && std::is_nothrow_swappable_v<second_type>)`
+- [ ] `RE::<deduction guide for BSTTuple>` — `template: auto (T1, T2) -> BSTTuple<T1, T2>`
+- [ ] `RE::make_pair` — `template: auto (T1 &&, T2 &&)`
+- [ ] `RE::make_tuple` — `template: auto (T1 &&, T2 &&)`
+- [ ] `RE::operator<` — `template: bool (const BSTTuple<T1, T2> &, const BSTTuple<T1, T2> &)`
+- [ ] `RE::operator==` — `template: bool (const BSTTuple<T1, T2> &, const BSTTuple<T1, T2> &)`
+- [ ] `RE::swap` — `template: void (BSTTuple<T1, T2> &, BSTTuple<T1, T2> &) noexcept(noexcept(a_lhs.swap(a_rhs)))`
+- [ ] `RE::BSTTuple<T1, T2>::BSTTuple<T1, T2>` — `template: void (BSTTuple<U1, U2> &&) noexcept(std::is_nothrow_constructible_v<first_type, U1 &&> && std::is_nothrow_constructible_v<second_type, U2 &&>)`
+- [ ] `RE::BSTTuple<T1, T2>::BSTTuple<T1, T2>` — `template: void (U1 &&, U2 &&) noexcept(std::is_nothrow_constructible_v<first_type, U1 &&> && std::is_nothrow_constructible_v<second_type, U2 &&>)`
+- [ ] `RE::BSTTuple<T1, T2>::BSTTuple<T1, T2>` — `template: void (const BSTTuple<U1, U2> &) noexcept(std::is_nothrow_constructible_v<first_type, const U1 &> && std::is_nothrow_constructible_v<second_type, const U2 &>)`
+- [ ] `RE::BSTTuple<T1, T2>::BSTTuple<T1, T2>` — `template: void (std::piecewise_construct_t, std::tuple<Args1...>, std::tuple<Args2...>)`
+- [ ] `RE::BSTTuple<T1, T2>::operator=` — `BSTTuple<T1, T2> &(BSTTuple<T1, T2> &&) noexcept(std::is_nothrow_move_assignable_v<first_type> && std::is_nothrow_move_assignable_v<second_type>)`
+- [ ] `RE::BSTTuple<T1, T2>::operator=` — `BSTTuple<T1, T2> &(const BSTTuple<T1, T2> &) noexcept(std::is_nothrow_copy_assignable_v<first_type> && std::is_nothrow_copy_assignable_v<second_type>)`
+- [ ] `RE::BSTTuple<T1, T2>::operator=` — `template: BSTTuple<T1, T2> &(BSTTuple<U1, U2> &&) noexcept(std::is_nothrow_assignable_v<first_type &, U1> && std::is_nothrow_assignable_v<second_type &, U2>)`
+- [ ] `RE::BSTTuple<T1, T2>::operator=` — `template: BSTTuple<T1, T2> &(const BSTTuple<U1, U2> &) noexcept(std::is_nothrow_assignable_v<first_type &, const U1 &> && std::is_nothrow_assignable_v<second_type &, const U2 &>)`
+- [ ] `RE::BSTTuple<T1, T2>::swap` — `void (BSTTuple<T1, T2> &) noexcept(std::is_nothrow_swappable_v<first_type> && std::is_nothrow_swappable_v<second_type>)`
 
 </details>
 
@@ -4284,8 +3624,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSTempEffect.h</code></summary>
 
 ## [`RE/B/BSTempEffect.h`](../native/lib/commonlibf4/include/RE/B/BSTempEffect.h)
-
-### `RE::BSTempEffect`
 
 - [ ] `As` — `template: T *() noexcept`
 - [ ] `As` — `template: const T *() const noexcept`
@@ -4315,8 +3653,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTempEffectWeaponBlood.h`](../native/lib/commonlibf4/include/RE/B/BSTempEffectWeaponBlood.h)
 
-### `RE::BSTempEffectWeaponBlood`
-
 - [ ] `ClearEffectForWeapon` — `static void (NiAVObject *)`
 
 </details>
@@ -4325,8 +3661,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSTextureSet.h</code></summary>
 
 ## [`RE/B/BSTextureSet.h`](../native/lib/commonlibf4/include/RE/B/BSTextureSet.h)
-
-### `RE::BSTextureSet`
 
 - [ ] `GetTexture` — `virtual void (BSShaderProperty::TextureTypeEnum, NiPointer<NiTexture> *, bool)`
 - [ ] `GetTexture` — `virtual void (const void *, BSShaderProperty::TextureTypeEnum, NiPointer<NiTexture> *, bool)`
@@ -4341,8 +3675,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSThread.h`](../native/lib/commonlibf4/include/RE/B/BSThread.h)
 
-### `RE::BSThread`
-
 - [ ] `ThreadProc` — `virtual std::uint32_t ()`
 
 </details>
@@ -4352,8 +3684,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSThreadEvent.h`](../native/lib/commonlibf4/include/RE/B/BSThreadEvent.h)
 
-### `RE::BSThreadEvent`
-
 - [ ] `InitSDM` — `static void ()`
 
 </details>
@@ -4362,8 +3692,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSTimer.h</code></summary>
 
 ## [`RE/B/BSTimer.h`](../native/lib/commonlibf4/include/RE/B/BSTimer.h)
-
-### `RE::BSTimer`
 
 - [ ] `GetSingleton` — `static BSTimer *()`
 - [ ] `QGlobalTimeMultiplier` — `static float ()`
@@ -4376,8 +3704,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSTriShape.h</code></summary>
 
 ## [`RE/B/BSTriShape.h`](../native/lib/commonlibf4/include/RE/B/BSTriShape.h)
-
-### `RE::BSTriShape`
 
 - [ ] `CreateClone` — `virtual NiObject *(NiCloningProcess &)`
 - [ ] `GetRTTI` — `virtual const NiRTTI *() const`
@@ -4395,8 +3721,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSUIMessageData.h`](../native/lib/commonlibf4/include/RE/B/BSUIMessageData.h)
 
-### `RE::BSUIMessageData`
-
 - [ ] `SendUIBoolMessage` — `static void (const BSFixedString &, UI_MESSAGE_TYPE, bool)`
 - [ ] `SendUIPtrMessage` — `static void (const BSFixedString &, UI_MESSAGE_TYPE, void *)`
 - [ ] `SendUIStringMessage` — `static void (const BSFixedString &, UI_MESSAGE_TYPE, const BSFixedString &)`
@@ -4408,8 +3732,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSUtilities.h</code></summary>
 
 ## [`RE/B/BSUtilities.h`](../native/lib/commonlibf4/include/RE/B/BSUtilities.h)
-
-### `RE::BSUtilities`
 
 - [ ] `ConvertFloatToHalf` — `std::uint16_t (float)`
 - [ ] `ConvertHalfToFloat` — `float (std::uint16_t)`
@@ -4423,8 +3745,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSVisit.h`](../native/lib/commonlibf4/include/RE/B/BSVisit.h)
 
-### `RE::BSVisit`
-
 - [ ] `TraverseScenegraphCollision` — `BSVisitControl (const NiAVObject *, std::function<BSVisitControl (bhkNPCollisionObject *)>)`
 - [ ] `TraverseScenegraphGeometries` — `BSVisitControl (NiAVObject *, std::function<BSVisitControl (BSGeometry *)>)`
 - [ ] `TraverseScenegraphObjects` — `BSVisitControl (NiAVObject *, std::function<BSVisitControl (NiAVObject *)>)`
@@ -4436,8 +3756,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSXAudio2Audio.h`](../native/lib/commonlibf4/include/RE/B/BSXAudio2Audio.h)
 
-### `RE::BSXAudio2Audio`
-
 - [ ] `GetSingleton` — `static BSXAudio2Audio *() noexcept`
 
 </details>
@@ -4446,8 +3764,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BSXAudio2Graph.h</code></summary>
 
 ## [`RE/B/BSXAudio2Graph.h`](../native/lib/commonlibf4/include/RE/B/BSXAudio2Graph.h)
-
-### `RE::BSXAudio2Graph`
 
 - [ ] `Ctor` — `BSXAudio2Graph *(bool)`
 - [ ] `GetSingleton` — `static BSXAudio2Graph *()`
@@ -4462,8 +3778,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSXFlags.h`](../native/lib/commonlibf4/include/RE/B/BSXFlags.h)
 
-### `RE::BSXFlags`
-
 - [ ] `Find` — `static BSXFlags *(NiObjectNET *)`
 - [ ] `GetFlags` — `REX::TEnumSet<Flag> () const`
 - [ ] `SetFlags` — `void (const REX::TEnumSet<Flag>)`
@@ -4474,8 +3788,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BarterMenu.h</code></summary>
 
 ## [`RE/B/BarterMenu.h`](../native/lib/commonlibf4/include/RE/B/BarterMenu.h)
-
-### `RE::BarterMenu`
 
 - [x] `ClearTradingData` — `void ()`
 - [x] `CompleteTrade` — `void ()`
@@ -4499,8 +3811,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BaseBotConfirmCallback.h`](../native/lib/commonlibf4/include/RE/B/BaseBotConfirmCallback.h)
 
-### `RE::BaseBotConfirmCallback`
-
 - [ ] `OnAccept` — `virtual void ()`
 
 </details>
@@ -4509,8 +3819,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BaseExtraList.h</code></summary>
 
 ## [`RE/B/BaseExtraList.h`](../native/lib/commonlibf4/include/RE/B/BaseExtraList.h)
-
-### `RE::BaseExtraList`
 
 - [ ] `AddExtra` — `void (BSExtraData *)`
 - [ ] `GetByType` — `BSExtraData *(EXTRA_DATA_TYPE) const noexcept`
@@ -4523,8 +3831,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/BaseFormComponent.h</code></summary>
 
 ## [`RE/B/BaseFormComponent.h`](../native/lib/commonlibf4/include/RE/B/BaseFormComponent.h)
-
-### `RE::BaseFormComponent`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -4540,8 +3846,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BipedAnim.h`](../native/lib/commonlibf4/include/RE/B/BipedAnim.h)
 
-### `RE::BipedAnim`
-
 - [ ] `GetBipObject` — `BIPOBJECT *(const BIPED_OBJECT)`
 - [ ] `GetBipObject` — `const BIPOBJECT *(const BIPED_OBJECT) const`
 - [ ] `GetRequester` — `ObjectRefHandle () const`
@@ -4553,8 +3857,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/ButtonEvent.h</code></summary>
 
 ## [`RE/B/ButtonEvent.h`](../native/lib/commonlibf4/include/RE/B/ButtonEvent.h)
-
-### `RE::ButtonEvent`
 
 - [ ] `GetBSButtonCode` — `BS_BUTTON_CODE () const noexcept`
 - [ ] `QAnalogValue` — `float () const noexcept`
@@ -4572,8 +3874,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/bhkCharacterController.h</code></summary>
 
 ## [`RE/B/bhkCharacterController.h`](../native/lib/commonlibf4/include/RE/B/bhkCharacterController.h)
-
-### `RE::bhkCharacterController`
 
 - [ ] `AddPhysicsStepSubscriptionsImpl` — `virtual bool ()`
 - [ ] `ApplyMoveImmediately` — `virtual void ()`
@@ -4612,8 +3912,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/bhkNPCollisionObject.h`](../native/lib/commonlibf4/include/RE/B/bhkNPCollisionObject.h)
 
-### `RE::bhkNPCollisionObject`
-
 - [ ] `AddToWorld` — `virtual void (bhkWorld *)`
 - [ ] `CopyMembers` — `void (bhkNPCollisionObject *, NiCloningProcess &)`
 - [ ] `CreateInstance` — `virtual void (bhkWorld *)`
@@ -4637,8 +3935,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/bhkNPCollisionObjectBase.h`](../native/lib/commonlibf4/include/RE/B/bhkNPCollisionObjectBase.h)
 
-### `RE::bhkNPCollisionObjectBase`
-
 - [ ] `LockMotionImpl` — `virtual void ()`
 
 </details>
@@ -4647,8 +3943,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/bhkPhysicsSystem.h</code></summary>
 
 ## [`RE/B/bhkPhysicsSystem.h`](../native/lib/commonlibf4/include/RE/B/bhkPhysicsSystem.h)
-
-### `RE::bhkPhysicsSystem`
 
 - [ ] `AddToWorld` — `void ()`
 - [ ] `CopyMembers` — `void (bhkPhysicsSystem *, NiCloningProcess &)`
@@ -4662,8 +3956,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/bhkPickData.h</code></summary>
 
 ## [`RE/B/bhkPickData.h`](../native/lib/commonlibf4/include/RE/B/bhkPickData.h)
-
-### `RE::bhkPickData`
 
 - [ ] `GetAllCollectorRayHitAt` — `bool (std::uint32_t, hknpCollisionResult &)`
 - [ ] `GetAllCollectorRayHitSize` — `std::int32_t ()`
@@ -4682,8 +3974,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/bhkUtilFunctions.h`](../native/lib/commonlibf4/include/RE/B/bhkUtilFunctions.h)
 
-### `RE::bhkUtilFunctions`
-
 - [ ] `FindFirstCollisionObject` — `bhkNPCollisionObject *(const NiAVObject *)`
 - [ ] `GetAVObjectFromBodyID` — `NiAVObject *(const hknpBSWorld *, const hknpBodyId)`
 
@@ -4693,8 +3983,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/B/bhkWorld.h</code></summary>
 
 ## [`RE/B/bhkWorld.h`](../native/lib/commonlibf4/include/RE/B/bhkWorld.h)
-
-### `RE::bhkWorld`
 
 - [ ] `Activate` — `static bool (NiAVObject *, bool, bool, bool)`
 - [ ] `AddObjects` — `bool (NiAVObject *, bool, bool, std::uint32_t, bool, const bhkIAddToWorld *)`
@@ -4718,8 +4006,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CFilter.h`](../native/lib/commonlibf4/include/RE/C/CFilter.h)
 
-### `RE::CFilter`
-
 - [ ] `GetBipedPart` — `BIPED_PART () const`
 - [ ] `GetCollisionLayer` — `COL_LAYER () const`
 - [ ] `GetSystemGroup` — `std::uint32_t () const`
@@ -4738,8 +4024,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CXAPOBase.h`](../native/lib/commonlibf4/include/RE/C/CXAPOBase.h)
 
-### `RE::CXAPOBase`
-
 - [ ] `ValidateFormatDefault` — `virtual REX::W32::HRESULT (REX::W32::WAVEFORMATEX *, REX::W32::BOOL) noexcept`
 
 </details>
@@ -4748,8 +4032,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/Calendar.h</code></summary>
 
 ## [`RE/C/Calendar.h`](../native/lib/commonlibf4/include/RE/C/Calendar.h)
-
-### `RE::Calendar`
 
 - [ ] `GetHoursPassed` — `float () const noexcept`
 - [ ] `GetMonth` — `std::uint32_t () const noexcept`
@@ -4762,8 +4044,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CanDisplayNextHUDMessage.h`](../native/lib/commonlibf4/include/RE/C/CanDisplayNextHUDMessage.h)
 
-### `RE::CanDisplayNextHUDMessage`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -4773,9 +4053,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CellAttachDetachEventSource.h`](../native/lib/commonlibf4/include/RE/C/CellAttachDetachEventSource.h)
 
-### `RE::CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton`
-
-- [ ] `GetSingleton` — `static CellAttachDetachEventSourceSingleton &()`
+- [ ] `RE::CellAttachDetachEventSource::CellAttachDetachEventSourceSingleton::GetSingleton` — `static CellAttachDetachEventSourceSingleton &()`
 
 </details>
 
@@ -4783,8 +4061,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/ColorUpdateEvent.h</code></summary>
 
 ## [`RE/C/ColorUpdateEvent.h`](../native/lib/commonlibf4/include/RE/C/ColorUpdateEvent.h)
-
-### `RE::ColorUpdateEvent`
 
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
@@ -4794,8 +4070,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/CombatFormulas.h</code></summary>
 
 ## [`RE/C/CombatFormulas.h`](../native/lib/commonlibf4/include/RE/C/CombatFormulas.h)
-
-### `RE::CombatFormulas`
 
 - [ ] `CalcResistedPercentage` — `float (const ActorValueInfo *, float, float)`
 - [ ] `CalcScopeSteadyActionPointDrain` — `float (Actor *, float)`
@@ -4813,8 +4087,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CombatUtilities.h`](../native/lib/commonlibf4/include/RE/C/CombatUtilities.h)
 
-### `RE::CombatUtilities`
-
 - [ ] `CalculateProjectileLOS` — `bool (Actor *, BGSProjectile *, bhkPickData &)`
 - [ ] `CalculateProjectileLOS` — `bool (Actor *, BGSProjectile *, float, const NiPoint3 &, const NiPoint3 &, NiPoint3 *, TESObjectREFR **, float *)`
 - [ ] `CalculateProjectileTrajectory` — `bool (const NiPoint3 &, const NiPoint3 &, float, const NiPoint3 &, float, NiPoint3 &)`
@@ -4829,8 +4101,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/ComparisonQualifiers.h`](../native/lib/commonlibf4/include/RE/C/ComparisonQualifiers.h)
 
-### `RE::ComparisonQualifiers`
-
 - [ ] `ContainerQualifier` — `bool (const BSExtraData *)`
 - [ ] `UIQualifier` — `bool (const BSExtraData *)`
 
@@ -4841,10 +4111,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/ConcreteFormFactory.h`](../native/lib/commonlibf4/include/RE/C/ConcreteFormFactory.h)
 
-### `RE::ConcreteFormFactory<T, ID>`
-
-- [ ] `Create` — `T *()`
-- [ ] `GetFormFactory` — `static ConcreteFormFactory<T, ID> *()`
+- [ ] `RE::ConcreteFormFactory<T, ID>::Create` — `T *()`
+- [ ] `RE::ConcreteFormFactory<T, ID>::GetFormFactory` — `static ConcreteFormFactory<T, ID> *()`
 
 </details>
 
@@ -4852,8 +4120,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/Console.h</code></summary>
 
 ## [`RE/C/Console.h`](../native/lib/commonlibf4/include/RE/C/Console.h)
-
-### `RE::Console`
 
 - [ ] `ExecuteCommand` — `static void (const char *)`
 - [ ] `GetCurrentPickIndex` — `static int &()`
@@ -4869,8 +4135,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/ConsoleLog.h`](../native/lib/commonlibf4/include/RE/C/ConsoleLog.h)
 
-### `RE::ConsoleLog`
-
 - [ ] `AddString` — `void (const char *)`
 - [ ] `GetSingleton` — `static ConsoleLog *()`
 - [ ] `Log` — `template: void (const std::format_string<Args...>, Args &&...)`
@@ -4884,8 +4148,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/ContainerMenu.h</code></summary>
 
 ## [`RE/C/ContainerMenu.h`](../native/lib/commonlibf4/include/RE/C/ContainerMenu.h)
-
-### `RE::ContainerMenu`
 
 - [ ] `DoItemTransfer` — `virtual void (std::uint32_t, std::uint32_t, bool)`
 - [ ] `GetCanEquipItem` — `virtual bool (std::uint32_t, bool)`
@@ -4903,8 +4165,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/ContainerMenuBase.h</code></summary>
 
 ## [`RE/C/ContainerMenuBase.h`](../native/lib/commonlibf4/include/RE/C/ContainerMenuBase.h)
-
-### `RE::ContainerMenuBase`
 
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
 - [ ] `Call` — `virtual void (const Params &)`
@@ -4924,11 +4184,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `UpdateEncumbranceAndCaps` — `virtual void (bool, std::int32_t)`
 - [ ] `UpdateItemPickpocketInfo` — `virtual void (std::int32_t, bool, std::int32_t)`
 - [ ] `UpdateList` — `virtual void (bool)`
-
-### `RE::ContainerMenuBase::ItemSorter`
-
-- [ ] `IncrementSort` — `void ()`
-- [ ] `SetTab` — `void (std::uint32_t)`
+- [ ] `RE::ContainerMenuBase::ItemSorter::IncrementSort` — `void ()`
+- [ ] `RE::ContainerMenuBase::ItemSorter::SetTab` — `void (std::uint32_t)`
 
 </details>
 
@@ -4936,8 +4193,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/C/ControlMap.h</code></summary>
 
 ## [`RE/C/ControlMap.h`](../native/lib/commonlibf4/include/RE/C/ControlMap.h)
-
-### `RE::ControlMap`
 
 - [ ] `GetMappedKey` — `std::uint32_t (std::string_view, INPUT_DEVICE, InputContextID) const`
 - [ ] `GetSingleton` — `static ControlMap *()`
@@ -4955,8 +4210,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/CurrentRadiationSourceCount.h`](../native/lib/commonlibf4/include/RE/C/CurrentRadiationSourceCount.h)
 
-### `RE::CurrentRadiationSourceCount`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -4966,8 +4219,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/D/DEFAULT_OBJECT_DATA.h`](../native/lib/commonlibf4/include/RE/D/DEFAULT_OBJECT_DATA.h)
 
-### `RE::DEFAULT_OBJECT_DATA`
-
 - [ ] `GetDefaultObjectData` — `static std::span<DEFAULT_OBJECT_DATA, 394> ()`
 
 </details>
@@ -4976,8 +4227,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/D/DefaultObjectFormFactory.h</code></summary>
 
 ## [`RE/D/DefaultObjectFormFactory.h`](../native/lib/commonlibf4/include/RE/D/DefaultObjectFormFactory.h)
-
-### `RE::DefaultObjectFormFactory`
 
 - [ ] `Create` — `static BGSDefaultObject *(const char *, ENUM_FORM_ID)`
 - [ ] `Create` — `static BGSDefaultObject *(const char *, const char *, ENUM_FORM_ID)`
@@ -4995,8 +4244,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/D/DialogueItem.h`](../native/lib/commonlibf4/include/RE/D/DialogueItem.h)
 
-### `RE::DialogueItem`
-
 - [ ] `GetCurrentResponse` — `DialogueResponse *()`
 
 </details>
@@ -5005,8 +4252,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/D/DialogueMenuUtils.h</code></summary>
 
 ## [`RE/D/DialogueMenuUtils.h`](../native/lib/commonlibf4/include/RE/D/DialogueMenuUtils.h)
-
-### `RE::DialogueMenuUtils`
 
 - [ ] `CloseMenu` — `void ()`
 - [ ] `OpenMenu` — `void ()`
@@ -5019,8 +4264,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/D/DoBeforeNewOrLoadCompletedEvent.h`](../native/lib/commonlibf4/include/RE/D/DoBeforeNewOrLoadCompletedEvent.h)
 
-### `RE::DoBeforeNewOrLoadCompletedEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -5030,8 +4273,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/EffectItem.h`](../native/lib/commonlibf4/include/RE/E/EffectItem.h)
 
-### `RE::EffectItem`
-
 - [ ] `GetDescription` — `void (BSString *, const char *, const char *, float, float)`
 
 </details>
@@ -5040,8 +4281,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/E/EquippedItemData.h</code></summary>
 
 ## [`RE/E/EquippedItemData.h`](../native/lib/commonlibf4/include/RE/E/EquippedItemData.h)
-
-### `RE::EquippedItemData`
 
 - [ ] `GetObjectType` — `virtual std::uint32_t () const`
 - [ ] `LoadGame` — `virtual void (BGSLoadFormBuffer *, const EquippedItem &)`
@@ -5054,8 +4293,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/EquippedWeaponData.h`](../native/lib/commonlibf4/include/RE/E/EquippedWeaponData.h)
 
-### `RE::EquippedWeaponData`
-
 - [ ] `SetupFireSounds` — `void (Actor &, BGSObjectInstanceT<TESObjectWEAP> &)`
 
 </details>
@@ -5065,9 +4302,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/ExamineConfirmMenu.h`](../native/lib/commonlibf4/include/RE/E/ExamineConfirmMenu.h)
 
-### `RE::ExamineConfirmMenu::ICallback`
-
-- [ ] `OnAccept` — `virtual void ()`
+- [ ] `RE::ExamineConfirmMenu::ICallback::OnAccept` — `virtual void ()`
 
 </details>
 
@@ -5075,8 +4310,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/E/ExamineMenu.h</code></summary>
 
 ## [`RE/E/ExamineMenu.h`](../native/lib/commonlibf4/include/RE/E/ExamineMenu.h)
-
-### `RE::ExamineMenu`
 
 - [ ] `AddLooseModToModChoiceArray` — `virtual bool (BGSMod::Attachment::Mod *, std::uint8_t)`
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
@@ -5143,8 +4376,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/Explosion.h`](../native/lib/commonlibf4/include/RE/E/Explosion.h)
 
-### `RE::Explosion`
-
 - [ ] `FindTargets` — `virtual void ()`
 - [ ] `Initialize` — `virtual void ()`
 - [ ] `Update` — `virtual void (float)`
@@ -5156,8 +4387,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/ExteriorCellSingleton.h`](../native/lib/commonlibf4/include/RE/E/ExteriorCellSingleton.h)
 
-### `RE::ExteriorCellSingleton`
-
 - [ ] `GetSingleton` — `static ExteriorCellSingleton *()`
 
 </details>
@@ -5166,8 +4395,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/E/ExtraDataList.h</code></summary>
 
 ## [`RE/E/ExtraDataList.h`](../native/lib/commonlibf4/include/RE/E/ExtraDataList.h)
-
-### `RE::ExtraDataList`
 
 - [ ] `AddExtra` — `void (BSExtraData *)`
 - [ ] `ClearFavorite` — `bool ()`
@@ -5200,8 +4427,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/E/ExtraTextDisplayData.h`](../native/lib/commonlibf4/include/RE/E/ExtraTextDisplayData.h)
 
-### `RE::ExtraTextDisplayData`
-
 - [ ] `GetDisplayName` — `const BSFixedStringCS &(TESBoundObject *)`
 
 </details>
@@ -5210,8 +4435,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/F/FavoritesManager.h</code></summary>
 
 ## [`RE/F/FavoritesManager.h`](../native/lib/commonlibf4/include/RE/F/FavoritesManager.h)
-
-### `RE::FavoritesManager`
 
 - [ ] `ClearCurrentAmmoCount` — `void ()`
 - [ ] `GetSingleton` — `static FavoritesManager *()`
@@ -5225,8 +4448,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/F/FlatScreenModel.h`](../native/lib/commonlibf4/include/RE/F/FlatScreenModel.h)
 
-### `RE::FlatScreenModel`
-
 - [ ] `GetSingleton` — `static FlatScreenModel *()`
 
 </details>
@@ -5235,8 +4456,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/G/GameMenuBase.h</code></summary>
 
 ## [`RE/G/GameMenuBase.h`](../native/lib/commonlibf4/include/RE/G/GameMenuBase.h)
-
-### `RE::GameMenuBase`
 
 - [ ] `AppendShaderFXInfos` — `virtual void (BSTAlignedArray<UIShaderFXInfo> &, BSTAlignedArray<UIShaderFXInfo> &) const`
 - [ ] `CacheShaderFXQuadsForRenderer_Impl` — `virtual bool ()`
@@ -5255,8 +4474,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/G/GamePlayFormulas.h`](../native/lib/commonlibf4/include/RE/G/GamePlayFormulas.h)
 
-### `RE::GamePlayFormulas`
-
 - [ ] `CalcSprintingActionPoints` — `float (float, float, float)`
 - [ ] `CalculateItemHealthDamageBonus` — `float (float)`
 - [ ] `CanHackGateCheck` — `bool (LOCK_LEVEL)`
@@ -5273,103 +4490,71 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/G/GameScript.h`](../native/lib/commonlibf4/include/RE/G/GameScript.h)
 
-### `RE::GameScript`
-
 - [ ] `BindCObject` — `void (const BSTSmartPointer<BSScript::Object> &, const RefrOrInventoryObj &, BSScript::IVirtualMachine &)`
 - [ ] `LogFormError` — `void (const TESForm *, const char *, BSScript::IVirtualMachine *, std::uint32_t, BSScript::ErrorLogger::Severity)`
-
-### `RE::GameScript::BaseHandleReaderWriter`
-
-- [ ] `GetHandleVersion` — `virtual std::uint16_t () const`
-- [ ] `ReadFormID` — `virtual bool (const BSStorage &, std::uint32_t &) const`
-- [ ] `ReadHandle` — `virtual bool (const BSStorage &, std::uint64_t &) const`
-- [ ] `ReadHandleNoRemap` — `virtual bool (const BSStorage &, std::uint64_t &) const`
-- [ ] `WriteFormID` — `virtual bool (BSStorage &, std::uint32_t) const`
-- [ ] `WriteHandle` — `virtual bool (BSStorage &, std::uint64_t) const`
-
-### `RE::GameScript::DataFileHandleReaderWriter`
-
-- [ ] `ReadFormID` — `virtual bool (const BSStorage &, std::uint32_t &) const`
-- [ ] `WriteFormID` — `virtual bool (BSStorage &, std::uint32_t) const`
-
-### `RE::GameScript::DelayFunctor`
-
-- [ ] `GetType` — `virtual FunctorType () const`
-- [ ] `IsLatent` — `virtual bool () const`
-- [ ] `LoadImpl` — `virtual bool (const BSStorage &, std::uint32_t, bool &)`
-- [ ] `SaveImpl` — `virtual bool (BSStorage &) const`
-- [ ] `WantsRequeue` — `virtual bool () const`
-- [ ] `operator()` — `virtual BSScript::Variable ()`
-
-### `RE::GameScript::HandlePolicy`
-
-- [ ] `ConvertHandleToString` — `virtual void (std::size_t, BSFixedString &) const`
-- [ ] `DropSaveLoadRemapData` — `void ()`
-- [ ] `EmptyHandle` — `virtual std::size_t () const`
-- [ ] `GetHandleForInventoryID` — `static std::uint64_t (std::uint16_t, std::uint32_t) noexcept`
-- [ ] `GetHandleForObject` — `virtual std::size_t (std::uint32_t, const void *) const`
-- [ ] `GetHandleScriptsMovedFrom` — `virtual std::size_t (std::size_t) const`
-- [ ] `GetHandleType` — `virtual bool (std::size_t, std::uint32_t &) const`
-- [ ] `GetInventoryObjFromHandle` — `void (std::uint64_t, TESObjectREFR *&, std::uint16_t &, TESObjectREFR *&)`
-- [ ] `GetObjectForHandle` — `virtual void *(std::uint32_t, std::size_t) const`
-- [ ] `GetParentHandle` — `virtual std::size_t (std::size_t) const`
-- [ ] `GetSaveRemappedHandle` — `virtual std::size_t (std::size_t) const`
-- [ ] `HandleIsType` — `virtual bool (std::uint32_t, std::size_t) const`
-- [ ] `HasParent` — `virtual bool (std::size_t) const`
-- [ ] `IsHandleLoaded` — `virtual bool (std::size_t) const`
-- [ ] `IsHandleObjectAvailable` — `virtual bool (std::size_t) const`
-- [ ] `PersistHandle` — `virtual void (std::size_t)`
-- [ ] `ReleaseHandle` — `virtual void (std::size_t)`
-- [ ] `ShouldAttemptToCleanHandle` — `virtual bool (std::size_t) const`
-- [ ] `UpdatePersistence` — `void ()`
-
-### `RE::GameScript::Logger`
-
-- [ ] `PostErrorImpl` — `virtual void (const BSScript::ICachedErrorMessage *, Severity)`
-
-### `RE::GameScript::ObjectBindPolicy`
-
-- [ ] `AddBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `ClearAllBoundInfoImpl` — `virtual void ()`
-- [ ] `ClearBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `ClearDiskLoadedBoundInfoImpl` — `virtual void (std::size_t)`
-- [ ] `ConvertProperties` — `virtual void (std::size_t, const BSScript::MergedBoundScript &, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &, std::uint32_t &) const`
-- [ ] `ConvertProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::BoundScript> &, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &, std::uint32_t &) const`
-- [ ] `EndSaveLoad` — `void ()`
-- [ ] `EnsureBaseDataLoaded` — `virtual void (std::size_t)`
-- [ ] `GetExtraInfoSize` — `virtual std::uint32_t (std::size_t) const`
-- [ ] `IsIgnoringClear` — `virtual bool () const`
-- [ ] `ObjectNoLongerNeeded` — `virtual void (std::size_t)`
-- [ ] `PostBindObject` — `virtual void (std::size_t)`
-- [ ] `ReadExtraInfo` — `virtual void (std::size_t, std::uint16_t, const BSScript::IHandleReaderWriter &, const BSStorage &)`
-- [ ] `ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::Object> &, const BSScript::MergedBoundScript &, bool)`
-- [ ] `ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::Object> &, const BSTSmartPointer<BSScript::BoundScript> &, bool)`
-- [ ] `WriteExtraInfo` — `virtual void (std::size_t, const BSScript::IHandleReaderWriter &, BSStorage &) const`
-
-### `RE::GameScript::Profiler`
-
-- [ ] `StackFramePopQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
-- [ ] `StackFramePopped` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
-- [ ] `StackFramePushQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery> &)`
-- [ ] `StackFramePushed` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
-
-### `RE::GameScript::RefrOrInventoryObj`
-
-- [ ] `Container` — `TESObjectREFR *() const noexcept`
-- [ ] `Reference` — `TESObjectREFR *() const noexcept`
-- [ ] `UniqueID` — `std::uint16_t () const noexcept`
-
-### `RE::GameScript::SavePatcher`
-
-- [ ] `PatchStackFrame` — `virtual void (BSScript::StackFrame &, BSScript::IVirtualMachine &)`
-
-### `RE::GameVM`
-
-- [ ] `GetSingleton` — `static GameVM *()`
-- [ ] `GetVM` — `BSTSmartPointer<BSScript::IVirtualMachine> () const noexcept`
-- [ ] `QueuePostRenderCall` — `bool (const BSTSmartPointer<GameScript::DelayFunctor> &)`
-- [ ] `RegisterForAllGameEvents` — `void ()`
-- [ ] `SendEventToObjectAndRelated` — `void (std::size_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object> &)> &, const BSTSmartPointer<BSScript::IStackCallbackFunctor> &)`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::GetHandleVersion` — `virtual std::uint16_t () const`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::ReadFormID` — `virtual bool (const BSStorage &, std::uint32_t &) const`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::ReadHandle` — `virtual bool (const BSStorage &, std::uint64_t &) const`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::ReadHandleNoRemap` — `virtual bool (const BSStorage &, std::uint64_t &) const`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::WriteFormID` — `virtual bool (BSStorage &, std::uint32_t) const`
+- [ ] `RE::GameScript::BaseHandleReaderWriter::WriteHandle` — `virtual bool (BSStorage &, std::uint64_t) const`
+- [ ] `RE::GameScript::DataFileHandleReaderWriter::ReadFormID` — `virtual bool (const BSStorage &, std::uint32_t &) const`
+- [ ] `RE::GameScript::DataFileHandleReaderWriter::WriteFormID` — `virtual bool (BSStorage &, std::uint32_t) const`
+- [ ] `RE::GameScript::DelayFunctor::GetType` — `virtual FunctorType () const`
+- [ ] `RE::GameScript::DelayFunctor::IsLatent` — `virtual bool () const`
+- [ ] `RE::GameScript::DelayFunctor::LoadImpl` — `virtual bool (const BSStorage &, std::uint32_t, bool &)`
+- [ ] `RE::GameScript::DelayFunctor::SaveImpl` — `virtual bool (BSStorage &) const`
+- [ ] `RE::GameScript::DelayFunctor::WantsRequeue` — `virtual bool () const`
+- [ ] `RE::GameScript::DelayFunctor::operator()` — `virtual BSScript::Variable ()`
+- [ ] `RE::GameScript::HandlePolicy::ConvertHandleToString` — `virtual void (std::size_t, BSFixedString &) const`
+- [ ] `RE::GameScript::HandlePolicy::DropSaveLoadRemapData` — `void ()`
+- [ ] `RE::GameScript::HandlePolicy::EmptyHandle` — `virtual std::size_t () const`
+- [ ] `RE::GameScript::HandlePolicy::GetHandleForInventoryID` — `static std::uint64_t (std::uint16_t, std::uint32_t) noexcept`
+- [ ] `RE::GameScript::HandlePolicy::GetHandleForObject` — `virtual std::size_t (std::uint32_t, const void *) const`
+- [ ] `RE::GameScript::HandlePolicy::GetHandleScriptsMovedFrom` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::GetHandleType` — `virtual bool (std::size_t, std::uint32_t &) const`
+- [ ] `RE::GameScript::HandlePolicy::GetInventoryObjFromHandle` — `void (std::uint64_t, TESObjectREFR *&, std::uint16_t &, TESObjectREFR *&)`
+- [ ] `RE::GameScript::HandlePolicy::GetObjectForHandle` — `virtual void *(std::uint32_t, std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::GetParentHandle` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::GetSaveRemappedHandle` — `virtual std::size_t (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::HandleIsType` — `virtual bool (std::uint32_t, std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::HasParent` — `virtual bool (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::IsHandleLoaded` — `virtual bool (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::IsHandleObjectAvailable` — `virtual bool (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::PersistHandle` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::HandlePolicy::ReleaseHandle` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::HandlePolicy::ShouldAttemptToCleanHandle` — `virtual bool (std::size_t) const`
+- [ ] `RE::GameScript::HandlePolicy::UpdatePersistence` — `void ()`
+- [ ] `RE::GameScript::Logger::PostErrorImpl` — `virtual void (const BSScript::ICachedErrorMessage *, Severity)`
+- [ ] `RE::GameScript::ObjectBindPolicy::AddBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ClearAllBoundInfoImpl` — `virtual void ()`
+- [ ] `RE::GameScript::ObjectBindPolicy::ClearBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ClearDiskLoadedBoundInfoImpl` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ConvertProperties` — `virtual void (std::size_t, const BSScript::MergedBoundScript &, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &, std::uint32_t &) const`
+- [ ] `RE::GameScript::ObjectBindPolicy::ConvertProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::BoundScript> &, bool, BSTScrapHashMap<BSFixedString, BSScript::Variable> &, std::uint32_t &) const`
+- [ ] `RE::GameScript::ObjectBindPolicy::EndSaveLoad` — `void ()`
+- [ ] `RE::GameScript::ObjectBindPolicy::EnsureBaseDataLoaded` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::GetExtraInfoSize` — `virtual std::uint32_t (std::size_t) const`
+- [ ] `RE::GameScript::ObjectBindPolicy::IsIgnoringClear` — `virtual bool () const`
+- [ ] `RE::GameScript::ObjectBindPolicy::ObjectNoLongerNeeded` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::PostBindObject` — `virtual void (std::size_t)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ReadExtraInfo` — `virtual void (std::size_t, std::uint16_t, const BSScript::IHandleReaderWriter &, const BSStorage &)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::Object> &, const BSScript::MergedBoundScript &, bool)`
+- [ ] `RE::GameScript::ObjectBindPolicy::ResolveProperties` — `virtual void (std::size_t, const BSTSmartPointer<BSScript::Object> &, const BSTSmartPointer<BSScript::BoundScript> &, bool)`
+- [ ] `RE::GameScript::ObjectBindPolicy::WriteExtraInfo` — `virtual void (std::size_t, const BSScript::IHandleReaderWriter &, BSStorage &) const`
+- [ ] `RE::GameScript::Profiler::StackFramePopQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::GameScript::Profiler::StackFramePopped` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::GameScript::Profiler::StackFramePushQueued` — `virtual void (std::uint32_t, std::uint32_t, const BSTSmartPointer<BSScript::Internal::IFuncCallQuery> &)`
+- [ ] `RE::GameScript::Profiler::StackFramePushed` — `virtual void (std::uint32_t, std::uint32_t, const BSScript::Variable &, const BSFixedString &, const BSFixedString &, const BSFixedString &)`
+- [ ] `RE::GameScript::RefrOrInventoryObj::Container` — `TESObjectREFR *() const noexcept`
+- [ ] `RE::GameScript::RefrOrInventoryObj::Reference` — `TESObjectREFR *() const noexcept`
+- [ ] `RE::GameScript::RefrOrInventoryObj::UniqueID` — `std::uint16_t () const noexcept`
+- [ ] `RE::GameScript::SavePatcher::PatchStackFrame` — `virtual void (BSScript::StackFrame &, BSScript::IVirtualMachine &)`
+- [ ] `RE::GameVM::GetSingleton` — `static GameVM *()`
+- [ ] `RE::GameVM::GetVM` — `BSTSmartPointer<BSScript::IVirtualMachine> () const noexcept`
+- [ ] `RE::GameVM::QueuePostRenderCall` — `bool (const BSTSmartPointer<GameScript::DelayFunctor> &)`
+- [ ] `RE::GameVM::RegisterForAllGameEvents` — `void ()`
+- [ ] `RE::GameVM::SendEventToObjectAndRelated` — `void (std::size_t, const BSFixedString &, const BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable> &)> &, const BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object> &)> &, const BSTSmartPointer<BSScript::IStackCallbackFunctor> &)`
 
 </details>
 
@@ -5377,8 +4562,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/G/GameUIModel.h</code></summary>
 
 ## [`RE/G/GameUIModel.h`](../native/lib/commonlibf4/include/RE/G/GameUIModel.h)
-
-### `RE::GameUIModel`
 
 - [ ] `GetSingleton` — `static GameUIModel *()`
 - [ ] `SetGameColors` — `void ()`
@@ -5390,8 +4573,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/G/GridArray.h</code></summary>
 
 ## [`RE/G/GridArray.h`](../native/lib/commonlibf4/include/RE/G/GridArray.h)
-
-### `RE::GridArray`
 
 - [ ] `ClearItem` — `virtual void (std::uint32_t, std::uint32_t)`
 - [ ] `Detach` — `virtual void (std::uint32_t, std::uint32_t)`
@@ -5409,8 +4590,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/G/GridCellArray.h`](../native/lib/commonlibf4/include/RE/G/GridCellArray.h)
 
-### `RE::GridCellArray`
-
 - [ ] `ClearItem` — `virtual void (std::uint32_t, std::uint32_t)`
 - [ ] `Detach` — `virtual void (std::uint32_t, std::uint32_t)`
 - [ ] `Get` — `GridCell *(std::uint32_t, std::uint32_t) const`
@@ -5427,8 +4606,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/HUDMenu.h`](../native/lib/commonlibf4/include/RE/H/HUDMenu.h)
 
-### `RE::HUDMenu`
-
 - [ ] `SetHUDColor` — `void ()`
 
 </details>
@@ -5437,8 +4614,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/HUDMenuUtils.h</code></summary>
 
 ## [`RE/H/HUDMenuUtils.h`](../native/lib/commonlibf4/include/RE/H/HUDMenuUtils.h)
-
-### `RE::HUDMenuUtils`
 
 - [ ] `GetGameplayHUDBackgroundColor` — `NiColor ()`
 - [ ] `GetGameplayHUDColor` — `NiColor ()`
@@ -5452,8 +4627,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/HUDModeEvent.h`](../native/lib/commonlibf4/include/RE/H/HUDModeEvent.h)
 
-### `RE::HUDModeEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -5462,8 +4635,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/HUDSubtitleDisplayData.h</code></summary>
 
 ## [`RE/H/HUDSubtitleDisplayData.h`](../native/lib/commonlibf4/include/RE/H/HUDSubtitleDisplayData.h)
-
-### `RE::HUDSubtitleDisplayData`
 
 - [ ] `operator!=` — `bool (const HUDSubtitleDisplayData &)`
 - [ ] `operator==` — `bool (const HUDSubtitleDisplayData &)`
@@ -5475,8 +4646,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/HeldStateHandler.h`](../native/lib/commonlibf4/include/RE/H/HeldStateHandler.h)
 
-### `RE::HeldStateHandler`
-
 - [ ] `SetHeldStateActive` — `virtual void (bool)`
 - [ ] `UpdateHeldStateActive` — `virtual void (const ButtonEvent *)`
 
@@ -5486,8 +4655,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/HolotapeMenu.h</code></summary>
 
 ## [`RE/H/HolotapeMenu.h`](../native/lib/commonlibf4/include/RE/H/HolotapeMenu.h)
-
-### `RE::HolotapeMenu`
 
 - [ ] `Call` — `virtual void (const Params &)`
 - [ ] `CanHandleWhenDisabled` — `virtual bool (const ButtonEvent *)`
@@ -5508,27 +4675,25 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkArray.h`](../native/lib/commonlibf4/include/RE/H/hkArray.h)
 
-### `RE::hkArrayBase<T>`
-
-- [ ] `back` — `const_reference () const`
-- [ ] `back` — `reference ()`
-- [ ] `begin` — `const_iterator () const`
-- [ ] `begin` — `iterator ()`
-- [ ] `capacity` — `std::int32_t () const noexcept`
-- [ ] `cbegin` — `const_iterator () const`
-- [ ] `cend` — `const_iterator () const`
-- [ ] `data` — `T *()`
-- [ ] `data` — `const T *() const`
-- [ ] `empty` — `bool () const`
-- [ ] `end` — `const_iterator () const`
-- [ ] `end` — `iterator ()`
-- [ ] `front` — `const_reference () const`
-- [ ] `front` — `reference ()`
-- [ ] `operator[]` — `const_reference (std::int32_t) const`
-- [ ] `operator[]` — `reference (std::int32_t)`
-- [ ] `push_back` — `void (const T &)`
-- [ ] `reserve` — `void (const std::int32_t)`
-- [ ] `size` — `std::int32_t () const noexcept`
+- [ ] `RE::hkArrayBase<T>::back` — `const_reference () const`
+- [ ] `RE::hkArrayBase<T>::back` — `reference ()`
+- [ ] `RE::hkArrayBase<T>::begin` — `const_iterator () const`
+- [ ] `RE::hkArrayBase<T>::begin` — `iterator ()`
+- [ ] `RE::hkArrayBase<T>::capacity` — `std::int32_t () const noexcept`
+- [ ] `RE::hkArrayBase<T>::cbegin` — `const_iterator () const`
+- [ ] `RE::hkArrayBase<T>::cend` — `const_iterator () const`
+- [ ] `RE::hkArrayBase<T>::data` — `T *()`
+- [ ] `RE::hkArrayBase<T>::data` — `const T *() const`
+- [ ] `RE::hkArrayBase<T>::empty` — `bool () const`
+- [ ] `RE::hkArrayBase<T>::end` — `const_iterator () const`
+- [ ] `RE::hkArrayBase<T>::end` — `iterator ()`
+- [ ] `RE::hkArrayBase<T>::front` — `const_reference () const`
+- [ ] `RE::hkArrayBase<T>::front` — `reference ()`
+- [ ] `RE::hkArrayBase<T>::operator[]` — `const_reference (std::int32_t) const`
+- [ ] `RE::hkArrayBase<T>::operator[]` — `reference (std::int32_t)`
+- [ ] `RE::hkArrayBase<T>::push_back` — `void (const T &)`
+- [ ] `RE::hkArrayBase<T>::reserve` — `void (const std::int32_t)`
+- [ ] `RE::hkArrayBase<T>::size` — `std::int32_t () const noexcept`
 
 </details>
 
@@ -5536,8 +4701,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkBaseObject.h</code></summary>
 
 ## [`RE/H/hkBaseObject.h`](../native/lib/commonlibf4/include/RE/H/hkBaseObject.h)
-
-### `RE::hkBaseObject`
 
 - [ ] `__first_virtual_table_function__` — `virtual void ()`
 
@@ -5547,8 +4710,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkBool.h</code></summary>
 
 ## [`RE/H/hkBool.h`](../native/lib/commonlibf4/include/RE/H/hkBool.h)
-
-### `RE::hkBool`
 
 - [ ] `operator bool` — `bool ()`
 - [ ] `operator!=` — `bool (const hkBool &) const`
@@ -5562,18 +4723,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkContainerHeapAllocator.h`](../native/lib/commonlibf4/include/RE/H/hkContainerHeapAllocator.h)
 
-### `RE::hkContainerHeapAllocator`
-
 - [ ] `GetSingleton` — `static Allocator *()`
-
-### `RE::hkContainerHeapAllocator::Allocator`
-
-- [ ] `BlockAlloc` — `virtual void *(std::int32_t)`
-- [ ] `BlockFree` — `virtual void (void *, std::int32_t)`
-- [ ] `BufAlloc` — `virtual void *(std::int32_t &)`
-- [ ] `BufFree` — `virtual void (void *, std::int32_t)`
-- [ ] `GetAllocatedSize` — `virtual std::int32_t (const void *, std::int32_t) const`
-- [ ] `GetMemoryStatistics` — `virtual void (MemoryStatistics &) const`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::BlockAlloc` — `virtual void *(std::int32_t)`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::BlockFree` — `virtual void (void *, std::int32_t)`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::BufAlloc` — `virtual void *(std::int32_t &)`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::BufFree` — `virtual void (void *, std::int32_t)`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::GetAllocatedSize` — `virtual std::int32_t (const void *, std::int32_t) const`
+- [ ] `RE::hkContainerHeapAllocator::Allocator::GetMemoryStatistics` — `virtual void (MemoryStatistics &) const`
 
 </details>
 
@@ -5581,8 +4737,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkCriticalSection.h</code></summary>
 
 ## [`RE/H/hkCriticalSection.h`](../native/lib/commonlibf4/include/RE/H/hkCriticalSection.h)
-
-### `RE::hkCriticalSection`
 
 - [ ] `Enter` — `void ()`
 - [ ] `Leave` — `void ()`
@@ -5594,10 +4748,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkFreeListArray.h`](../native/lib/commonlibf4/include/RE/H/hkFreeListArray.h)
 
-### `RE::hkDefaultFreeListArrayOperations<T>`
-
-- [ ] `GetNext` — `static std::uint32_t (const T &)`
-- [ ] `SetEmpty` — `static void (T &, std::uint32_t)`
+- [ ] `RE::hkDefaultFreeListArrayOperations<T>::GetNext` — `static std::uint32_t (const T &)`
+- [ ] `RE::hkDefaultFreeListArrayOperations<T>::SetEmpty` — `static void (T &, std::uint32_t)`
 
 </details>
 
@@ -5605,8 +4757,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkHardwareInfo.h</code></summary>
 
 ## [`RE/H/hkHardwareInfo.h`](../native/lib/commonlibf4/include/RE/H/hkHardwareInfo.h)
-
-### `RE::hkHardwareInfo`
 
 - [ ] `CalcNumHardwareThreads` — `static std::int32_t ()`
 
@@ -5617,8 +4767,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkIArchive.h`](../native/lib/commonlibf4/include/RE/H/hkIArchive.h)
 
-### `RE::hkIArchive`
-
 - [ ] `IsOk` — `bool () const`
 
 </details>
@@ -5627,8 +4775,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkLifoAllocator.h</code></summary>
 
 ## [`RE/H/hkLifoAllocator.h`](../native/lib/commonlibf4/include/RE/H/hkLifoAllocator.h)
-
-### `RE::hkLifoAllocator`
 
 - [ ] `BlockAlloc` — `virtual void *(std::int32_t)`
 - [ ] `BlockFree` — `virtual void (void *, std::int32_t)`
@@ -5647,9 +4793,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkLocalArray.h`](../native/lib/commonlibf4/include/RE/H/hkLocalArray.h)
 
-### `RE::hkLocalArray<T>`
-
-- [ ] `WasReallocated` — `hkBool () const`
+- [ ] `RE::hkLocalArray<T>::WasReallocated` — `hkBool () const`
 
 </details>
 
@@ -5658,14 +4802,12 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkMatrix3.h`](../native/lib/commonlibf4/include/RE/H/hkMatrix3.h)
 
-### `RE::hkMatrix3f`
-
-- [ ] `operator!=` — `bool (const hkMatrix3f &) const noexcept`
-- [ ] `operator*` — `hkMatrix3f (const hkMatrix3f &) const noexcept`
-- [ ] `operator*` — `hkMatrix3f (float) const noexcept`
-- [ ] `operator==` — `bool (const hkMatrix3f &) const noexcept`
-- [ ] `operator[]` — `const hkVector4f &(std::size_t) const noexcept`
-- [ ] `operator[]` — `hkVector4f &(std::size_t) noexcept`
+- [ ] `RE::hkMatrix3f::operator!=` — `bool (const hkMatrix3f &) const noexcept`
+- [ ] `RE::hkMatrix3f::operator*` — `hkMatrix3f (const hkMatrix3f &) const noexcept`
+- [ ] `RE::hkMatrix3f::operator*` — `hkMatrix3f (float) const noexcept`
+- [ ] `RE::hkMatrix3f::operator==` — `bool (const hkMatrix3f &) const noexcept`
+- [ ] `RE::hkMatrix3f::operator[]` — `const hkVector4f &(std::size_t) const noexcept`
+- [ ] `RE::hkMatrix3f::operator[]` — `hkVector4f &(std::size_t) noexcept`
 
 </details>
 
@@ -5673,8 +4815,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkMemoryAllocator.h</code></summary>
 
 ## [`RE/H/hkMemoryAllocator.h`](../native/lib/commonlibf4/include/RE/H/hkMemoryAllocator.h)
-
-### `RE::hkMemoryAllocator`
 
 - [ ] `BlockAlloc` — `virtual void *(std::int32_t)`
 - [ ] `BlockAllocBatch` — `virtual void (void **, std::int32_t, std::int32_t)`
@@ -5695,8 +4835,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkMemoryRouter.h`](../native/lib/commonlibf4/include/RE/H/hkMemoryRouter.h)
 
-### `RE::hkMemoryRouter`
-
 - [ ] `GetInstance` — `static hkMemoryRouter &()`
 - [ ] `GetInstancePtr` — `static hkMemoryRouter *()`
 - [ ] `GetStack` — `Stack &() noexcept`
@@ -5712,8 +4850,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkMemorySystem.h</code></summary>
 
 ## [`RE/H/hkMemorySystem.h`](../native/lib/commonlibf4/include/RE/H/hkMemorySystem.h)
-
-### `RE::hkMemorySystem`
 
 - [ ] `AdvanceFrame` — `virtual void ()`
 - [ ] `GarbageCollect` — `virtual void ()`
@@ -5743,8 +4879,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkMonitorStream.h`](../native/lib/commonlibf4/include/RE/H/hkMonitorStream.h)
 
-### `RE::hkMonitorStream`
-
 - [ ] `Clear` — `void ()`
 - [ ] `GetSingleton` — `static hkMonitorStream *()`
 - [ ] `Reset` — `void ()`
@@ -5757,8 +4891,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkOArchive.h`](../native/lib/commonlibf4/include/RE/H/hkOArchive.h)
 
-### `RE::hkOArchive`
-
 - [ ] `IsOk` — `bool () const`
 
 </details>
@@ -5768,12 +4900,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkPadSpu.h`](../native/lib/commonlibf4/include/RE/H/hkPadSpu.h)
 
-### `RE::hkPadSpu<T>`
-
-- [ ] `operator*` — `T &() const`
-- [ ] `operator->` — `T *() const`
-- [ ] `operator=` — `void (T)`
-- [ ] `val` — `T () const`
+- [ ] `RE::hkPadSpu<T>::operator*` — `T &() const`
+- [ ] `RE::hkPadSpu<T>::operator->` — `T *() const`
+- [ ] `RE::hkPadSpu<T>::operator=` — `void (T)`
+- [ ] `RE::hkPadSpu<T>::val` — `T () const`
 
 </details>
 
@@ -5781,8 +4911,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkProcess.h</code></summary>
 
 ## [`RE/H/hkProcess.h`](../native/lib/commonlibf4/include/RE/H/hkProcess.h)
-
-### `RE::hkProcess`
 
 - [ ] `ConsumeCommand` — `virtual void (std::uint8_t)`
 - [ ] `GetConsumableCommands` — `virtual void (std::uint8_t **, std::int32_t *)`
@@ -5799,8 +4927,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkProcessContext.h`](../native/lib/commonlibf4/include/RE/H/hkProcessContext.h)
 
-### `RE::hkProcessContext`
-
 - [ ] `GetType` — `virtual const char *()`
 - [ ] `SetOwner` — `virtual void (hkVisualDebugger *)`
 
@@ -5810,8 +4936,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkProcessFactory.h</code></summary>
 
 ## [`RE/H/hkProcessFactory.h`](../native/lib/commonlibf4/include/RE/H/hkProcessFactory.h)
-
-### `RE::hkProcessFactory`
 
 - [ ] `CreateProcess` — `hkProcess *(const char *, hkArray<hkProcessContext *> &)`
 - [ ] `GetSingleton` — `static hkProcessFactory *()`
@@ -5823,13 +4947,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkRefPtr.h`](../native/lib/commonlibf4/include/RE/H/hkRefPtr.h)
 
-### `RE::hkRefPtr<T>`
-
-- [ ] `get` — `T *() const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `T &() const noexcept`
-- [ ] `operator->` — `T *() const noexcept`
-- [ ] `operator=` — `hkRefPtr<T> &(T *)`
+- [ ] `RE::hkRefPtr<T>::get` — `T *() const noexcept`
+- [ ] `RE::hkRefPtr<T>::operator bool` — `bool () const noexcept`
+- [ ] `RE::hkRefPtr<T>::operator*` — `T &() const noexcept`
+- [ ] `RE::hkRefPtr<T>::operator->` — `T *() const noexcept`
+- [ ] `RE::hkRefPtr<T>::operator=` — `hkRefPtr<T> &(T *)`
 
 </details>
 
@@ -5837,8 +4959,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkReferencedObject.h</code></summary>
 
 ## [`RE/H/hkReferencedObject.h`](../native/lib/commonlibf4/include/RE/H/hkReferencedObject.h)
-
-### `RE::hkReferencedObject`
 
 - [ ] `AddReference` — `void ()`
 - [ ] `DeleteThisReferencedObject` — `virtual void () const`
@@ -5852,12 +4972,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkRelArray.h`](../native/lib/commonlibf4/include/RE/H/hkRelArray.h)
 
-### `RE::hkRelArray<T>`
-
-- [ ] `begin` — `T *()`
-- [ ] `begin` — `const T *() const`
-- [ ] `operator[]` — `T &(const std::int32_t)`
-- [ ] `operator[]` — `const T &(const std::int32_t) const`
+- [ ] `RE::hkRelArray<T>::begin` — `T *()`
+- [ ] `RE::hkRelArray<T>::begin` — `const T *() const`
+- [ ] `RE::hkRelArray<T>::operator[]` — `T &(const std::int32_t)`
+- [ ] `RE::hkRelArray<T>::operator[]` — `const T &(const std::int32_t) const`
 
 </details>
 
@@ -5865,8 +4983,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkResult.h</code></summary>
 
 ## [`RE/H/hkResult.h`](../native/lib/commonlibf4/include/RE/H/hkResult.h)
-
-### `RE::hkResult`
 
 - [ ] `operator!=` — `bool (const hkResult &) const`
 - [ ] `operator=` — `hkResult &(hkResultEnum)`
@@ -5879,8 +4995,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkSeekableStreamReader.h`](../native/lib/commonlibf4/include/RE/H/hkSeekableStreamReader.h)
 
-### `RE::hkSeekableStreamReader`
-
 - [ ] `Seek` — `virtual hkResult (std::int32_t, SeekWhence)`
 - [ ] `Tell` — `virtual std::int32_t ()`
 
@@ -5891,8 +5005,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkSlot.h`](../native/lib/commonlibf4/include/RE/H/hkSlot.h)
 
-### `RE::hkSlot`
-
 - [ ] `matchMethod` — `virtual std::uint32_t (const void *, std::int32_t)`
 
 </details>
@@ -5901,8 +5013,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkStreamReader.h</code></summary>
 
 ## [`RE/H/hkStreamReader.h`](../native/lib/commonlibf4/include/RE/H/hkStreamReader.h)
-
-### `RE::hkStreamReader`
 
 - [ ] `IsOk` — `virtual hkBool ()`
 - [ ] `IsSeekTellSupported` — `virtual hkSeekableStreamReader *()`
@@ -5916,8 +5026,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkStreamWriter.h</code></summary>
 
 ## [`RE/H/hkStreamWriter.h`](../native/lib/commonlibf4/include/RE/H/hkStreamWriter.h)
-
-### `RE::hkStreamWriter`
 
 - [ ] `Flush` — `virtual void ()`
 - [ ] `IsBuffered` — `virtual hkBool ()`
@@ -5934,8 +5042,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkStridedVertices.h`](../native/lib/commonlibf4/include/RE/H/hkStridedVertices.h)
 
-### `RE::hkStridedVertices`
-
 - [ ] `hkStridedVertices` — `template: void (const T *, const std::int32_t)`
 - [ ] `size` — `std::int32_t () const`
 
@@ -5945,8 +5051,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkStringPtr.h</code></summary>
 
 ## [`RE/H/hkStringPtr.h`](../native/lib/commonlibf4/include/RE/H/hkStringPtr.h)
-
-### `RE::hkStringPtr`
 
 - [ ] `c_str` — `const char *() const noexcept`
 - [ ] `data` — `const char *() const noexcept`
@@ -5961,33 +5065,31 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkVector4.h`](../native/lib/commonlibf4/include/RE/H/hkVector4.h)
 
-### `RE::hkVector4f`
-
-- [ ] `Dot` — `float (const hkVector4f &) const`
-- [ ] `GetNormalized` — `hkVector4f () const`
-- [ ] `Length` — `float () const`
-- [ ] `Normalize` — `hkVector4f &()`
-- [ ] `operator!=` — `bool (const hkVector4f &) const noexcept`
-- [ ] `operator*` — `hkVector4f (const hkVector4f &) const noexcept`
-- [ ] `operator*` — `hkVector4f (float) const noexcept`
-- [ ] `operator*=` — `hkVector4f &(const hkVector4f &) noexcept`
-- [ ] `operator*=` — `hkVector4f &(float) noexcept`
-- [ ] `operator+` — `hkVector4f (const hkVector4f &) const noexcept`
-- [ ] `operator+=` — `hkVector4f &(const hkVector4f &) noexcept`
-- [ ] `operator+=` — `hkVector4f &(float) noexcept`
-- [ ] `operator-` — `hkVector4f () const noexcept`
-- [ ] `operator-` — `hkVector4f (const hkVector4f &) const noexcept`
-- [ ] `operator-=` — `hkVector4f &(const hkVector4f &) noexcept`
-- [ ] `operator-=` — `hkVector4f &(float) noexcept`
-- [ ] `operator/` — `hkVector4f (const hkVector4f &) const noexcept`
-- [ ] `operator/` — `hkVector4f (float) const noexcept`
-- [ ] `operator/=` — `hkVector4f &(const hkVector4f &) noexcept`
-- [ ] `operator/=` — `hkVector4f &(float) noexcept`
-- [ ] `operator<` — `bool (const hkVector4f &) const noexcept`
-- [ ] `operator==` — `bool (const hkVector4f &) const noexcept`
-- [ ] `operator>` — `bool (const hkVector4f &) const noexcept`
-- [ ] `operator[]` — `const float &(std::size_t) const noexcept`
-- [ ] `operator[]` — `float &(std::size_t) noexcept`
+- [ ] `RE::hkVector4f::Dot` — `float (const hkVector4f &) const`
+- [ ] `RE::hkVector4f::GetNormalized` — `hkVector4f () const`
+- [ ] `RE::hkVector4f::Length` — `float () const`
+- [ ] `RE::hkVector4f::Normalize` — `hkVector4f &()`
+- [ ] `RE::hkVector4f::operator!=` — `bool (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator*` — `hkVector4f (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator*` — `hkVector4f (float) const noexcept`
+- [ ] `RE::hkVector4f::operator*=` — `hkVector4f &(const hkVector4f &) noexcept`
+- [ ] `RE::hkVector4f::operator*=` — `hkVector4f &(float) noexcept`
+- [ ] `RE::hkVector4f::operator+` — `hkVector4f (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator+=` — `hkVector4f &(const hkVector4f &) noexcept`
+- [ ] `RE::hkVector4f::operator+=` — `hkVector4f &(float) noexcept`
+- [ ] `RE::hkVector4f::operator-` — `hkVector4f () const noexcept`
+- [ ] `RE::hkVector4f::operator-` — `hkVector4f (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator-=` — `hkVector4f &(const hkVector4f &) noexcept`
+- [ ] `RE::hkVector4f::operator-=` — `hkVector4f &(float) noexcept`
+- [ ] `RE::hkVector4f::operator/` — `hkVector4f (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator/` — `hkVector4f (float) const noexcept`
+- [ ] `RE::hkVector4f::operator/=` — `hkVector4f &(const hkVector4f &) noexcept`
+- [ ] `RE::hkVector4f::operator/=` — `hkVector4f &(float) noexcept`
+- [ ] `RE::hkVector4f::operator<` — `bool (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator==` — `bool (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator>` — `bool (const hkVector4f &) const noexcept`
+- [ ] `RE::hkVector4f::operator[]` — `const float &(std::size_t) const noexcept`
+- [ ] `RE::hkVector4f::operator[]` — `float &(std::size_t) noexcept`
 
 </details>
 
@@ -5995,8 +5097,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hkVisualDebugger.h</code></summary>
 
 ## [`RE/H/hkVisualDebugger.h`](../native/lib/commonlibf4/include/RE/H/hkVisualDebugger.h)
-
-### `RE::hkVisualDebugger`
 
 - [ ] `AddContext` — `void (hkProcessContext *)`
 - [ ] `AddDefaultProcess` — `void (const char *)`
@@ -6012,8 +5112,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hkVtableClassRegistry.h`](../native/lib/commonlibf4/include/RE/H/hkVtableClassRegistry.h)
 
-### `RE::hkVtableClassRegistry`
-
 - [ ] `GetSingleton` — `static hkVtableClassRegistry *()`
 
 </details>
@@ -6022,8 +5120,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpAllHitsCollector.h</code></summary>
 
 ## [`RE/H/hknpAllHitsCollector.h`](../native/lib/commonlibf4/include/RE/H/hknpAllHitsCollector.h)
-
-### `RE::hknpAllHitsCollector`
 
 - [ ] `AddHit` — `virtual void (const hknpCollisionResult &)`
 - [ ] `GetHits` — `virtual const hknpCollisionResult *() const`
@@ -6037,8 +5133,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpBSWorld.h</code></summary>
 
 ## [`RE/H/hknpBSWorld.h`](../native/lib/commonlibf4/include/RE/H/hknpBSWorld.h)
-
-### `RE::hknpBSWorld`
 
 - [ ] `AccessMotion` — `hknpMotion *(hknpMotionId)`
 - [ ] `ActivateBody` — `void (hknpBodyId)`
@@ -6055,8 +5149,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpCapsuleShape.h`](../native/lib/commonlibf4/include/RE/H/hknpCapsuleShape.h)
 
-### `RE::hknpCapsuleShape`
-
 - [ ] `CreateCapsuleShape` — `static hknpCapsuleShape *(const hkVector4f &, const hkVector4f &, float)`
 - [ ] `Init` — `void (const hkVector4f &, const hkVector4f &)`
 
@@ -6066,8 +5158,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpClosestHitCollector.h</code></summary>
 
 ## [`RE/H/hknpClosestHitCollector.h`](../native/lib/commonlibf4/include/RE/H/hknpClosestHitCollector.h)
-
-### `RE::hknpClosestHitCollector`
 
 - [ ] `AddHit` — `virtual void (const hknpCollisionResult &)`
 - [ ] `GetHits` — `virtual const hknpCollisionResult *() const`
@@ -6082,8 +5172,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpCollisionQueryCollector.h`](../native/lib/commonlibf4/include/RE/H/hknpCollisionQueryCollector.h)
 
-### `RE::hknpCollisionQueryCollector`
-
 - [ ] `AddHit` — `virtual void (const hknpCollisionResult &)`
 - [ ] `GetHits` — `virtual const hknpCollisionResult *() const`
 - [ ] `GetNumHits` — `virtual std::int32_t () const`
@@ -6097,8 +5185,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpCompoundShape.h`](../native/lib/commonlibf4/include/RE/H/hknpCompoundShape.h)
 
-### `RE::hknpCompoundShape`
-
 - [ ] `GetInstanceAabb` — `virtual void (hknpShapeInstanceId, hkAabb &) const`
 - [ ] `UpdateAabb` — `virtual bool ()`
 
@@ -6109,8 +5195,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpConvexPolytopeShape.h`](../native/lib/commonlibf4/include/RE/H/hknpConvexPolytopeShape.h)
 
-### `RE::hknpConvexPolytopeShape`
-
 - [ ] `CreateFromVerticesInternal` — `static hknpConvexPolytopeShape *(const hkStridedVertices &, const float, const BuildConfig &)`
 
 </details>
@@ -6119,8 +5203,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpConvexShape.h</code></summary>
 
 ## [`RE/H/hknpConvexShape.h`](../native/lib/commonlibf4/include/RE/H/hknpConvexShape.h)
-
-### `RE::hknpConvexShape`
 
 - [ ] `CreateFromAabb` — `static hknpConvexShape *(const hkAabb &, const float, const BuildConfig &)`
 - [ ] `CreateFromCylinder` — `static hknpConvexShape *(const hkVector4f &, const std::int32_t, const float, const BuildConfig &)`
@@ -6135,8 +5217,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpDefaultViewerColorScheme.h`](../native/lib/commonlibf4/include/RE/H/hknpDefaultViewerColorScheme.h)
 
-### `RE::hknpDefaultViewerColorScheme`
-
 - [ ] `GetBodyColor` — `virtual std::uint32_t (const hknpWorld *, hknpBodyId, hknpViewer *)`
 - [ ] `IsBodyVisible` — `virtual bool (const hknpWorld *, hknpBodyId, hknpViewer *)`
 
@@ -6147,8 +5227,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpMotionCinfo.h`](../native/lib/commonlibf4/include/RE/H/hknpMotionCinfo.h)
 
-### `RE::hknpMotionCinfo`
-
 - [ ] `InitializeAsKeyFramed` — `void (hknpBodyCinfo *, std::uint32_t)`
 
 </details>
@@ -6157,8 +5235,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpPhysicsSystem.h</code></summary>
 
 ## [`RE/H/hknpPhysicsSystem.h`](../native/lib/commonlibf4/include/RE/H/hknpPhysicsSystem.h)
-
-### `RE::hknpPhysicsSystem`
 
 - [ ] `AddToWorld` — `void (hknpWorld::AdditionMode, hkFlags<hknpWorld::AdditionFlagsEnum, std::uint8_t>, hknpActivationMode::Enum)`
 - [ ] `RemoveFromWorld` — `void ()`
@@ -6169,8 +5245,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpProcessContext.h</code></summary>
 
 ## [`RE/H/hknpProcessContext.h`](../native/lib/commonlibf4/include/RE/H/hknpProcessContext.h)
-
-### `RE::hknpProcessContext`
 
 - [ ] `AddWorld` — `void (hknpWorld *)`
 - [ ] `GetType` — `virtual const char *()`
@@ -6183,8 +5257,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpProcessContextListener.h`](../native/lib/commonlibf4/include/RE/H/hknpProcessContextListener.h)
 
-### `RE::hknpProcessContextListener`
-
 - [ ] `GetProcess` — `virtual hkProcess *()`
 - [ ] `WorldAddedCallback` — `virtual void (hknpWorld *)`
 - [ ] `WorldRemovedCallback` — `virtual void (hknpWorld *)`
@@ -6195,8 +5267,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpShape.h</code></summary>
 
 ## [`RE/H/hknpShape.h`](../native/lib/commonlibf4/include/RE/H/hknpShape.h)
-
-### `RE::hknpShape`
 
 - [ ] `BuildMassProperties` — `virtual void (const MassConfig &, hkDiagonalizedMassProperties &) const`
 - [ ] `BuildSurfaceGeometry` — `virtual hkResult (const BuildSurfaceGeometryConfig &, hkGeometry *) const`
@@ -6232,8 +5302,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpSphereShape.h`](../native/lib/commonlibf4/include/RE/H/hknpSphereShape.h)
 
-### `RE::hknpSphereShape`
-
 - [ ] `CreateSphereShape` — `static hknpSphereShape *(const hkVector4f &, float)`
 
 </details>
@@ -6242,8 +5310,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpTriangleShape.h</code></summary>
 
 ## [`RE/H/hknpTriangleShape.h`](../native/lib/commonlibf4/include/RE/H/hknpTriangleShape.h)
-
-### `RE::hknpTriangleShape`
 
 - [ ] `CreateEmptyTriangleShape` — `static hknpTriangleShape *(const float)`
 - [ ] `CreateTriangleShape` — `static hknpTriangleShape *(const hkVector4f &, const hkVector4f &, const hkVector4f &, const float)`
@@ -6256,8 +5322,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/H/hknpViewer.h`](../native/lib/commonlibf4/include/RE/H/hknpViewer.h)
 
-### `RE::hknpViewer`
-
 - [ ] `OnSetViewerSpecificBody` — `virtual void ()`
 
 </details>
@@ -6266,8 +5330,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpViewerColorScheme.h</code></summary>
 
 ## [`RE/H/hknpViewerColorScheme.h`](../native/lib/commonlibf4/include/RE/H/hknpViewerColorScheme.h)
-
-### `RE::hknpViewerColorScheme`
 
 - [ ] `GetBodyColor` — `virtual std::uint32_t (const hknpWorld *, hknpBodyId, hknpViewer *)`
 - [ ] `IsBodyVisible` — `virtual bool (const hknpWorld *, hknpBodyId, hknpViewer *)`
@@ -6278,8 +5340,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/H/hknpWorld.h</code></summary>
 
 ## [`RE/H/hknpWorld.h`](../native/lib/commonlibf4/include/RE/H/hknpWorld.h)
-
-### `RE::hknpWorld`
 
 - [ ] `AddBodies` — `void (hknpBodyId *, std::uint32_t, AdditionMode, hkFlags<AdditionFlagsEnum, std::uint8_t>)`
 - [ ] `CreateBody` — `hknpBodyId &(const hknpBodyCinfo &, AdditionMode, hkFlags<AdditionFlagsEnum, std::uint8_t>)`
@@ -6296,8 +5356,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IAnimationGraphManagerHolder.h</code></summary>
 
 ## [`RE/I/IAnimationGraphManagerHolder.h`](../native/lib/commonlibf4/include/RE/I/IAnimationGraphManagerHolder.h)
-
-### `RE::IAnimationGraphManagerHolder`
 
 - [ ] `ConstructAnimationGraph` — `virtual bool (BSTSmartPointer<BShkbAnimationGraph> &)`
 - [ ] `CreateAnimationChannels` — `virtual bool (BSScrapArray<BSTSmartPointer<BSAnimationGraphChannel>> &)`
@@ -6336,8 +5394,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IDEvent.h`](../native/lib/commonlibf4/include/RE/I/IDEvent.h)
 
-### `RE::IDEvent`
-
 - [ ] `HasIDCode` — `virtual bool () const`
 - [ ] `QDisabled` — `const bool () const noexcept`
 - [ ] `QIDCode` — `const std::uint32_t () const noexcept`
@@ -6351,12 +5407,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IEventCallback.h`](../native/lib/commonlibf4/include/RE/I/IEventCallback.h)
 
-### `RE::REFREventCallbacks::IEventCallback`
-
-- [ ] `GetType` — `virtual const BSFixedString *()`
-- [ ] `Load` — `virtual bool (const BSStorage &)`
-- [ ] `Save` — `virtual bool (BSStorage &)`
-- [ ] `operator()` — `virtual void ()`
+- [ ] `RE::REFREventCallbacks::IEventCallback::GetType` — `virtual const BSFixedString *()`
+- [ ] `RE::REFREventCallbacks::IEventCallback::Load` — `virtual bool (const BSStorage &)`
+- [ ] `RE::REFREventCallbacks::IEventCallback::Save` — `virtual bool (BSStorage &)`
+- [ ] `RE::REFREventCallbacks::IEventCallback::operator()` — `virtual void ()`
 
 </details>
 
@@ -6364,8 +5418,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IFormFactory.h</code></summary>
 
 ## [`RE/I/IFormFactory.h`](../native/lib/commonlibf4/include/RE/I/IFormFactory.h)
-
-### `RE::IFormFactory`
 
 - [ ] `DoCreate` — `virtual TESForm *()`
 - [ ] `GetFormFactories` — `static auto () -> std::span<IFormFactory *, std::to_underlying(ENUM_FORM_ID::kTotal)>`
@@ -6383,8 +5435,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IKeywordFormBase.h`](../native/lib/commonlibf4/include/RE/I/IKeywordFormBase.h)
 
-### `RE::IKeywordFormBase`
-
 - [ ] `CollectAllKeywords` — `virtual void (BSScrapArray<const BGSKeyword *> &, const TBO_InstanceData *) const`
 - [ ] `HasKeyword` — `virtual bool (const BGSKeyword *, const TBO_InstanceData *) const`
 
@@ -6394,8 +5444,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IMemoryHeap.h</code></summary>
 
 ## [`RE/I/IMemoryHeap.h`](../native/lib/commonlibf4/include/RE/I/IMemoryHeap.h)
-
-### `RE::IMemoryHeap`
 
 - [ ] `Allocate` — `virtual void *(std::size_t, std::uint32_t)`
 - [ ] `AllocateAlignImpl` — `virtual void *(std::size_t, std::uint32_t)`
@@ -6416,8 +5464,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IMemoryStore.h`](../native/lib/commonlibf4/include/RE/I/IMemoryStore.h)
 
-### `RE::IMemoryStore`
-
 - [ ] `AllocateAlignImpl` — `virtual void *(std::size_t, std::uint32_t)`
 - [ ] `DeallocateAlignImpl` — `virtual void (void *&)`
 - [ ] `TryAllocateImpl` — `virtual void *(std::size_t, std::uint32_t)`
@@ -6429,8 +5475,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IMemoryStoreBase.h`](../native/lib/commonlibf4/include/RE/I/IMemoryStoreBase.h)
 
-### `RE::IMemoryStoreBase`
-
 - [ ] `ContainsBlockImpl` — `virtual bool (const void *) const`
 - [ ] `GetMemoryStats` — `virtual void (MemoryStats *)`
 - [ ] `Size` — `virtual std::size_t (const void *) const`
@@ -6441,8 +5485,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IMenu.h</code></summary>
 
 ## [`RE/I/IMenu.h`](../native/lib/commonlibf4/include/RE/I/IMenu.h)
-
-### `RE::IMenu`
 
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
 - [ ] `AdvancesUnderPauseMenu` — `bool () const noexcept`
@@ -6482,8 +5524,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IMessageBoxCallback.h`](../native/lib/commonlibf4/include/RE/I/IMessageBoxCallback.h)
 
-### `RE::IMessageBoxCallback`
-
 - [ ] `operator()` — `virtual void (std::uint8_t)`
 
 </details>
@@ -6493,8 +5533,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IMovementPlayerControls.h`](../native/lib/commonlibf4/include/RE/I/IMovementPlayerControls.h)
 
-### `RE::IMovementPlayerControls`
-
 - [ ] `GetControllerOutput` — `virtual void (std::uint32_t, PlayerControlsMovementData &)`
 
 </details>
@@ -6503,8 +5541,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IMovementPlayerControlsFilter.h</code></summary>
 
 ## [`RE/I/IMovementPlayerControlsFilter.h`](../native/lib/commonlibf4/include/RE/I/IMovementPlayerControlsFilter.h)
-
-### `RE::IMovementPlayerControlsFilter`
 
 - [ ] `DampenInput` — `virtual bool (float &, float &) const`
 - [ ] `DampenRotationInput` — `virtual bool () const`
@@ -6522,8 +5558,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IMovementState.h</code></summary>
 
 ## [`RE/I/IMovementState.h`](../native/lib/commonlibf4/include/RE/I/IMovementState.h)
-
-### `RE::IMovementState`
 
 - [ ] `DoCanRotate` — `virtual bool () const`
 - [ ] `DoGetAnimationSpeed` — `virtual float () const`
@@ -6565,8 +5599,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IPathFollowerState.h`](../native/lib/commonlibf4/include/RE/I/IPathFollowerState.h)
 
-### `RE::IPathFollowerState`
-
 - [ ] `LoadGame` — `virtual void (BSPathingStreamRead *, const ICheckEndReachedFunctorMapper *)`
 - [ ] `SaveGame` — `virtual void (BSPathingStreamWrite *, const ICheckEndReachedFunctorMapper *)`
 - [ ] `Update` — `virtual IPathFollowerState::PATH_FOLLOWER_STATE_RESULT (const PathFollowerStateUpdateData *, MovementPlannerAgentReturnDataSmallDelta *, MovementTweenerAgentOutputData *)`
@@ -6578,8 +5610,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IPipboyThrottledValue.h`](../native/lib/commonlibf4/include/RE/I/IPipboyThrottledValue.h)
 
-### `RE::IPipboyThrottledValue`
-
 - [ ] `Update` — `void *()`
 
 </details>
@@ -6589,8 +5619,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IPostAnimationChannelUpdateFunctor.h`](../native/lib/commonlibf4/include/RE/I/IPostAnimationChannelUpdateFunctor.h)
 
-### `RE::IPostAnimationChannelUpdateFunctor`
-
 - [ ] `DoPostAnimationChannelUpdate` — `virtual void ()`
 
 </details>
@@ -6599,8 +5627,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/IRendererResourceManager.h</code></summary>
 
 ## [`RE/I/IRendererResourceManager.h`](../native/lib/commonlibf4/include/RE/I/IRendererResourceManager.h)
-
-### `RE::IRendererResourceManager`
 
 - [ ] `ApplyMaterials` — `virtual void (NiAVObject *)`
 - [ ] `ConvertBSTriShapeToBSDynamicTriShape` — `virtual void (NiNode *, NiDefaultAVObjectPalette *)`
@@ -6661,8 +5687,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/IUIMessageData.h`](../native/lib/commonlibf4/include/RE/I/IUIMessageData.h)
 
-### `RE::IUIMessageData`
-
 - [ ] `QData` — `virtual IUIMessageData *()`
 - [ ] `QData` — `virtual const IUIMessageData *() const`
 
@@ -6672,8 +5696,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceEffect.h</code></summary>
 
 ## [`RE/I/ImageSpaceEffect.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffect.h)
-
-### `RE::ImageSpaceEffect`
 
 - [ ] `BorrowTextures` — `virtual void (ImageSpaceEffectParam *)`
 - [ ] `Dispatch` — `virtual void (ImageSpaceEffectParam *, bool, std::uint32_t, EffectDesc *)`
@@ -6694,8 +5716,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceEffectBokehDepthOfField.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectBokehDepthOfField.h)
 
-### `RE::ImageSpaceEffectBokehDepthOfField`
-
 - [ ] `IsActive` — `virtual bool ()`
 - [ ] `Render` — `virtual void (BSTriShape *, ImageSpaceEffectParam *)`
 - [ ] `Setup` — `virtual void (ImageSpaceManager *, ImageSpaceEffectParam *)`
@@ -6706,8 +5726,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceEffectDepthOfField.h</code></summary>
 
 ## [`RE/I/ImageSpaceEffectDepthOfField.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectDepthOfField.h)
-
-### `RE::ImageSpaceEffectDepthOfField`
 
 - [ ] `BorrowTextures` — `virtual void (ImageSpaceEffectParam *)`
 - [ ] `IsActive` — `virtual bool ()`
@@ -6721,8 +5739,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceEffectFullScreenBlur.h</code></summary>
 
 ## [`RE/I/ImageSpaceEffectFullScreenBlur.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectFullScreenBlur.h)
-
-### `RE::ImageSpaceEffectFullScreenBlur`
 
 - [ ] `BorrowTextures` — `virtual void (ImageSpaceEffectParam *)`
 - [ ] `GetDisable` — `static bool *()`
@@ -6739,8 +5755,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceEffectGetHit.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectGetHit.h)
 
-### `RE::ImageSpaceEffectGetHit`
-
 - [ ] `BorrowTextures` — `virtual void (ImageSpaceEffectParam *)`
 - [ ] `GetDisable` — `static bool *()`
 - [ ] `IsActive` — `virtual bool ()`
@@ -6756,8 +5770,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceEffectHDR.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectHDR.h)
 
-### `RE::ImageSpaceEffectHDR`
-
 - [ ] `GetUsePipboyScreenMask` — `static bool *()`
 - [ ] `Render` — `virtual void (BSTriShape *, ImageSpaceEffectParam *)`
 - [ ] `Setup` — `virtual void (ImageSpaceManager *, ImageSpaceEffectParam *)`
@@ -6771,8 +5783,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceEffectMotionBlur.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectMotionBlur.h)
 
-### `RE::ImageSpaceEffectMotionBlur`
-
 - [ ] `IsActive` — `virtual bool ()`
 - [ ] `Setup` — `virtual void (ImageSpaceManager *, ImageSpaceEffectParam *)`
 - [ ] `UpdateParams` — `virtual bool (ImageSpaceEffectParam *)`
@@ -6783,8 +5793,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceEffectPipboyScreen.h</code></summary>
 
 ## [`RE/I/ImageSpaceEffectPipboyScreen.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectPipboyScreen.h)
-
-### `RE::ImageSpaceEffectPipboyScreen`
 
 - [ ] `GetPowerArmorPipboy` — `static bool *()`
 - [ ] `ReturnTextures` — `virtual void ()`
@@ -6798,8 +5806,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceEffectRadialBlur.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectRadialBlur.h)
 
-### `RE::ImageSpaceEffectRadialBlur`
-
 - [ ] `GetDisable` — `static bool *()`
 - [ ] `IsActive` — `virtual bool ()`
 - [ ] `Setup` — `virtual void (ImageSpaceManager *, ImageSpaceEffectParam *)`
@@ -6811,8 +5817,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceEffectTemporalAA.h</code></summary>
 
 ## [`RE/I/ImageSpaceEffectTemporalAA.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceEffectTemporalAA.h)
-
-### `RE::ImageSpaceEffectTemporalAA`
 
 - [ ] `GetMaskS` — `static std::uint32_t *()`
 - [ ] `IsActive` — `virtual bool ()`
@@ -6827,8 +5831,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceManager.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceManager.h)
 
-### `RE::ImageSpaceManager`
-
 - [ ] `GetSingleton` — `static ImageSpaceManager *()`
 
 </details>
@@ -6837,8 +5839,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceModifierInstance.h</code></summary>
 
 ## [`RE/I/ImageSpaceModifierInstance.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceModifierInstance.h)
-
-### `RE::ImageSpaceModifierInstance`
 
 - [ ] `Apply` — `virtual void ()`
 - [ ] `IsExpired` — `virtual bool ()`
@@ -6853,8 +5853,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceModifierInstanceDOF.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceModifierInstanceDOF.h)
 
-### `RE::ImageSpaceModifierInstanceDOF`
-
 - [ ] `Apply` — `virtual void ()`
 - [ ] `PrintInfo` — `virtual void (char *)`
 - [ ] `Trigger` — `static ImageSpaceModifierInstanceDOF *(float, float, float, float, DepthOfFieldMode, float, float)`
@@ -6865,8 +5863,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ImageSpaceModifierInstanceForm.h</code></summary>
 
 ## [`RE/I/ImageSpaceModifierInstanceForm.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceModifierInstanceForm.h)
-
-### `RE::ImageSpaceModifierInstanceForm`
 
 - [ ] `Apply` — `virtual void ()`
 - [ ] `IsExpired` — `virtual bool ()`
@@ -6884,8 +5880,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceModifierInstanceRB.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceModifierInstanceRB.h)
 
-### `RE::ImageSpaceModifierInstanceRB`
-
 - [ ] `Apply` — `virtual void ()`
 - [ ] `PrintInfo` — `virtual void (char *)`
 
@@ -6896,8 +5890,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/ImageSpaceModifierInstanceTemp.h`](../native/lib/commonlibf4/include/RE/I/ImageSpaceModifierInstanceTemp.h)
 
-### `RE::ImageSpaceModifierInstanceTemp`
-
 - [ ] `IsExpired` — `virtual bool ()`
 - [ ] `PrintInfo` — `virtual void (char *)`
 
@@ -6907,8 +5899,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/InputEvent.h</code></summary>
 
 ## [`RE/I/InputEvent.h`](../native/lib/commonlibf4/include/RE/I/InputEvent.h)
-
-### `RE::InputEvent`
 
 - [ ] `As` — `template: T *()`
 - [ ] `As` — `template: T *() noexcept`
@@ -6924,48 +5914,46 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/Interface3D.h`](../native/lib/commonlibf4/include/RE/I/Interface3D.h)
 
-### `RE::Interface3D::Renderer`
-
-- [ ] `Create` — `static Renderer *(const BSFixedString &, UI_DEPTH_PRIORITY, float, bool)`
-- [ ] `Disable` — `void ()`
-- [ ] `DisableAll` — `static void (bool)`
-- [ ] `Enable` — `void (bool)`
-- [ ] `GetByName` — `static Renderer *(const BSFixedString &)`
-- [ ] `MainScreen_AddPointLight` — `void (NiPoint3, NiColor, float, float)`
-- [ ] `MainScreen_AddSpotLight` — `void (NiPoint3, NiPoint3, NiAVObject *, float, NiColor, float, float, bool)`
-- [ ] `MainScreen_ClearLights` — `void ()`
-- [ ] `MainScreen_EnableAO` — `void (bool)`
-- [ ] `MainScreen_EnableScreenAttached3DMasking` — `void (const char *, const char *)`
-- [ ] `MainScreen_RegisterGeometryRequiringFullViewport` — `void (NiAVObject *)`
-- [ ] `MainScreen_SetBackgroundMode` — `void (BackgroundMode)`
-- [ ] `MainScreen_SetClearDepthStencil` — `void (bool)`
-- [ ] `MainScreen_SetHideScreenWhenDisabled` — `void (bool)`
-- [ ] `MainScreen_SetMenuBlendMode` — `void (OffscreenMenuBlendMode)`
-- [ ] `MainScreen_SetMenuIntensity` — `void (float, float)`
-- [ ] `MainScreen_SetOpacityAlpha` — `void (float)`
-- [ ] `MainScreen_SetPostAA` — `void (bool)`
-- [ ] `MainScreen_SetScreenAttached3D` — `void (NiAVObject *)`
-- [ ] `MainScreen_SetUseDeferredRenderer` — `void (bool)`
-- [ ] `MainScreen_SetWorldAttached3D` — `void (NiAVObject *)`
-- [ ] `MainScreen_SetWorldAttachedMenuIntensity` — `void (float, float)`
-- [ ] `Offscreen_AddLight` — `void (NiPoint3, NiColor, NiColor, float)`
-- [ ] `Offscreen_Clear3D` — `void ()`
-- [ ] `Offscreen_ClearLights` — `void ()`
-- [ ] `Offscreen_Enable3D` — `void (bool)`
-- [ ] `Offscreen_GetRenderTargetHeight` — `std::uint32_t ()`
-- [ ] `Offscreen_GetRenderTargetWidth` — `std::uint32_t ()`
-- [ ] `Offscreen_Set3D` — `void (NiAVObject *)`
-- [ ] `Offscreen_SetBackgroundColor` — `void (const NiColorA &)`
-- [ ] `Offscreen_SetClearDepthStencil` — `void (bool)`
-- [ ] `Offscreen_SetClearRenderTarget` — `void (bool)`
-- [ ] `Offscreen_SetDebugMode` — `void (bool, bool, std::uint32_t)`
-- [ ] `Offscreen_SetDirectionalLight` — `void (float, float, NiColor, float)`
-- [ ] `Offscreen_SetDisplayMode` — `void (ScreenMode, const char *, const char *)`
-- [ ] `Offscreen_SetPostEffect` — `void (PostEffect)`
-- [ ] `Offscreen_SetRenderTargetSize` — `void (OffscreenMenuSize)`
-- [ ] `Offscreen_SetUseLongRangeCamera` — `void (bool)`
-- [ ] `Release` — `void ()`
-- [ ] `SetViewport` — `void (Scaleform::GFx::Movie &, const NiRect<float> &)`
+- [ ] `RE::Interface3D::Renderer::Create` — `static Renderer *(const BSFixedString &, UI_DEPTH_PRIORITY, float, bool)`
+- [ ] `RE::Interface3D::Renderer::Disable` — `void ()`
+- [ ] `RE::Interface3D::Renderer::DisableAll` — `static void (bool)`
+- [ ] `RE::Interface3D::Renderer::Enable` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::GetByName` — `static Renderer *(const BSFixedString &)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_AddPointLight` — `void (NiPoint3, NiColor, float, float)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_AddSpotLight` — `void (NiPoint3, NiPoint3, NiAVObject *, float, NiColor, float, float, bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_ClearLights` — `void ()`
+- [ ] `RE::Interface3D::Renderer::MainScreen_EnableAO` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_EnableScreenAttached3DMasking` — `void (const char *, const char *)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_RegisterGeometryRequiringFullViewport` — `void (NiAVObject *)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetBackgroundMode` — `void (BackgroundMode)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetClearDepthStencil` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetHideScreenWhenDisabled` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetMenuBlendMode` — `void (OffscreenMenuBlendMode)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetMenuIntensity` — `void (float, float)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetOpacityAlpha` — `void (float)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetPostAA` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetScreenAttached3D` — `void (NiAVObject *)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetUseDeferredRenderer` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetWorldAttached3D` — `void (NiAVObject *)`
+- [ ] `RE::Interface3D::Renderer::MainScreen_SetWorldAttachedMenuIntensity` — `void (float, float)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_AddLight` — `void (NiPoint3, NiColor, NiColor, float)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_Clear3D` — `void ()`
+- [ ] `RE::Interface3D::Renderer::Offscreen_ClearLights` — `void ()`
+- [ ] `RE::Interface3D::Renderer::Offscreen_Enable3D` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_GetRenderTargetHeight` — `std::uint32_t ()`
+- [ ] `RE::Interface3D::Renderer::Offscreen_GetRenderTargetWidth` — `std::uint32_t ()`
+- [ ] `RE::Interface3D::Renderer::Offscreen_Set3D` — `void (NiAVObject *)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetBackgroundColor` — `void (const NiColorA &)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetClearDepthStencil` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetClearRenderTarget` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetDebugMode` — `void (bool, bool, std::uint32_t)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetDirectionalLight` — `void (float, float, NiColor, float)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetDisplayMode` — `void (ScreenMode, const char *, const char *)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetPostEffect` — `void (PostEffect)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetRenderTargetSize` — `void (OffscreenMenuSize)`
+- [ ] `RE::Interface3D::Renderer::Offscreen_SetUseLongRangeCamera` — `void (bool)`
+- [ ] `RE::Interface3D::Renderer::Release` — `void ()`
+- [ ] `RE::Interface3D::Renderer::SetViewport` — `void (Scaleform::GFx::Movie &, const NiRect<float> &)`
 
 </details>
 
@@ -6973,8 +5961,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/Inventory3DManager.h</code></summary>
 
 ## [`RE/I/Inventory3DManager.h`](../native/lib/commonlibf4/include/RE/I/Inventory3DManager.h)
-
-### `RE::Inventory3DManager`
 
 - [ ] `Begin3D` — `void ()`
 - [ ] `ClearModel` — `void ()`
@@ -6991,9 +5977,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/InventoryInterface.h`](../native/lib/commonlibf4/include/RE/I/InventoryInterface.h)
 
-### `RE::BSCRC32<InventoryInterface::Handle>`
-
-- [ ] `operator()` — `std::uint32_t (InventoryInterface::Handle) const noexcept`
+- [ ] `RE::BSCRC32<InventoryInterface::Handle>::operator()` — `std::uint32_t (InventoryInterface::Handle) const noexcept`
 
 </details>
 
@@ -7001,8 +5985,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/InventoryItemDisplayData.h</code></summary>
 
 ## [`RE/I/InventoryItemDisplayData.h`](../native/lib/commonlibf4/include/RE/I/InventoryItemDisplayData.h)
-
-### `RE::InventoryItemDisplayData`
 
 - [ ] `PopulateFlashObject` — `void (Scaleform::GFx::Value &)`
 
@@ -7013,15 +5995,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/I/InventoryUserUIUtils.h`](../native/lib/commonlibf4/include/RE/I/InventoryUserUIUtils.h)
 
-### `RE::InventoryUserUIUtils`
-
 - [ ] `AddItemCardInfoEntry` — `void (Scaleform::GFx::Value &, Scaleform::GFx::Value &, const char *, Scaleform::GFx::Value)`
 - [ ] `AddItemCardInfoEntry` — `void (Scaleform::GFx::Value &, Scaleform::GFx::Value &, const char *, Scaleform::GFx::Value, float, float, float)`
 - [ ] `AddItemCardInfoEntry` — `void (Scaleform::GFx::Value &, const char *, Scaleform::GFx::Value)`
-
-### `RE::InventoryUserUIUtils::detail`
-
-- [ ] `AddItemCardInfoEntry` — `void (Scaleform::GFx::Value &, Scaleform::GFx::Value &, const BSFixedStringCS &, Scaleform::GFx::Value &, float, float, float)`
+- [ ] `RE::InventoryUserUIUtils::detail::AddItemCardInfoEntry` — `void (Scaleform::GFx::Value &, Scaleform::GFx::Value &, const BSFixedStringCS &, Scaleform::GFx::Value &, float, float, float)`
 
 </details>
 
@@ -7029,8 +6006,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/I/ItemCrafted.h</code></summary>
 
 ## [`RE/I/ItemCrafted.h`](../native/lib/commonlibf4/include/RE/I/ItemCrafted.h)
-
-### `RE::ItemCrafted`
 
 - [ ] `NotifyOfItemCrafted` — `void (const TESFurniture *, const BGSConstructibleObject *)`
 - [x] `RegisterSink` — `void (BSTEventSink<Event> *)`
@@ -7043,8 +6018,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/L/LevelIncrease.h`](../native/lib/commonlibf4/include/RE/L/LevelIncrease.h)
 
-### `RE::LevelIncrease`
-
 - [ ] `GetEventSource` — `BSTEventSource<LevelIncrease::Event> *()`
 
 </details>
@@ -7053,8 +6026,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/L/LoadingMenu.h</code></summary>
 
 ## [`RE/L/LoadingMenu.h`](../native/lib/commonlibf4/include/RE/L/LoadingMenu.h)
-
-### `RE::LoadingMenu`
 
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
 - [ ] `Call` — `virtual void (const Params &)`
@@ -7074,8 +6045,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/L/LockpickingMenu.h`](../native/lib/commonlibf4/include/RE/L/LockpickingMenu.h)
 
-### `RE::LockpickingMenu`
-
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
 - [ ] `DamageLockpick` — `static void ()`
 - [ ] `OnButtonEvent` — `virtual void (const ButtonEvent *)`
@@ -7093,8 +6062,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/L/LocksPicked.h`](../native/lib/commonlibf4/include/RE/L/LocksPicked.h)
 
-### `RE::LocksPicked`
-
 - [ ] `GetEventSource` — `static BSTEventSource<LocksPicked::Event> *()`
 
 </details>
@@ -7103,8 +6070,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/M/MagicItem.h</code></summary>
 
 ## [`RE/M/MagicItem.h`](../native/lib/commonlibf4/include/RE/M/MagicItem.h)
-
-### `RE::MagicItem`
 
 - [ ] `AdjustCost` — `virtual void (float &, Actor *) const`
 - [ ] `CopyMagicItemData` — `virtual void (MagicItem *)`
@@ -7143,8 +6108,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/MagicTarget.h`](../native/lib/commonlibf4/include/RE/M/MagicTarget.h)
 
-### `RE::MagicTarget`
-
 - [ ] `AddTarget` — `virtual bool (AddTargetData &)`
 - [ ] `CanAddActiveEffect` — `virtual bool () const`
 - [ ] `CheckAbsorb` — `virtual bool (Actor *, MagicItem *, const EffectItem *)`
@@ -7167,8 +6130,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/Main.h`](../native/lib/commonlibf4/include/RE/M/Main.h)
 
-### `RE::Main`
-
 - [ ] `GetLandLODRoot` — `static NiNode *()`
 - [ ] `GetObjectLODRoot` — `static NiNode *()`
 - [ ] `GetSingleton` — `static Main *()`
@@ -7186,997 +6147,851 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/MemoryManager.h`](../native/lib/commonlibf4/include/RE/M/MemoryManager.h)
 
-### `RE`
-
-- [ ] `aligned_alloc` — `template: T *()`
-- [ ] `aligned_alloc` — `void *(std::size_t, std::size_t)`
-- [ ] `aligned_free` — `void (void *)`
-- [ ] `aligned_realloc` — `void *(void *, std::size_t, std::size_t)`
-- [ ] `calloc` — `template: T *(std::size_t)`
-- [ ] `calloc` — `void *(std::size_t, std::size_t)`
-- [ ] `free` — `void (void *)`
-- [ ] `malloc` — `template: T *()`
-- [ ] `malloc` — `void *(std::size_t)`
-- [ ] `realloc` — `void *(void *, std::size_t)`
-
-### `RE::BGSInventoryList`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BGSTextureSet`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSExtraData`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSFlattenedBoneTree`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSInputEventUser`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSResource::Location`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSResource::StreamBase`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSScript::ArrayWrapper<BSScript::Variable>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSScript::ArrayWrapper<T>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSScript::IFunction`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSScript::Variable`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSSimpleList<T>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSTArray<T, Allocator>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSTObjectArena<T, Allocator, N>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSTObjectArena<T, Allocator, N>::Page`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BSTTuple<T1, T2>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BaseBotConfirmCallback`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::BaseFormComponent`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ContainerItemExtra`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ContainerItemExtra::Conditional`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ContainerObject`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ExamineConfirmMenu::ICallback`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ExamineConfirmMenu::InitData`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ExamineConfirmMenu::InitDataRepairFailure`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ExamineConfirmMenu::InitDataScrap`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ExtraDataList`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::GameScript::DelayFunctor`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::MemoryManager`
-
+- [ ] `RE::aligned_alloc` — `template: T *()`
+- [ ] `RE::aligned_alloc` — `void *(std::size_t, std::size_t)`
+- [ ] `RE::aligned_free` — `void (void *)`
+- [ ] `RE::aligned_realloc` — `void *(void *, std::size_t, std::size_t)`
+- [ ] `RE::calloc` — `template: T *(std::size_t)`
+- [ ] `RE::calloc` — `void *(std::size_t, std::size_t)`
+- [ ] `RE::free` — `void (void *)`
+- [ ] `RE::malloc` — `template: T *()`
+- [ ] `RE::malloc` — `void *(std::size_t)`
+- [ ] `RE::realloc` — `void *(void *, std::size_t)`
+- [ ] `RE::BGSInventoryList::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BGSInventoryList::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BGSInventoryList::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BGSInventoryList::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BGSInventoryList::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BGSInventoryList::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BGSInventoryList::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BGSTextureSet::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BGSTextureSet::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BGSTextureSet::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BGSTextureSet::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BGSTextureSet::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BGSTextureSet::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSExtraData::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSExtraData::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSExtraData::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSExtraData::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSExtraData::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSExtraData::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSExtraData::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSExtraData::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSExtraData::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSExtraData::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSExtraData::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSExtraData::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSExtraData::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSFlattenedBoneTree::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSFlattenedBoneTree::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSFlattenedBoneTree::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSFlattenedBoneTree::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSFlattenedBoneTree::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSInputEventUser::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSInputEventUser::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSInputEventUser::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSInputEventUser::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSInputEventUser::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSInputEventUser::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSResource::Location::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSResource::Location::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::Location::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSResource::Location::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSResource::Location::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSResource::Location::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSResource::Location::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSResource::Location::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSResource::StreamBase::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSResource::StreamBase::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSResource::StreamBase::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSResource::StreamBase::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSResource::StreamBase::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<BSScript::Variable>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::ArrayWrapper<T>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::IFunction::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::IFunction::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::IFunction::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::IFunction::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::IFunction::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::IFunction::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSScript::Variable::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::Variable::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::Variable::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSScript::Variable::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSScript::Variable::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSScript::Variable::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSSimpleList<T>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSSimpleList<T>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSSimpleList<T>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSSimpleList<T>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSSimpleList<T>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSTArray<T, Allocator>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTArray<T, Allocator>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSTArray<T, Allocator>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTArray<T, Allocator>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTArray<T, Allocator>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTObjectArena<T, Allocator, N>::Page::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BSTTuple<T1, T2>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTTuple<T1, T2>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BSTTuple<T1, T2>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BSTTuple<T1, T2>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BSTTuple<T1, T2>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BaseBotConfirmCallback::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BaseBotConfirmCallback::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BaseBotConfirmCallback::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BaseBotConfirmCallback::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BaseBotConfirmCallback::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::BaseFormComponent::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator new` — `static void *(std::size_t)`
+- [ ] `RE::BaseFormComponent::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BaseFormComponent::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::BaseFormComponent::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::BaseFormComponent::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::BaseFormComponent::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ContainerItemExtra::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerItemExtra::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ContainerItemExtra::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerItemExtra::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerItemExtra::Conditional::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerObject::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ContainerObject::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerObject::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ContainerObject::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ContainerObject::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ContainerObject::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ContainerObject::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerObject::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerObject::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ContainerObject::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ContainerObject::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ContainerObject::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ContainerObject::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::ICallback::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitData::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataRepairFailure::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExamineConfirmMenu::InitDataScrap::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ExtraDataList::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ExtraDataList::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ExtraDataList::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ExtraDataList::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExtraDataList::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ExtraDataList::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ExtraDataList::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ExtraDataList::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator new` — `static void *(std::size_t)`
+- [ ] `RE::GameScript::DelayFunctor::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::GameScript::DelayFunctor::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::GameScript::DelayFunctor::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::GameScript::DelayFunctor::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::GameScript::DelayFunctor::operator new[]` — `static void *(std::size_t, void *) noexcept`
 - [ ] `Allocate` — `void *(std::size_t, std::uint32_t, bool)`
 - [ ] `Deallocate` — `void (void *, bool)`
 - [ ] `GetSingleton` — `static MemoryManager &()`
 - [ ] `GetThreadScrapHeap` — `ScrapHeap *()`
 - [ ] `Reallocate` — `void *(void *, std::size_t, std::uint32_t, bool)`
 - [ ] `RegisterMemoryManager` — `void ()`
-
-### `RE::MemoryManager::AutoScrapBuffer`
-
-- [ ] `GetPtr` — `void *() const noexcept`
-
-### `RE::ModConfirmCallback`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiAVObject`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiAlphaProperty`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiNode`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiObject`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiObjectNET`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiRefObject`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::NiTMapItem<Key, T>`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::PerkRankData`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::PipboyValue`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::RepairFailureCallback`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::ScrapItemCallback`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::Setting`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::TESObjectREFR`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::TESSpellList::SpellData`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::UIMessage`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::Workshop::WorkshopMenuNode`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::bhkPhysicsSystem`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
-
-### `RE::bhkPickData`
-
-- [ ] `operator delete` — `static void (void *) noexcept`
-- [ ] `operator delete` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete` — `static void (void *, void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
-- [ ] `operator delete[]` — `static void (void *, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new` — `static void *(std::size_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t)`
-- [ ] `operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
-- [ ] `operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::MemoryManager::AutoScrapBuffer::GetPtr` — `void *() const noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ModConfirmCallback::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ModConfirmCallback::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ModConfirmCallback::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ModConfirmCallback::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ModConfirmCallback::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ModConfirmCallback::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiAVObject::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiAVObject::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiAVObject::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiAVObject::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiAVObject::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiAVObject::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiAVObject::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiAVObject::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiAVObject::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiAVObject::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiAVObject::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiAVObject::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiAVObject::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiAlphaProperty::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiAlphaProperty::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiAlphaProperty::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiAlphaProperty::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiAlphaProperty::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiAlphaProperty::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiNode::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiNode::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiNode::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiNode::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiNode::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiNode::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiNode::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiNode::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiNode::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiNode::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiNode::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiNode::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiNode::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiNode::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiNode::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiNode::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiNode::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiNode::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiObject::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiObject::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiObject::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiObject::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiObject::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiObject::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiObject::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiObject::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiObject::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiObject::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiObject::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiObject::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiObject::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiObject::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiObject::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiObject::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiObject::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiObject::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiObjectNET::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiObjectNET::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiObjectNET::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiObjectNET::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiObjectNET::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiObjectNET::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiObjectNET::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiObjectNET::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiRefObject::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiRefObject::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiRefObject::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiRefObject::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiRefObject::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiRefObject::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiRefObject::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiRefObject::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiRefObject::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiRefObject::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiRefObject::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiRefObject::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiRefObject::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator new` — `static void *(std::size_t)`
+- [ ] `RE::NiTMapItem<Key, T>::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiTMapItem<Key, T>::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::NiTMapItem<Key, T>::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::NiTMapItem<Key, T>::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::NiTMapItem<Key, T>::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::PerkRankData::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::PerkRankData::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::PerkRankData::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::PerkRankData::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::PerkRankData::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::PerkRankData::operator new` — `static void *(std::size_t)`
+- [ ] `RE::PerkRankData::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::PerkRankData::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::PerkRankData::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::PerkRankData::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::PerkRankData::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::PerkRankData::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::PerkRankData::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::PipboyValue::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::PipboyValue::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::PipboyValue::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::PipboyValue::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::PipboyValue::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::PipboyValue::operator new` — `static void *(std::size_t)`
+- [ ] `RE::PipboyValue::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::PipboyValue::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::PipboyValue::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::PipboyValue::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::PipboyValue::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::PipboyValue::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::PipboyValue::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::RepairFailureCallback::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator new` — `static void *(std::size_t)`
+- [ ] `RE::RepairFailureCallback::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::RepairFailureCallback::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::RepairFailureCallback::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::RepairFailureCallback::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::RepairFailureCallback::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::ScrapItemCallback::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator new` — `static void *(std::size_t)`
+- [ ] `RE::ScrapItemCallback::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ScrapItemCallback::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::ScrapItemCallback::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::ScrapItemCallback::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::ScrapItemCallback::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::Setting::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::Setting::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::Setting::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::Setting::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::Setting::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::Setting::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::Setting::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::Setting::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::Setting::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::Setting::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::Setting::operator new` — `static void *(std::size_t)`
+- [ ] `RE::Setting::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::Setting::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::Setting::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::Setting::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::Setting::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::Setting::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::Setting::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::TESObjectREFR::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator new` — `static void *(std::size_t)`
+- [ ] `RE::TESObjectREFR::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::TESObjectREFR::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::TESObjectREFR::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::TESObjectREFR::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::TESObjectREFR::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator new` — `static void *(std::size_t)`
+- [ ] `RE::TESSpellList::SpellData::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::TESSpellList::SpellData::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::TESSpellList::SpellData::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::TESSpellList::SpellData::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::TESSpellList::SpellData::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::UIMessage::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::UIMessage::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::UIMessage::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::UIMessage::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::UIMessage::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::UIMessage::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::UIMessage::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::UIMessage::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::UIMessage::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::UIMessage::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::UIMessage::operator new` — `static void *(std::size_t)`
+- [ ] `RE::UIMessage::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::UIMessage::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::UIMessage::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::UIMessage::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::UIMessage::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::UIMessage::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::UIMessage::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new` — `static void *(std::size_t)`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::Workshop::WorkshopMenuNode::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator new` — `static void *(std::size_t)`
+- [ ] `RE::bhkPhysicsSystem::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::bhkPhysicsSystem::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::bhkPhysicsSystem::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::bhkPhysicsSystem::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::bhkPhysicsSystem::operator new[]` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::bhkPickData::operator delete` — `static void (void *) noexcept`
+- [ ] `RE::bhkPickData::operator delete` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete` — `static void (void *, void *) noexcept`
+- [ ] `RE::bhkPickData::operator delete[]` — `static void (void *) noexcept`
+- [ ] `RE::bhkPickData::operator delete[]` — `static void (void *, std::align_val_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete[]` — `static void (void *, std::size_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete[]` — `static void (void *, std::size_t, std::align_val_t) noexcept`
+- [ ] `RE::bhkPickData::operator delete[]` — `static void (void *, void *) noexcept`
+- [ ] `RE::bhkPickData::operator new` — `static void *(std::size_t)`
+- [ ] `RE::bhkPickData::operator new` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::bhkPickData::operator new` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::bhkPickData::operator new` — `static void *(std::size_t, void *) noexcept`
+- [ ] `RE::bhkPickData::operator new[]` — `static void *(std::size_t)`
+- [ ] `RE::bhkPickData::operator new[]` — `static void *(std::size_t, std::align_val_t)`
+- [ ] `RE::bhkPickData::operator new[]` — `static void *(std::size_t, std::align_val_t, void *) noexcept`
+- [ ] `RE::bhkPickData::operator new[]` — `static void *(std::size_t, void *) noexcept`
 
 </details>
 
@@ -8184,8 +6999,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/M/MenuControls.h</code></summary>
 
 ## [`RE/M/MenuControls.h`](../native/lib/commonlibf4/include/RE/M/MenuControls.h)
-
-### `RE::MenuControls`
 
 - [ ] `ForcePauseGame` — `void () const`
 - [ ] `ForceResumeGame` — `void () const`
@@ -8200,8 +7013,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/M/MenuCursor.h</code></summary>
 
 ## [`RE/M/MenuCursor.h`](../native/lib/commonlibf4/include/RE/M/MenuCursor.h)
-
-### `RE::MenuCursor`
 
 - [ ] `CenterCursor` — `void ()`
 - [ ] `ClearConstraints` — `void () noexcept`
@@ -8219,8 +7030,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/MenuTopicManager.h`](../native/lib/commonlibf4/include/RE/M/MenuTopicManager.h)
 
-### `RE::MenuTopicManager`
-
 - [ ] `GetSingleton` — `static MenuTopicManager *()`
 - [ ] `IsCurrentSpeaker` — `bool (const ObjectRefHandle &) const`
 
@@ -8230,8 +7039,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/M/MessageBoxMenu.h</code></summary>
 
 ## [`RE/M/MessageBoxMenu.h`](../native/lib/commonlibf4/include/RE/M/MessageBoxMenu.h)
-
-### `RE::MessageBoxMenu`
 
 - [ ] `Call` — `virtual void (const Params &)`
 - [ ] `MapCodeObjectFunctions` — `virtual void ()`
@@ -8245,8 +7052,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/MessageMenuManager.h`](../native/lib/commonlibf4/include/RE/M/MessageMenuManager.h)
 
-### `RE::MessageMenuManager`
-
 - [ ] `Create` — `void (const char *, const char *, IMessageBoxCallback *, WARNING_TYPES, const char *, const char *, const char *, const char *, bool)`
 - [ ] `GetSingleton` — `static MessageMenuManager *()`
 
@@ -8257,8 +7062,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/MissileProjectile.h`](../native/lib/commonlibf4/include/RE/M/MissileProjectile.h)
 
-### `RE::MissileProjectile`
-
 - [ ] `ShouldReorient` — `virtual bool () const`
 
 </details>
@@ -8268,8 +7071,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/M/ModConfirmCallback.h`](../native/lib/commonlibf4/include/RE/M/ModConfirmCallback.h)
 
-### `RE::ModConfirmCallback`
-
 - [ ] `OnAccept` — `virtual void ()`
 
 </details>
@@ -8278,8 +7079,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/M/MonitorAPO.h</code></summary>
 
 ## [`RE/M/MonitorAPO.h`](../native/lib/commonlibf4/include/RE/M/MonitorAPO.h)
-
-### `RE::MonitorAPO`
 
 - [ ] `LockForProcess` — `virtual REX::W32::HRESULT (std::uint32_t, const REX::W32::XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS *, std::uint32_t, const REX::W32::XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS *) noexcept`
 - [ ] `Process` — `virtual void (std::uint32_t, const REX::W32::XAPO_PROCESS_BUFFER_PARAMETERS *, uint32_t, REX::W32::XAPO_PROCESS_BUFFER_PARAMETERS *, REX::W32::BOOL) noexcept`
@@ -8292,8 +7091,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NEW_REFR_DATA.h`](../native/lib/commonlibf4/include/RE/N/NEW_REFR_DATA.h)
 
-### `RE::NEW_REFR_DATA`
-
 - [ ] `HandlePre3D` — `virtual void (TESObjectREFR *)`
 
 </details>
@@ -8302,8 +7099,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NavMesh.h</code></summary>
 
 ## [`RE/N/NavMesh.h`](../native/lib/commonlibf4/include/RE/N/NavMesh.h)
-
-### `RE::NavMesh`
 
 - [ ] `ProcessBeforeSave` — `virtual bool ()`
 - [ ] `Save` — `virtual void ()`
@@ -8316,8 +7111,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiAVObject.h</code></summary>
 
 ## [`RE/N/NiAVObject.h`](../native/lib/commonlibf4/include/RE/N/NiAVObject.h)
-
-### `RE::NiAVObject`
 
 - [ ] `AttachProperty` — `virtual void (NiAlphaProperty *)`
 - [ ] `CullGeometry` — `void (bool)`
@@ -8368,8 +7161,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiAccumulator.h`](../native/lib/commonlibf4/include/RE/N/NiAccumulator.h)
 
-### `RE::NiAccumulator`
-
 - [ ] `FinishAccumulating` — `virtual void ()`
 - [ ] `RegisterObject` — `virtual void (BSGeometry *)`
 - [ ] `RegisterObjectArray` — `virtual void (NiVisibleArray *)`
@@ -8383,8 +7174,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiAlphaProperty.h</code></summary>
 
 ## [`RE/N/NiAlphaProperty.h`](../native/lib/commonlibf4/include/RE/N/NiAlphaProperty.h)
-
-### `RE::NiAlphaProperty`
 
 - [ ] `SetAlphaBlending` — `void (bool)`
 - [ ] `SetAlphaTesting` — `void (bool)`
@@ -8400,8 +7189,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiBinaryExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiBinaryExtraData.h)
 
-### `RE::NiBinaryExtraData`
-
 - [ ] `GetValue` — `void (void **, std::uint32_t *) const`
 - [ ] `SetValue` — `void (void *, const std::uint32_t)`
 
@@ -8411,8 +7198,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiBinaryStream.h</code></summary>
 
 ## [`RE/N/NiBinaryStream.h`](../native/lib/commonlibf4/include/RE/N/NiBinaryStream.h)
-
-### `RE::NiBinaryStream`
 
 - [ ] `DoRead` — `virtual std::size_t (void *, std::size_t)`
 - [ ] `DoWrite` — `virtual std::size_t (const void *, std::size_t)`
@@ -8426,11 +7211,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `put` — `template: bool (CharT)`
 - [ ] `read` — `template: bool (CharT *, std::size_t)`
 - [ ] `write` — `template: bool (const CharT *, std::size_t)`
-
-### `std`
-
-- [ ] `getline` — `template: bool (RE::NiBinaryStream &, std::basic_string<CharT, Traits, Allocator> &)`
-- [ ] `getline` — `template: bool (RE::NiBinaryStream &, std::basic_string<CharT, Traits, Allocator> &, CharT)`
+- [ ] `std::getline` — `template: bool (RE::NiBinaryStream &, std::basic_string<CharT, Traits, Allocator> &)`
+- [ ] `std::getline` — `template: bool (RE::NiBinaryStream &, std::basic_string<CharT, Traits, Allocator> &, CharT)`
 
 </details>
 
@@ -8438,8 +7220,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiBooleanExtraData.h</code></summary>
 
 ## [`RE/N/NiBooleanExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiBooleanExtraData.h)
-
-### `RE::NiBooleanExtraData`
 
 - [ ] `GetValue` — `bool () const`
 - [ ] `SetValue` — `void (const bool)`
@@ -8450,8 +7230,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiCamera.h</code></summary>
 
 ## [`RE/N/NiCamera.h`](../native/lib/commonlibf4/include/RE/N/NiCamera.h)
-
-### `RE::NiCamera`
 
 - [ ] `BoundInFrustum` — `static bool (const NiBound &, NiCamera *)`
 - [ ] `CreateClone` — `virtual NiObject *(NiCloningProcess &)`
@@ -8476,8 +7254,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiCollisionObject.h`](../native/lib/commonlibf4/include/RE/N/NiCollisionObject.h)
 
-### `RE::NiCollisionObject`
-
 - [ ] `Convert` — `virtual void (std::uint32_t, void *)`
 - [ ] `GetSceneGraphObject` — `NiAVObject *() const`
 - [ ] `Initialize` — `virtual void (void *)`
@@ -8491,8 +7267,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiColorExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiColorExtraData.h)
 
-### `RE::NiColorExtraData`
-
 - [ ] `GetValue` — `const NiColorA &() const`
 - [ ] `SetValue` — `void (const NiColor &)`
 - [ ] `SetValue` — `void (const NiColorA &)`
@@ -8503,8 +7277,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiControllerManager.h</code></summary>
 
 ## [`RE/N/NiControllerManager.h`](../native/lib/commonlibf4/include/RE/N/NiControllerManager.h)
-
-### `RE::NiControllerManager`
 
 - [ ] `GetNiControllerManager` — `static NiControllerManager *(const NiObjectNET *)`
 - [ ] `GetSequenceAt` — `NiControllerSequence *(std::uint16_t)`
@@ -8518,8 +7290,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiControllerSequence.h`](../native/lib/commonlibf4/include/RE/N/NiControllerSequence.h)
 
-### `RE::NiControllerSequence`
-
 - [ ] `Activate` — `bool (std::uint8_t, bool, float, float, NiControllerSequence *, bool)`
 
 </details>
@@ -8528,8 +7298,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiCullingProcess.h</code></summary>
 
 ## [`RE/N/NiCullingProcess.h`](../native/lib/commonlibf4/include/RE/N/NiCullingProcess.h)
-
-### `RE::NiCullingProcess`
 
 - [ ] `AppendVirtual` — `virtual void (BSGeometry *)`
 - [ ] `GetRTTI` — `virtual const NiRTTI *() const`
@@ -8567,8 +7335,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiExtraData.h)
 
-### `RE::NiExtraData`
-
 - [ ] `GetName` — `const BSFixedString &() const`
 - [ ] `IsCloneable` — `virtual bool () const`
 - [ ] `IsStreamable` — `virtual bool () const`
@@ -8582,8 +7348,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiExtraDataContainer.h</code></summary>
 
 ## [`RE/N/NiExtraDataContainer.h`](../native/lib/commonlibf4/include/RE/N/NiExtraDataContainer.h)
-
-### `RE::NiExtraDataContainer`
 
 - [ ] `Add` — `void (NiExtraData *)`
 - [ ] `FindExtra` — `NiExtraData *(const BSFixedString &) const`
@@ -8599,8 +7363,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiFloatExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiFloatExtraData.h)
 
-### `RE::NiFloatExtraData`
-
 - [ ] `GetValue` — `float () const`
 - [ ] `SetValue` — `void (const float)`
 
@@ -8611,8 +7373,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiIntegerExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiIntegerExtraData.h)
 
-### `RE::NiIntegerExtraData`
-
 - [ ] `GetValue` — `std::int32_t () const`
 - [ ] `SetValue` — `void (const std::int32_t)`
 
@@ -8622,8 +7382,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiMatrix3.h</code></summary>
 
 ## [`RE/N/NiMatrix3.h`](../native/lib/commonlibf4/include/RE/N/NiMatrix3.h)
-
-### `RE::NiMatrix3`
 
 - [ ] `FromEulerAnglesXYZ` — `void (const NiPoint3 &)`
 - [ ] `FromEulerAnglesXYZ` — `void (float, float, float)`
@@ -8648,11 +7406,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator==` — `bool (const NiMatrix3 &) const noexcept`
 - [ ] `operator[]` — `NiPoint4 &(std::size_t) noexcept`
 - [ ] `operator[]` — `const NiPoint4 &(std::size_t) const noexcept`
-
-### `formatter<RE::NiMatrix3>`
-
-- [ ] `format` — `template: auto (const RE::NiMatrix3 &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::NiMatrix3>::format` — `template: auto (const RE::NiMatrix3 &, FormatContext &) const`
+- [ ] `formatter<RE::NiMatrix3>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -8661,20 +7416,12 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiMemManager.h`](../native/lib/commonlibf4/include/RE/N/NiMemManager.h)
 
-### `RE`
-
-- [ ] `NiFree` — `void (void *)`
-- [ ] `NiMalloc` — `void *(std::size_t)`
-
-### `RE::NiTMallocInterface<T>`
-
-- [ ] `allocate` — `static T *(std::size_t)`
-- [ ] `deallocate` — `static void (T *)`
-
-### `RE::NiTNewInterface<T>`
-
-- [ ] `allocate` — `static T *(std::size_t)`
-- [ ] `deallocate` — `static void (T *)`
+- [ ] `RE::NiFree` — `void (void *)`
+- [ ] `RE::NiMalloc` — `void *(std::size_t)`
+- [ ] `RE::NiTMallocInterface<T>::allocate` — `static T *(std::size_t)`
+- [ ] `RE::NiTMallocInterface<T>::deallocate` — `static void (T *)`
+- [ ] `RE::NiTNewInterface<T>::allocate` — `static T *(std::size_t)`
+- [ ] `RE::NiTNewInterface<T>::deallocate` — `static void (T *)`
 
 </details>
 
@@ -8682,8 +7429,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiNode.h</code></summary>
 
 ## [`RE/N/NiNode.h`](../native/lib/commonlibf4/include/RE/N/NiNode.h)
-
-### `RE::NiNode`
 
 - [ ] `AttachChild` — `virtual void (NiAVObject *, bool)`
 - [ ] `DetachChild` — `virtual void (NiAVObject *)`
@@ -8701,8 +7446,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiObject.h</code></summary>
 
 ## [`RE/N/NiObject.h`](../native/lib/commonlibf4/include/RE/N/NiObject.h)
-
-### `RE::NiObject`
 
 - [ ] `CreateClone` — `virtual NiObject *(NiCloningProcess &)`
 - [ ] `GetBlockAllocationSize` — `virtual std::uint32_t () const`
@@ -8750,8 +7493,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiObjectNET.h`](../native/lib/commonlibf4/include/RE/N/NiObjectNET.h)
 
-### `RE::NiObjectNET`
-
 - [ ] `AddExtraData` — `bool (NiExtraData *)`
 - [ ] `AddExtraData` — `bool (const BSFixedString &, NiExtraData *)`
 - [ ] `GetExtraData` — `NiExtraData *(const BSFixedString &) const`
@@ -8768,8 +7509,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiPoint2.h</code></summary>
 
 ## [`RE/N/NiPoint2.h`](../native/lib/commonlibf4/include/RE/N/NiPoint2.h)
-
-### `RE::NiPoint2`
 
 - [ ] `operator!=` — `bool (const NiPoint2 &) const noexcept`
 - [ ] `operator*` — `NiPoint2 (const NiPoint2 &) const noexcept`
@@ -8792,11 +7531,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator>` — `bool (const NiPoint2 &) const noexcept`
 - [ ] `operator[]` — `const float &(std::size_t) const noexcept`
 - [ ] `operator[]` — `float &(std::size_t) noexcept`
-
-### `formatter<RE::NiPoint2>`
-
-- [ ] `format` — `template: auto (const RE::NiPoint2 &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::NiPoint2>::format` — `template: auto (const RE::NiPoint2 &, FormatContext &) const`
+- [ ] `formatter<RE::NiPoint2>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -8804,8 +7540,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiPoint3.h</code></summary>
 
 ## [`RE/N/NiPoint3.h`](../native/lib/commonlibf4/include/RE/N/NiPoint3.h)
-
-### `RE::NiPoint3`
 
 - [ ] `Cross` — `NiPoint3 (const NiPoint3 &) const noexcept`
 - [ ] `Dot` — `float (const NiPoint3 &) const noexcept`
@@ -8837,11 +7571,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator>` — `bool (const NiPoint3 &) const noexcept`
 - [ ] `operator[]` — `const float &(std::size_t) const noexcept`
 - [ ] `operator[]` — `float &(std::size_t) noexcept`
-
-### `formatter<RE::NiPoint3>`
-
-- [ ] `format` — `template: auto (const RE::NiPoint3 &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::NiPoint3>::format` — `template: auto (const RE::NiPoint3 &, FormatContext &) const`
+- [ ] `formatter<RE::NiPoint3>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -8849,8 +7580,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiPoint4.h</code></summary>
 
 ## [`RE/N/NiPoint4.h`](../native/lib/commonlibf4/include/RE/N/NiPoint4.h)
-
-### `RE::NiPoint4`
 
 - [ ] `operator!=` — `bool (const NiPoint4 &) const noexcept`
 - [ ] `operator*` — `NiPoint4 (const NiPoint4 &) const noexcept`
@@ -8873,11 +7602,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator>` — `bool (const NiPoint4 &) const noexcept`
 - [ ] `operator[]` — `const float &(std::size_t) const noexcept`
 - [ ] `operator[]` — `float &(std::size_t) noexcept`
-
-### `formatter<RE::NiPoint4>`
-
-- [ ] `format` — `template: auto (const RE::NiPoint4 &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::NiPoint4>::format` — `template: auto (const RE::NiPoint4 &, FormatContext &) const`
+- [ ] `formatter<RE::NiPoint4>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -8886,33 +7612,25 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiPointer.h`](../native/lib/commonlibf4/include/RE/N/NiPointer.h)
 
-### `RE`
-
-- [ ] `make_nismart` — `template: NiPointer<T> (Args &&...)`
-- [ ] `operator<=>` — `template: std::strong_ordering (const NiPointer<T> &, const NiPointer<U> &) noexcept`
-- [ ] `operator<=>` — `template: std::strong_ordering (const NiPointer<T> &, std::nullptr_t) noexcept`
-- [ ] `operator==` — `template: bool (const NiPointer<T> &, const NiPointer<U> &) noexcept`
-- [ ] `operator==` — `template: bool (const NiPointer<T> &, std::nullptr_t) noexcept`
-
-### `RE::BSCRC32<NiPointer<T>>`
-
-- [ ] `operator()` — `std::uint32_t (const NiPointer<T> &) const noexcept`
-
-### `RE::NiPointer<T>`
-
-- [ ] `NiPointer<T>` — `template: void (NiPointer<Y> &&) noexcept`
-- [ ] `NiPointer<T>` — `template: void (Y *)`
-- [ ] `NiPointer<T>` — `template: void (const NiPointer<Y> &)`
-- [ ] `get` — `element_type *() const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `element_type &() const noexcept`
-- [ ] `operator->` — `element_type *() const noexcept`
-- [ ] `operator=` — `NiPointer<T> &(NiPointer<T> &&) noexcept`
-- [ ] `operator=` — `NiPointer<T> &(const NiPointer<T> &)`
-- [ ] `operator=` — `template: NiPointer<T> &(NiPointer<Y> &&) noexcept`
-- [ ] `operator=` — `template: NiPointer<T> &(const NiPointer<Y> &)`
-- [ ] `reset` — `template: void (Y *)`
-- [ ] `reset` — `void ()`
+- [ ] `RE::make_nismart` — `template: NiPointer<T> (Args &&...)`
+- [ ] `RE::operator<=>` — `template: std::strong_ordering (const NiPointer<T> &, const NiPointer<U> &) noexcept`
+- [ ] `RE::operator<=>` — `template: std::strong_ordering (const NiPointer<T> &, std::nullptr_t) noexcept`
+- [ ] `RE::operator==` — `template: bool (const NiPointer<T> &, const NiPointer<U> &) noexcept`
+- [ ] `RE::operator==` — `template: bool (const NiPointer<T> &, std::nullptr_t) noexcept`
+- [ ] `RE::BSCRC32<NiPointer<T>>::operator()` — `std::uint32_t (const NiPointer<T> &) const noexcept`
+- [ ] `RE::NiPointer<T>::NiPointer<T>` — `template: void (NiPointer<Y> &&) noexcept`
+- [ ] `RE::NiPointer<T>::NiPointer<T>` — `template: void (Y *)`
+- [ ] `RE::NiPointer<T>::NiPointer<T>` — `template: void (const NiPointer<Y> &)`
+- [ ] `RE::NiPointer<T>::get` — `element_type *() const noexcept`
+- [ ] `RE::NiPointer<T>::operator bool` — `bool () const noexcept`
+- [ ] `RE::NiPointer<T>::operator*` — `element_type &() const noexcept`
+- [ ] `RE::NiPointer<T>::operator->` — `element_type *() const noexcept`
+- [ ] `RE::NiPointer<T>::operator=` — `NiPointer<T> &(NiPointer<T> &&) noexcept`
+- [ ] `RE::NiPointer<T>::operator=` — `NiPointer<T> &(const NiPointer<T> &)`
+- [ ] `RE::NiPointer<T>::operator=` — `template: NiPointer<T> &(NiPointer<Y> &&) noexcept`
+- [ ] `RE::NiPointer<T>::operator=` — `template: NiPointer<T> &(const NiPointer<Y> &)`
+- [ ] `RE::NiPointer<T>::reset` — `template: void (Y *)`
+- [ ] `RE::NiPointer<T>::reset` — `void ()`
 
 </details>
 
@@ -8920,8 +7638,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiProperty.h</code></summary>
 
 ## [`RE/N/NiProperty.h`](../native/lib/commonlibf4/include/RE/N/NiProperty.h)
-
-### `RE::NiProperty`
 
 - [ ] `Type` — `virtual std::int32_t ()`
 - [ ] `Update` — `virtual void (NiUpdateData &)`
@@ -8933,12 +7649,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiRTTI.h`](../native/lib/commonlibf4/include/RE/N/NiRTTI.h)
 
-### Global namespace
-
-- [ ] `netimmerse_cast` — `template: To (const From *)`
-
-### `RE::NiRTTI`
-
+- [ ] `::netimmerse_cast` — `template: To (const From *)`
 - [ ] `GetBaseRTTI` — `const NiRTTI *() const noexcept`
 - [ ] `GetName` — `const char *() const noexcept`
 - [ ] `IsKindOf` — `bool (const NiRTTI *) const noexcept`
@@ -8949,8 +7660,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiRefObject.h</code></summary>
 
 ## [`RE/N/NiRefObject.h`](../native/lib/commonlibf4/include/RE/N/NiRefObject.h)
-
-### `RE::NiRefObject`
 
 - [ ] `DecRefCount` — `std::uint32_t ()`
 - [ ] `DeleteThis` — `virtual void ()`
@@ -8963,8 +7672,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiShadeProperty.h`](../native/lib/commonlibf4/include/RE/N/NiShadeProperty.h)
 
-### `RE::NiShadeProperty`
-
 - [ ] `SetupGeometry` — `virtual bool (BSGeometry *)`
 
 </details>
@@ -8973,8 +7680,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiStream.h</code></summary>
 
 ## [`RE/N/NiStream.h`](../native/lib/commonlibf4/include/RE/N/NiStream.h)
-
-### `RE::NiStream`
 
 - [ ] `ChangeObject` — `void (NiObject *)`
 - [ ] `GetFileName` — `std::string_view () const`
@@ -9007,8 +7712,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiStringExtraData.h`](../native/lib/commonlibf4/include/RE/N/NiStringExtraData.h)
 
-### `RE::NiStringExtraData`
-
 - [ ] `GetValue` — `const BSFixedString &() const`
 - [ ] `SetValue` — `void (const BSFixedString &)`
 
@@ -9019,34 +7722,29 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiTArray.h`](../native/lib/commonlibf4/include/RE/N/NiTArray.h)
 
-### `RE::NiTArray<T, Allocator>`
-
-- [ ] `begin` — `const_iterator () const noexcept`
-- [ ] `begin` — `iterator () noexcept`
-- [ ] `capacity` — `size_type () const noexcept`
-- [ ] `cbegin` — `const_iterator () const noexcept`
-- [ ] `cend` — `const_iterator () const noexcept`
-- [ ] `data` — `const_pointer () const noexcept`
-- [ ] `empty` — `bool () const noexcept`
-- [ ] `end` — `const_iterator () const noexcept`
-- [ ] `end` — `iterator () noexcept`
-- [ ] `operator[]` — `const_reference (size_type) const noexcept`
-- [ ] `operator[]` — `reference (size_type) noexcept`
-- [ ] `size` — `size_type () const noexcept`
-
-### `RE::NiTArray<T, Allocator>::iterator_base<U>`
-
-- [ ] `iterator_base<U>` — `template: void (const iterator_base<V> &)`
-- [ ] `operator!=` — `template: bool (const iterator_base<V> &) const noexcept`
-- [ ] `operator*` — `reference () const noexcept`
-- [ ] `operator++` — `iterator_base<U> &() noexcept`
-- [ ] `operator++` — `iterator_base<U> (int) noexcept`
-- [ ] `operator--` — `iterator_base<U> &() noexcept`
-- [ ] `operator--` — `iterator_base<U> (int) noexcept`
-- [ ] `operator->` — `pointer () const noexcept`
-- [ ] `operator=` — `iterator_base<U> &(const volatile iterator_base<U> &)`
-- [ ] `operator=` — `template: iterator_base<U> &(const iterator_base<V> &)`
-- [ ] `operator==` — `template: bool (const iterator_base<V> &) const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::begin` — `const_iterator () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::begin` — `iterator () noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::capacity` — `size_type () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::cbegin` — `const_iterator () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::cend` — `const_iterator () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::data` — `const_pointer () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::empty` — `bool () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::end` — `const_iterator () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::end` — `iterator () noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::operator[]` — `const_reference (size_type) const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::operator[]` — `reference (size_type) noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::size` — `size_type () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::iterator_base<U>` — `template: void (const iterator_base<V> &)`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator!=` — `template: bool (const iterator_base<V> &) const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator*` — `reference () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator++` — `iterator_base<U> &() noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator++` — `iterator_base<U> (int) noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator--` — `iterator_base<U> &() noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator--` — `iterator_base<U> (int) noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator->` — `pointer () const noexcept`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator=` — `iterator_base<U> &(const volatile iterator_base<U> &)`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator=` — `template: iterator_base<U> &(const iterator_base<V> &)`
+- [ ] `RE::NiTArray<T, Allocator>::iterator_base<U>::operator==` — `template: bool (const iterator_base<V> &) const noexcept`
 
 </details>
 
@@ -9054,8 +7752,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiTexture.h</code></summary>
 
 ## [`RE/N/NiTexture.h`](../native/lib/commonlibf4/include/RE/N/NiTexture.h)
-
-### `RE::NiTexture`
 
 - [ ] `GetName` — `std::string_view () const`
 - [ ] `IsBSTextureArray` — `virtual BSTextureArray::Texture *()`
@@ -9067,8 +7763,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/NiTimeController.h</code></summary>
 
 ## [`RE/N/NiTimeController.h`](../native/lib/commonlibf4/include/RE/N/NiTimeController.h)
-
-### `RE::NiTimeController`
 
 - [ ] `ComputeScaledTime` — `virtual float (float)`
 - [ ] `IsStreamable` — `virtual bool () const`
@@ -9088,8 +7782,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/NiTransform.h`](../native/lib/commonlibf4/include/RE/N/NiTransform.h)
 
-### `RE::NiTransform`
-
 - [ ] `Invert` — `NiTransform () const noexcept`
 - [ ] `MakeIdentity` — `NiTransform &() noexcept`
 - [ ] `MakeInvert` — `NiTransform &() noexcept`
@@ -9097,11 +7789,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `operator*` — `NiPoint3 (const NiPoint3 &) const noexcept`
 - [ ] `operator*` — `NiTransform (const NiTransform &) const noexcept`
 - [ ] `operator==` — `bool (const NiTransform &) const noexcept`
-
-### `formatter<RE::NiTransform>`
-
-- [ ] `format` — `template: auto (const RE::NiTransform &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::NiTransform>::format` — `template: auto (const RE::NiTransform &, FormatContext &) const`
+- [ ] `formatter<RE::NiTransform>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -9109,8 +7798,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/N/nsHUDNotifications.h</code></summary>
 
 ## [`RE/N/nsHUDNotifications.h`](../native/lib/commonlibf4/include/RE/N/nsHUDNotifications.h)
-
-### `RE::nsHUDNotifications`
 
 - [ ] `IsLocationDiscoveredNotification` — `bool (const BSFixedString *)`
 - [ ] `IsObjectiveNotification` — `bool (const BSFixedString *)`
@@ -9123,8 +7810,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/N/nsStatsMenuUtils.h`](../native/lib/commonlibf4/include/RE/N/nsStatsMenuUtils.h)
 
-### `RE::nsStatsMenuUtils`
-
 - [ ] `GetEffectDisplayInfo` — `void (MagicItem *, EffectItem *, float &, float &)`
 
 </details>
@@ -9133,8 +7818,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PerkPointIncreaseEvent.h</code></summary>
 
 ## [`RE/P/PerkPointIncreaseEvent.h`](../native/lib/commonlibf4/include/RE/P/PerkPointIncreaseEvent.h)
-
-### `RE::PerkPointIncreaseEvent`
 
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
@@ -9145,8 +7828,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PerkUtilities.h`](../native/lib/commonlibf4/include/RE/P/PerkUtilities.h)
 
-### `RE::PerkUtilities`
-
 - [ ] `RemoveGrenadeTrajectory` — `void ()`
 
 </details>
@@ -9155,8 +7836,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyCommand.h</code></summary>
 
 ## [`RE/P/PipboyCommand.h`](../native/lib/commonlibf4/include/RE/P/PipboyCommand.h)
-
-### `RE::PipboyCommand`
 
 - [ ] `DoExecute` — `virtual const PipboyCommandResult *()`
 - [ ] `DoValidate` — `virtual const PipboyCommandResult *()`
@@ -9169,8 +7848,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyCommandResult.h`](../native/lib/commonlibf4/include/RE/P/PipboyCommandResult.h)
 
-### `RE::PipboyCommandResult`
-
 - [ ] `Serialize` — `virtual void (Json::Value *)`
 
 </details>
@@ -9179,8 +7856,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyDataGroup.h</code></summary>
 
 ## [`RE/P/PipboyDataGroup.h`](../native/lib/commonlibf4/include/RE/P/PipboyDataGroup.h)
-
-### `RE::PipboyDataGroup`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9196,8 +7871,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyDataManager.h`](../native/lib/commonlibf4/include/RE/P/PipboyDataManager.h)
 
-### `RE::PipboyDataManager`
-
 - [ ] `GetSingleton` — `static PipboyDataManager *()`
 
 </details>
@@ -9207,8 +7880,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyHolotapeMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyHolotapeMenu.h)
 
-### `RE::PipboyHolotapeMenu`
-
 - [ ] `ProcessCancel` — `virtual void ()`
 
 </details>
@@ -9217,8 +7888,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyInventoryData.h</code></summary>
 
 ## [`RE/P/PipboyInventoryData.h`](../native/lib/commonlibf4/include/RE/P/PipboyInventoryData.h)
-
-### `RE::PipboyInventoryData`
 
 - [ ] `AddItemCardInfoEntry` — `void (const BSFixedStringCS *, float, PipboyArray *)`
 - [ ] `BaseAddItemCardInfoEntry` — `PipboyObject *(const BSFixedStringCS *, PipboyArray *)`
@@ -9247,8 +7916,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyInventoryMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyInventoryMenu.h)
 
-### `RE::PipboyInventoryMenu`
-
 - [ ] `SetQuickkey` — `void (int, int)`
 - [ ] `UpdateData` — `virtual void ()`
 
@@ -9258,8 +7925,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyInventoryUtils.h</code></summary>
 
 ## [`RE/P/PipboyInventoryUtils.h`](../native/lib/commonlibf4/include/RE/P/PipboyInventoryUtils.h)
-
-### `RE::PipboyInventoryUtils`
 
 - [x] `DoSlotsOverlap` — `bool (const TESObjectARMO *, const TESObjectARMO *)`
 - [x] `FillDamageTypeInfo` — `void (const BGSInventoryItem &, const BGSInventoryItem::Stack *, BSScrapArray<BSTTuple<std::uint32_t, float>> &)`
@@ -9272,8 +7937,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyLightEvent.h`](../native/lib/commonlibf4/include/RE/P/PipboyLightEvent.h)
 
-### `RE::PipboyLightEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -9282,8 +7945,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyLogData.h</code></summary>
 
 ## [`RE/P/PipboyLogData.h`](../native/lib/commonlibf4/include/RE/P/PipboyLogData.h)
-
-### `RE::PipboyLogData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9297,8 +7958,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyLogMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyLogMenu.h)
 
-### `RE::PipboyLogMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9307,8 +7966,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyManager.h</code></summary>
 
 ## [`RE/P/PipboyManager.h`](../native/lib/commonlibf4/include/RE/P/PipboyManager.h)
-
-### `RE::PipboyManager`
 
 - [ ] `AddMenuToPipboy` — `void (IMenu &, const NiRect<float> &, const NiRect<float> &)`
 - [ ] `ClosedownPipboy` — `void ()`
@@ -9348,8 +8005,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyMapData.h`](../native/lib/commonlibf4/include/RE/P/PipboyMapData.h)
 
-### `RE::PipboyMapData`
-
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
 - [ ] `GetTravelLocationRefr` — `ObjectRefHandle (ObjectRefHandle *, std::uint32_t)`
@@ -9372,8 +8027,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyMapMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyMapMenu.h)
 
-### `RE::PipboyMapMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9383,8 +8036,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyMenu.h)
 
-### `RE::PipboyMenu`
-
 - [ ] `RefreshMapMarkers` — `void (std::uint32_t)`
 
 </details>
@@ -9393,8 +8044,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyObject.h</code></summary>
 
 ## [`RE/P/PipboyObject.h`](../native/lib/commonlibf4/include/RE/P/PipboyObject.h)
-
-### `RE::PipboyObject`
 
 - [ ] `AddMember` — `void (const BSFixedString *, PipboyValue *)`
 - [ ] `CleanDirtyToGame` — `virtual void ()`
@@ -9410,8 +8059,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyPerksData.h`](../native/lib/commonlibf4/include/RE/P/PipboyPerksData.h)
 
-### `RE::PipboyPerksData`
-
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
 - [ ] `Populate` — `virtual void (bool)`
@@ -9424,8 +8071,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyPerksMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyPerksMenu.h)
 
-### `RE::PipboyPerksMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9434,8 +8079,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyPlayerInfoData.h</code></summary>
 
 ## [`RE/P/PipboyPlayerInfoData.h`](../native/lib/commonlibf4/include/RE/P/PipboyPlayerInfoData.h)
-
-### `RE::PipboyPlayerInfoData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9462,8 +8105,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyPlayerInfoMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyPlayerInfoMenu.h)
 
-### `RE::PipboyPlayerInfoMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9473,23 +8114,18 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyPrimitiveValue.h`](../native/lib/commonlibf4/include/RE/P/PipboyPrimitiveValue.h)
 
-### `RE::PipboyPrimitiveValue<bool>`
-
-- [ ] `CleanDirtyToGame` — `virtual void ()`
-- [ ] `GetType` — `virtual SERIALIZATION_DATA_TYPE ()`
-- [ ] `Serialize` — `virtual void (Json::Value *)`
-- [ ] `SerializeChanges` — `virtual void (BSBinarySerializer &, bool)`
-- [ ] `ctor` — `void (bool, PipboyValue *)`
-- [ ] `operator bool` — `bool () const`
-
-### `RE::PipboyPrimitiveValue<std::uint32_t>`
-
-- [ ] `CleanDirtyToGame` — `virtual void ()`
-- [ ] `GetType` — `virtual SERIALIZATION_DATA_TYPE ()`
-- [ ] `Serialize` — `virtual void (Json::Value *)`
-- [ ] `SerializeChanges` — `virtual void (BSBinarySerializer &, bool)`
-- [ ] `ctor` — `void (std::uint32_t, PipboyValue *)`
-- [ ] `operator unsigned int` — `std::uint32_t () const`
+- [ ] `RE::PipboyPrimitiveValue<bool>::CleanDirtyToGame` — `virtual void ()`
+- [ ] `RE::PipboyPrimitiveValue<bool>::GetType` — `virtual SERIALIZATION_DATA_TYPE ()`
+- [ ] `RE::PipboyPrimitiveValue<bool>::Serialize` — `virtual void (Json::Value *)`
+- [ ] `RE::PipboyPrimitiveValue<bool>::SerializeChanges` — `virtual void (BSBinarySerializer &, bool)`
+- [ ] `RE::PipboyPrimitiveValue<bool>::ctor` — `void (bool, PipboyValue *)`
+- [ ] `RE::PipboyPrimitiveValue<bool>::operator bool` — `bool () const`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::CleanDirtyToGame` — `virtual void ()`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::GetType` — `virtual SERIALIZATION_DATA_TYPE ()`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::Serialize` — `virtual void (Json::Value *)`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::SerializeChanges` — `virtual void (BSBinarySerializer &, bool)`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::ctor` — `void (std::uint32_t, PipboyValue *)`
+- [ ] `RE::PipboyPrimitiveValue<std::uint32_t>::operator unsigned int` — `std::uint32_t () const`
 
 </details>
 
@@ -9497,8 +8133,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyQuestData.h</code></summary>
 
 ## [`RE/P/PipboyQuestData.h`](../native/lib/commonlibf4/include/RE/P/PipboyQuestData.h)
-
-### `RE::PipboyQuestData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9513,8 +8147,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyQuestMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyQuestMenu.h)
 
-### `RE::PipboyQuestMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9523,8 +8155,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyRadioData.h</code></summary>
 
 ## [`RE/P/PipboyRadioData.h`](../native/lib/commonlibf4/include/RE/P/PipboyRadioData.h)
-
-### `RE::PipboyRadioData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9539,8 +8169,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyRadioMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyRadioMenu.h)
 
-### `RE::PipboyRadioMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9549,8 +8177,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboySpecialData.h</code></summary>
 
 ## [`RE/P/PipboySpecialData.h`](../native/lib/commonlibf4/include/RE/P/PipboySpecialData.h)
-
-### `RE::PipboySpecialData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9564,8 +8190,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboySpecialMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboySpecialMenu.h)
 
-### `RE::PipboySpecialMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9574,8 +8198,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyStatsData.h</code></summary>
 
 ## [`RE/P/PipboyStatsData.h`](../native/lib/commonlibf4/include/RE/P/PipboyStatsData.h)
-
-### `RE::PipboyStatsData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9594,8 +8216,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyStatsMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyStatsMenu.h)
 
-### `RE::PipboyStatsMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9604,8 +8224,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyStatusData.h</code></summary>
 
 ## [`RE/P/PipboyStatusData.h`](../native/lib/commonlibf4/include/RE/P/PipboyStatusData.h)
-
-### `RE::PipboyStatusData`
 
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
@@ -9625,8 +8243,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboySubMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboySubMenu.h)
 
-### `RE::PipboySubMenu`
-
 - [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const PipboyValueChangedEvent &, BSTEventSource<PipboyValueChangedEvent> *)`
 - [ ] `UpdateData` — `virtual void ()`
 
@@ -9636,8 +8252,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PipboyValue.h</code></summary>
 
 ## [`RE/P/PipboyValue.h`](../native/lib/commonlibf4/include/RE/P/PipboyValue.h)
-
-### `RE::PipboyValue`
 
 - [ ] `CleanDirtyToGame` — `virtual void ()`
 - [ ] `GetType` — `virtual SERIALIZATION_DATA_TYPE ()`
@@ -9652,8 +8266,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyWorkshopData.h`](../native/lib/commonlibf4/include/RE/P/PipboyWorkshopData.h)
 
-### `RE::PipboyWorkshopData`
-
 - [ ] `DoClearData` — `virtual void ()`
 - [ ] `DoClearSink` — `virtual void ()`
 - [ ] `Populate` — `virtual void (bool)`
@@ -9667,8 +8279,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PipboyWorkshopMenu.h`](../native/lib/commonlibf4/include/RE/P/PipboyWorkshopMenu.h)
 
-### `RE::PipboyWorkshopMenu`
-
 - [ ] `UpdateData` — `virtual void ()`
 
 </details>
@@ -9677,8 +8287,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PlayerCamera.h</code></summary>
 
 ## [`RE/P/PlayerCamera.h`](../native/lib/commonlibf4/include/RE/P/PlayerCamera.h)
-
-### `RE::PlayerCamera`
 
 - [ ] `GetCameraCurrentState` — `BSTSmartPointer<TESCameraState> () const`
 - [ ] `GetCameraPosition` — `bool (NiPoint3 &, bool) const`
@@ -9701,12 +8309,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PlayerCharacter.h`](../native/lib/commonlibf4/include/RE/P/PlayerCharacter.h)
 
-### `RE`
-
-- [ ] `IsPlayerInDialogue` — `bool ()`
-
-### `RE::PlayerCharacter`
-
+- [ ] `RE::IsPlayerInDialogue` — `bool ()`
 - [ ] `ClearAllCrimeGold` — `virtual void (TESFaction *)`
 - [ ] `ClearPrison` — `void ()`
 - [ ] `EnableRadio` — `void (bool)`
@@ -9745,8 +8348,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PlayerControls.h`](../native/lib/commonlibf4/include/RE/P/PlayerControls.h)
 
-### `RE::PlayerControls`
-
 - [ ] `DoAction` — `bool (DEFAULT_OBJECT, ActionInput::ACTIONPRIORITY)`
 - [ ] `GetSingleton` — `static PlayerControls *()`
 - [ ] `RegisterHandler` — `void (HeldStateHandler *)`
@@ -9759,8 +8360,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PlayerCrosshairModeEvent.h`](../native/lib/commonlibf4/include/RE/P/PlayerCrosshairModeEvent.h)
 
-### `RE::PlayerCrosshairModeEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -9770,8 +8369,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PlayerInputHandler.h`](../native/lib/commonlibf4/include/RE/P/PlayerInputHandler.h)
 
-### `RE::PlayerInputHandler`
-
 - [ ] `PerFrameUpdate` — `virtual void ()`
 
 </details>
@@ -9780,8 +8377,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PowerArmor.h</code></summary>
 
 ## [`RE/P/PowerArmor.h`](../native/lib/commonlibf4/include/RE/P/PowerArmor.h)
-
-### `RE::PowerArmor`
 
 - [ ] `ActorInPowerArmor` — `bool (const Actor &)`
 - [ ] `GetArmorKeyword` — `BGSKeyword *()`
@@ -9799,8 +8394,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PowerArmorGeometry.h`](../native/lib/commonlibf4/include/RE/P/PowerArmorGeometry.h)
 
-### `RE::PowerArmorGeometry`
-
 - [ ] `BackgroundTaskFinishedLoading` — `virtual void ()`
 - [ ] `GetSingleton` — `static PowerArmorGeometry *()`
 - [ ] `HidePipboyPAGeometry` — `void ()`
@@ -9815,8 +8408,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PowerArmorLightData.h`](../native/lib/commonlibf4/include/RE/P/PowerArmorLightData.h)
 
-### `RE::PowerArmorLightData`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -9825,8 +8416,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/PowerArmorModMenu.h</code></summary>
 
 ## [`RE/P/PowerArmorModMenu.h`](../native/lib/commonlibf4/include/RE/P/PowerArmorModMenu.h)
-
-### `RE::PowerArmorModMenu`
 
 - [ ] `BuildCanceled` — `virtual void ()`
 - [ ] `BuildConfirmed` — `virtual void (bool)`
@@ -9861,12 +8450,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/P/PowerUtils.h`](../native/lib/commonlibf4/include/RE/P/PowerUtils.h)
 
-### `RE::BSCRC32<PowerUtils::GridConnection>`
-
-- [ ] `operator()` — `std::uint32_t (const PowerUtils::GridConnection &) const noexcept`
-
-### `RE::PowerUtils`
-
+- [ ] `RE::BSCRC32<PowerUtils::GridConnection>::operator()` — `std::uint32_t (const PowerUtils::GridConnection &) const noexcept`
 - [ ] `ItemIsPowerConnection` — `bool (const TESObjectREFR *)`
 - [ ] `ItemIsPowerReceiver` — `bool (const TESObjectREFR *)`
 
@@ -9876,8 +8460,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/ProcessLists.h</code></summary>
 
 ## [`RE/P/ProcessLists.h`](../native/lib/commonlibf4/include/RE/P/ProcessLists.h)
-
-### `RE::ProcessLists`
 
 - [ ] `AreHostileActorsNear` — `bool (BSScrapArray<ActorHandle> *)`
 - [ ] `ForEachMagicTempEffect` — `void (std::function<BSContainer::ForEachResult (BSTempEffect *)>)`
@@ -9894,8 +8476,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/P/Projectile.h</code></summary>
 
 ## [`RE/P/Projectile.h`](../native/lib/commonlibf4/include/RE/P/Projectile.h)
-
-### `RE::Projectile`
 
 - [ ] `AddImpact` — `virtual std::uint32_t (const ImpactCreation &)`
 - [ ] `AddInitialVelocity` — `virtual void ()`
@@ -9941,8 +8521,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/R/REFR_LOCK.h`](../native/lib/commonlibf4/include/RE/R/REFR_LOCK.h)
 
-### `RE::REFR_LOCK`
-
 - [ ] `GetLockLevel` — `LOCK_LEVEL (TESObjectREFR *)`
 - [ ] `IsBroken` — `bool ()`
 - [ ] `NumericValueToEnum` — `static LOCK_LEVEL (std::int32_t)`
@@ -9955,8 +8533,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/R/RadioManager.h`](../native/lib/commonlibf4/include/RE/R/RadioManager.h)
 
-### `RE::RadioManager`
-
 - [ ] `EnablePlayerRadio` — `void (bool, bool)`
 - [ ] `QCurrentPlayerFreq` — `float ()`
 - [ ] `QPlayerRadioEnabled` — `bool ()`
@@ -9967,8 +8543,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/R/ReferenceEffect.h</code></summary>
 
 ## [`RE/R/ReferenceEffect.h`](../native/lib/commonlibf4/include/RE/R/ReferenceEffect.h)
-
-### `RE::ReferenceEffect`
 
 - [ ] `ClearTarget` — `virtual void ()`
 - [ ] `DetachImpl` — `virtual void ()`
@@ -9987,8 +8561,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/R/ReferenceEffectController.h</code></summary>
 
 ## [`RE/R/ReferenceEffectController.h`](../native/lib/commonlibf4/include/RE/R/ReferenceEffectController.h)
-
-### `RE::ReferenceEffectController`
 
 - [ ] `EffectAttachesToCamera` — `virtual bool ()`
 - [ ] `EffectRotatesWithCamera` — `virtual bool ()`
@@ -10032,8 +8604,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/R/RepairFailureCallback.h`](../native/lib/commonlibf4/include/RE/R/RepairFailureCallback.h)
 
-### `RE::RepairFailureCallback`
-
 - [ ] `OnAccept` — `virtual void ()`
 
 </details>
@@ -10043,18 +8613,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/RTTI.h`](../native/lib/commonlibf4/include/RE/RTTI.h)
 
-### `RE`
-
-- [ ] `RTDynamicCast` — `void *(void *, std::int32_t, void *, void *, std::int32_t)`
-- [ ] `fallout_cast` — `template: To (From *)`
-
-### `RE::RTTI::RVA<T>`
-
-- [ ] `get` — `pointer () const`
-- [ ] `offset` — `std::uint32_t () const noexcept`
-- [ ] `operator bool` — `bool () const noexcept`
-- [ ] `operator*` — `reference () const`
-- [ ] `operator->` — `pointer () const`
+- [ ] `RE::RTDynamicCast` — `void *(void *, std::int32_t, void *, void *, std::int32_t)`
+- [ ] `RE::fallout_cast` — `template: To (From *)`
+- [ ] `RE::RTTI::RVA<T>::get` — `pointer () const`
+- [ ] `RE::RTTI::RVA<T>::offset` — `std::uint32_t () const noexcept`
+- [ ] `RE::RTTI::RVA<T>::operator bool` — `bool () const noexcept`
+- [ ] `RE::RTTI::RVA<T>::operator*` — `reference () const`
+- [ ] `RE::RTTI::RVA<T>::operator->` — `pointer () const`
 
 </details>
 
@@ -10062,8 +8627,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/SCRIPT_FUNCTION.h</code></summary>
 
 ## [`RE/S/SCRIPT_FUNCTION.h`](../native/lib/commonlibf4/include/RE/S/SCRIPT_FUNCTION.h)
-
-### `RE::SCRIPT_FUNCTION`
 
 - [ ] `GetConsoleFunctions` — `static std::span<RE::SCRIPT_FUNCTION, 523ULL> ()`
 - [ ] `GetScriptFunctions` — `static std::span<RE::SCRIPT_FUNCTION, 818ULL> ()`
@@ -10079,10 +8642,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SEX.h`](../native/lib/commonlibf4/include/RE/S/SEX.h)
 
-### `formatter<RE::SEX>`
-
-- [ ] `format` — `template: auto (const RE::SEX &, FormatContext &) const`
-- [ ] `parse` — `template: auto (ParseContext &)`
+- [ ] `formatter<RE::SEX>::format` — `template: auto (const RE::SEX &, FormatContext &) const`
+- [ ] `formatter<RE::SEX>::parse` — `template: auto (ParseContext &)`
 
 </details>
 
@@ -10090,8 +8651,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/SWFToCodeFunctionHandler.h</code></summary>
 
 ## [`RE/S/SWFToCodeFunctionHandler.h`](../native/lib/commonlibf4/include/RE/S/SWFToCodeFunctionHandler.h)
-
-### `RE::SWFToCodeFunctionHandler`
 
 - [ ] `Call` — `virtual void (const Params &)`
 - [ ] `MapCodeMethodToASFunction` — `void (const char *, std::int32_t)`
@@ -10105,8 +8664,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SavefileMetadata.h`](../native/lib/commonlibf4/include/RE/S/SavefileMetadata.h)
 
-### `RE::SavefileMetadata`
-
 - [ ] `FillDataFromFileName` — `void (const char *)`
 
 </details>
@@ -10115,8 +8672,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/ScrapHeap.h</code></summary>
 
 ## [`RE/S/ScrapHeap.h`](../native/lib/commonlibf4/include/RE/S/ScrapHeap.h)
-
-### `RE::ScrapHeap`
 
 - [ ] `Allocate` — `void *(std::size_t, std::size_t)`
 - [ ] `AllocateAlignImpl` — `virtual void *(std::size_t, std::uint32_t)`
@@ -10133,8 +8688,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/ScrapItemCallback.h`](../native/lib/commonlibf4/include/RE/S/ScrapItemCallback.h)
 
-### `RE::ScrapItemCallback`
-
 - [ ] `OnAccept` — `virtual void ()`
 
 </details>
@@ -10143,8 +8696,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/ScreenSplatter.h</code></summary>
 
 ## [`RE/S/ScreenSplatter.h`](../native/lib/commonlibf4/include/RE/S/ScreenSplatter.h)
-
-### `RE::ScreenSplatter`
 
 - [ ] `Clear` — `void ()`
 - [ ] `Update` — `void ()`
@@ -10155,8 +8706,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/Script.h</code></summary>
 
 ## [`RE/S/Script.h`](../native/lib/commonlibf4/include/RE/S/Script.h)
-
-### `RE::Script`
 
 - [ ] `CompileAndRun` — `void (ScriptCompiler *, COMPILER_NAME, TESObjectREFR *)`
 - [ ] `GetProcessScripts` — `static bool ()`
@@ -10171,8 +8720,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SendHUDMessage.h`](../native/lib/commonlibf4/include/RE/S/SendHUDMessage.h)
 
-### `RE::SendHUDMessage`
-
 - [ ] `PopHUDMode` — `void (const HUDModeType &)`
 - [ ] `PushHUDMode` — `void (const HUDModeType &)`
 - [ ] `SetPowerArmorMode` — `void (bool)`
@@ -10185,27 +8732,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/Setting.h`](../native/lib/commonlibf4/include/RE/S/Setting.h)
 
-### `RE`
-
-- [x] `GetINISetting` — `Setting *(std::string_view)`
-
-### `RE::GameSettingCollection`
-
-- [x] `GetSetting` — `Setting *(std::string_view)`
-- [x] `GetSingleton` — `static GameSettingCollection *()`
-- [x] `InitCollection` — `static void ()`
-
-### `RE::INIPrefSettingCollection`
-
-- [x] `GetSingleton` — `static INIPrefSettingCollection *()`
-
-### `RE::INISettingCollection`
-
-- [x] `GetSetting` — `Setting *(std::string_view)`
-- [x] `GetSingleton` — `static INISettingCollection *()`
-
-### `RE::Setting`
-
+- [x] `RE::GetINISetting` — `Setting *(std::string_view)`
+- [x] `RE::GameSettingCollection::GetSetting` — `Setting *(std::string_view)`
+- [x] `RE::GameSettingCollection::GetSingleton` — `static GameSettingCollection *()`
+- [x] `RE::GameSettingCollection::InitCollection` — `static void ()`
+- [x] `RE::INIPrefSettingCollection::GetSingleton` — `static INIPrefSettingCollection *()`
+- [x] `RE::INISettingCollection::GetSetting` — `Setting *(std::string_view)`
+- [x] `RE::INISettingCollection::GetSingleton` — `static INISettingCollection *()`
 - [x] `GetBinary` — `bool () const noexcept`
 - [x] `GetChar` — `char () const noexcept`
 - [x] `GetFloat` — `float () const noexcept`
@@ -10227,22 +8760,16 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [x] `SetString` — `void (char *) noexcept`
 - [x] `SetUChar` — `void (std::uint8_t) noexcept`
 - [x] `SetUInt` — `void (std::uint32_t) noexcept`
-
-### `RE::SettingCollection<T>`
-
-- [x] `Add` — `virtual void (T *)`
-- [x] `Close` — `virtual bool ()`
-- [x] `Open` — `virtual bool (bool)`
-- [x] `ReadSetting` — `virtual bool (T &)`
-- [x] `ReadSettings` — `virtual bool ()`
-- [x] `ReadSettingsFromProfile` — `virtual bool ()`
-- [x] `Remove` — `virtual void (T *)`
-- [x] `WriteSetting` — `virtual bool (T &)`
-- [x] `WriteSettings` — `virtual bool ()`
-
-### `RE::detail::SettingCollectionMapCompare`
-
-- [x] `operator()` — `bool (const RE::BSFixedString &, const RE::BSFixedString &) const noexcept`
+- [x] `RE::SettingCollection<T>::Add` — `virtual void (T *)`
+- [x] `RE::SettingCollection<T>::Close` — `virtual bool ()`
+- [x] `RE::SettingCollection<T>::Open` — `virtual bool (bool)`
+- [x] `RE::SettingCollection<T>::ReadSetting` — `virtual bool (T &)`
+- [x] `RE::SettingCollection<T>::ReadSettings` — `virtual bool ()`
+- [x] `RE::SettingCollection<T>::ReadSettingsFromProfile` — `virtual bool ()`
+- [x] `RE::SettingCollection<T>::Remove` — `virtual void (T *)`
+- [x] `RE::SettingCollection<T>::WriteSetting` — `virtual bool (T &)`
+- [x] `RE::SettingCollection<T>::WriteSettings` — `virtual bool ()`
+- [x] `RE::detail::SettingCollectionMapCompare::operator()` — `bool (const RE::BSFixedString &, const RE::BSFixedString &) const noexcept`
 
 </details>
 
@@ -10250,8 +8777,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/SimpleAnimationGraphManagerHolder.h</code></summary>
 
 ## [`RE/S/SimpleAnimationGraphManagerHolder.h`](../native/lib/commonlibf4/include/RE/S/SimpleAnimationGraphManagerHolder.h)
-
-### `RE::SimpleAnimationGraphManagerHolder`
 
 - [ ] `BackgroundTaskFinishedLoading` — `virtual void ()`
 
@@ -10261,8 +8786,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/SitWaitMenu.h</code></summary>
 
 ## [`RE/S/SitWaitMenu.h`](../native/lib/commonlibf4/include/RE/S/SitWaitMenu.h)
-
-### `RE::SitWaitMenu`
 
 - [ ] `Call` — `virtual void (const Params &)`
 - [ ] `MapCodeObjectFunctions` — `virtual void ()`
@@ -10278,8 +8801,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/Sky.h`](../native/lib/commonlibf4/include/RE/S/Sky.h)
 
-### `RE::Sky`
-
 - [ ] `ForceWeather` — `void (TESWeather *, bool)`
 - [ ] `GetSingleton` — `static Sky *()`
 - [ ] `ReleaseWeatherOverride` — `void ()`
@@ -10291,8 +8812,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/SkyEffectController.h</code></summary>
 
 ## [`RE/S/SkyEffectController.h`](../native/lib/commonlibf4/include/RE/S/SkyEffectController.h)
-
-### `RE::SkyEffectController`
 
 - [ ] `EffectAttachesToCamera` — `virtual bool ()`
 - [ ] `EffectRotatesWithCamera` — `virtual bool ()`
@@ -10310,8 +8829,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SkyObject.h`](../native/lib/commonlibf4/include/RE/S/SkyObject.h)
 
-### `RE::SkyObject`
-
 - [ ] `GetRoot` — `virtual NiNode *()`
 - [ ] `Update` — `virtual void (Sky *, float)`
 
@@ -10322,8 +8839,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SplineUtils.h`](../native/lib/commonlibf4/include/RE/S/SplineUtils.h)
 
-### `RE::SplineUtils`
-
 - [ ] `ConnectSpline` — `void (TESObjectREFR *, int32_t, TESObjectREFR *, int32_t, TESObjectREFR *)`
 - [ ] `DisconnectSpline` — `void (TESObjectREFR &)`
 
@@ -10333,8 +8848,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/S/StartMenuBase.h</code></summary>
 
 ## [`RE/S/StartMenuBase.h`](../native/lib/commonlibf4/include/RE/S/StartMenuBase.h)
-
-### `RE::StartMenuBase`
 
 - [ ] `DoLoadGame` — `virtual void (std::int32_t)`
 - [ ] `GetIsMenuReady` — `virtual bool ()`
@@ -10350,8 +8863,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/S/SubtitleManager.h`](../native/lib/commonlibf4/include/RE/S/SubtitleManager.h)
 
-### `RE::SubtitleManager`
-
 - [ ] `GetRWLock` — `static BSReadWriteLock &()`
 - [ ] `GetSingleton` — `static SubtitleManager *()`
 
@@ -10361,8 +8872,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TBO_InstanceData.h</code></summary>
 
 ## [`RE/T/TBO_InstanceData.h`](../native/lib/commonlibf4/include/RE/T/TBO_InstanceData.h)
-
-### `RE::TBO_InstanceData`
 
 - [ ] `CreateBlockBashData` — `virtual void ()`
 - [ ] `CreateEnchantmentArray` — `virtual void ()`
@@ -10390,8 +8899,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TES.h`](../native/lib/commonlibf4/include/RE/T/TES.h)
 
-### `RE::TES`
-
 - [ ] `ForEachReference` — `void (std::function<BSContainer::ForEachResult (TESObjectREFR *)>)`
 - [ ] `ForEachReferenceInRange` — `void (const NiPoint3 &, const float, std::function<BSContainer::ForEachResult (TESObjectREFR *)>)`
 - [ ] `ForEachReferenceInRange` — `void (const TESObjectREFR *, const float, std::function<BSContainer::ForEachResult (TESObjectREFR *)>)`
@@ -10407,8 +8914,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESActivateEvent.h`](../native/lib/commonlibf4/include/RE/T/TESActivateEvent.h)
 
-### `RE::TESActivateEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESActivateEvent> *()`
 
 </details>
@@ -10417,8 +8922,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESActorBase.h</code></summary>
 
 ## [`RE/T/TESActorBase.h`](../native/lib/commonlibf4/include/RE/T/TESActorBase.h)
-
-### `RE::TESActorBase`
 
 - [ ] `GetAsForm` — `virtual TESForm *()`
 - [ ] `GetCombatStyle` — `virtual TESCombatStyle *()`
@@ -10431,8 +8934,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESActorBaseData.h</code></summary>
 
 ## [`RE/T/TESActorBaseData.h`](../native/lib/commonlibf4/include/RE/T/TESActorBaseData.h)
-
-### `RE::TESActorBaseData`
 
 - [ ] `AffectsStealthMeter` — `bool () const noexcept`
 - [ ] `Bleeds` — `bool () const noexcept`
@@ -10463,8 +8964,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESAmmo.h`](../native/lib/commonlibf4/include/RE/T/TESAmmo.h)
 
-### `RE::TESAmmo`
-
 - [ ] `GetReloadsWithAmmoRef` — `static bool (const TESAmmo *)`
 
 </details>
@@ -10474,10 +8973,8 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESAudio.h`](../native/lib/commonlibf4/include/RE/T/TESAudio.h)
 
-### `RE::TESAudio::ScriptedMusicState`
-
-- [ ] `GetSingleton` — `static ScriptedMusicState *()`
-- [ ] `Remove` — `void (BGSMusicType *)`
+- [ ] `RE::TESAudio::ScriptedMusicState::GetSingleton` — `static ScriptedMusicState *()`
+- [ ] `RE::TESAudio::ScriptedMusicState::Remove` — `void (BGSMusicType *)`
 
 </details>
 
@@ -10485,8 +8982,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESBoundObject.h</code></summary>
 
 ## [`RE/T/TESBoundObject.h`](../native/lib/commonlibf4/include/RE/T/TESBoundObject.h)
-
-### `RE::TESBoundObject`
 
 - [ ] `ApplyMods` — `void (BSTSmartPointer<TBO_InstanceData> &, const BGSObjectInstanceExtra *) const`
 - [ ] `CalculateDoFavor` — `virtual COMMAND_REFUSAL_TYPE (Actor *, bool, TESObjectREFR *, float) const`
@@ -10514,8 +9009,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESCamera.h`](../native/lib/commonlibf4/include/RE/T/TESCamera.h)
 
-### `RE::TESCamera`
-
 - [ ] `SetCameraRoot` — `virtual void (NiNode *)`
 - [ ] `SetEnabled` — `virtual void (bool)`
 - [ ] `Update` — `virtual void ()`
@@ -10526,8 +9019,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESCameraState.h</code></summary>
 
 ## [`RE/T/TESCameraState.h`](../native/lib/commonlibf4/include/RE/T/TESCameraState.h)
-
-### `RE::TESCameraState`
 
 - [ ] `Begin` — `virtual void ()`
 - [ ] `End` — `virtual void ()`
@@ -10545,8 +9036,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESCellAttachDetachEvent.h`](../native/lib/commonlibf4/include/RE/T/TESCellAttachDetachEvent.h)
 
-### `RE::TESCellAttachDetachEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESCellAttachDetachEvent> *()`
 
 </details>
@@ -10555,8 +9044,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESCellFullyLoadedEvent.h</code></summary>
 
 ## [`RE/T/TESCellFullyLoadedEvent.h`](../native/lib/commonlibf4/include/RE/T/TESCellFullyLoadedEvent.h)
-
-### `RE::TESCellFullyLoadedEvent`
 
 - [ ] `GetEventSource` — `static BSTEventSource<TESCellFullyLoadedEvent> *()`
 
@@ -10567,8 +9054,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESChildCell.h`](../native/lib/commonlibf4/include/RE/T/TESChildCell.h)
 
-### `RE::TESChildCell`
-
 - [ ] `GetSaveParentCell` — `virtual TESObjectCELL *() const`
 
 </details>
@@ -10577,8 +9062,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESCondition.h</code></summary>
 
 ## [`RE/T/TESCondition.h`](../native/lib/commonlibf4/include/RE/T/TESCondition.h)
-
-### `RE::TESCondition`
 
 - [ ] `ClearAllConditionItems` — `void () const`
 - [ ] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *) const`
@@ -10593,8 +9076,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESConditionItem.h`](../native/lib/commonlibf4/include/RE/T/TESConditionItem.h)
 
-### `RE::TESConditionItem`
-
 - [ ] `GetComparisonValue` — `float ()`
 - [ ] `IsTrue` — `bool (ConditionCheckParams &)`
 - [ ] `IsTrue` — `bool (TESObjectREFR *, TESObjectREFR *)`
@@ -10605,8 +9086,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESContainer.h</code></summary>
 
 ## [`RE/T/TESContainer.h`](../native/lib/commonlibf4/include/RE/T/TESContainer.h)
-
-### `RE::TESContainer`
 
 - [x] `AddObject` — `bool (TESBoundObject *, std::int32_t, TESForm *)`
 - [x] `AddObjectsToContainer` — `bool (std::map<TESBoundObject *, std::int32_t> &, TESForm *)`
@@ -10620,8 +9099,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESContainerChangedEvent.h`](../native/lib/commonlibf4/include/RE/T/TESContainerChangedEvent.h)
 
-### `RE::TESContainerChangedEvent`
-
 - [x] `GetEventSource` — `static BSTEventSource<TESContainerChangedEvent> *()`
 
 </details>
@@ -10630,8 +9107,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESDataHandler.h</code></summary>
 
 ## [`RE/T/TESDataHandler.h`](../native/lib/commonlibf4/include/RE/T/TESDataHandler.h)
-
-### `RE::TESDataHandler`
 
 - [ ] `AddFormToDataHandler` — `bool (TESForm *)`
 - [ ] `CheckModsLoaded` — `bool (bool)`
@@ -10658,8 +9133,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESDeathEvent.h`](../native/lib/commonlibf4/include/RE/T/TESDeathEvent.h)
 
-### `RE::TESDeathEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESDeathEvent> *()`
 
 </details>
@@ -10668,8 +9141,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESDescription.h</code></summary>
 
 ## [`RE/T/TESDescription.h`](../native/lib/commonlibf4/include/RE/T/TESDescription.h)
-
-### `RE::TESDescription`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -10682,8 +9153,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESEnchantableForm.h</code></summary>
 
 ## [`RE/T/TESEnchantableForm.h`](../native/lib/commonlibf4/include/RE/T/TESEnchantableForm.h)
-
-### `RE::TESEnchantableForm`
 
 - [ ] `GetBaseCharge` — `std::uint16_t () const noexcept`
 - [ ] `GetBaseEnchanting` — `EnchantmentItem *() const noexcept`
@@ -10698,8 +9167,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESEnterSneakingEvent.h`](../native/lib/commonlibf4/include/RE/T/TESEnterSneakingEvent.h)
 
-### `RE::TESEnterSneakingEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESEnterSneakingEvent> *()`
 
 </details>
@@ -10708,8 +9175,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESFile.h</code></summary>
 
 ## [`RE/T/TESFile.h`](../native/lib/commonlibf4/include/RE/T/TESFile.h)
-
-### `RE::TESFile`
 
 - [ ] `CloseTES` — `bool (bool)`
 - [ ] `GetChunkData` — `bool (char *)`
@@ -10733,8 +9198,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESForm.h</code></summary>
 
 ## [`RE/T/TESForm.h`](../native/lib/commonlibf4/include/RE/T/TESForm.h)
-
-### `RE::TESForm`
 
 - [ ] `Activate` — `virtual bool (TESObjectREFR *, TESObjectREFR *, TESBoundObject *, std::int32_t)`
 - [ ] `AddChange` — `virtual bool (std::uint32_t)`
@@ -10844,18 +9307,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `SetInGameFormFlags` — `void (std::uint16_t, bool)`
 - [ ] `SetOnLocalMap` — `virtual void (bool)`
 - [ ] `SetTemporary` — `void ()`
-
-### `RE::TESForm::FormSortFunc`
-
-- [ ] `operator()` — `std::int32_t (const TESForm *, const TESForm *)`
-
-### `std`
-
-- [ ] `to_string` — `std::string (RE::ENUM_FORM_ID)`
-
-### `std::formatter<RE::ENUM_FORM_ID, CharT>`
-
-- [ ] `format` — `template: auto (RE::ENUM_FORM_ID, FormatContext &)`
+- [ ] `RE::TESForm::FormSortFunc::operator()` — `std::int32_t (const TESForm *, const TESForm *)`
+- [ ] `std::to_string` — `std::string (RE::ENUM_FORM_ID)`
+- [ ] `std::formatter<RE::ENUM_FORM_ID, CharT>::format` — `template: auto (RE::ENUM_FORM_ID, FormatContext &)`
 
 </details>
 
@@ -10863,8 +9317,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESFormDeleteEvent.h</code></summary>
 
 ## [`RE/T/TESFormDeleteEvent.h`](../native/lib/commonlibf4/include/RE/T/TESFormDeleteEvent.h)
-
-### `RE::TESFormDeleteEvent`
 
 - [ ] `GetEventSource` — `static BSTEventSource<TESFormDeleteEvent> *()`
 
@@ -10874,8 +9326,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESFullName.h</code></summary>
 
 ## [`RE/T/TESFullName.h`](../native/lib/commonlibf4/include/RE/T/TESFullName.h)
-
-### `RE::TESFullName`
 
 - [ ] `GetFullName` — `static std::string_view (const TESForm &, bool)`
 - [ ] `GetFullName` — `virtual const char *() const`
@@ -10890,8 +9340,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESFurniture.h`](../native/lib/commonlibf4/include/RE/T/TESFurniture.h)
 
-### `RE::TESFurniture`
-
 - [ ] `GetContainer` — `TESContainer *()`
 
 </details>
@@ -10900,8 +9348,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESFurnitureEvent.h</code></summary>
 
 ## [`RE/T/TESFurnitureEvent.h`](../native/lib/commonlibf4/include/RE/T/TESFurnitureEvent.h)
-
-### `RE::TESFurnitureEvent`
 
 - [ ] `GetEventSource` — `static BSTEventSource<TESFurnitureEvent> *()`
 - [ ] `IsEnter` — `bool () const noexcept`
@@ -10914,8 +9360,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESGlobal.h`](../native/lib/commonlibf4/include/RE/T/TESGlobal.h)
 
-### `RE::TESGlobal`
-
 - [ ] `GetValue` — `float () const noexcept`
 
 </details>
@@ -10924,8 +9368,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESGrass.h</code></summary>
 
 ## [`RE/T/TESGrass.h`](../native/lib/commonlibf4/include/RE/T/TESGrass.h)
-
-### `RE::TESGrass`
 
 - [ ] `GetColorRange` — `virtual float () const`
 - [ ] `GetDensity` — `virtual std::int8_t () const`
@@ -10961,9 +9403,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESHarvestEvent.h`](../native/lib/commonlibf4/include/RE/T/TESHarvestEvent.h)
 
-### `RE::TESHarvestEvent::ItemHarvested`
-
-- [ ] `GetEventSource` — `static BSTEventSource<ItemHarvested> *()`
+- [ ] `RE::TESHarvestEvent::ItemHarvested::GetEventSource` — `static BSTEventSource<ItemHarvested> *()`
 
 </details>
 
@@ -10971,8 +9411,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESHealthForm.h</code></summary>
 
 ## [`RE/T/TESHealthForm.h`](../native/lib/commonlibf4/include/RE/T/TESHealthForm.h)
-
-### `RE::TESHealthForm`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -10986,8 +9424,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESHitEvent.h`](../native/lib/commonlibf4/include/RE/T/TESHitEvent.h)
 
-### `RE::TESHitEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESHitEvent> *()`
 
 </details>
@@ -10996,8 +9432,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESIdleForm.h</code></summary>
 
 ## [`RE/T/TESIdleForm.h`](../native/lib/commonlibf4/include/RE/T/TESIdleForm.h)
-
-### `RE::TESIdleForm`
 
 - [ ] `CheckConditions` — `bool (TESObjectREFR *, TESObjectREFR *, bool)`
 
@@ -11008,8 +9442,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESInitScriptEvent.h`](../native/lib/commonlibf4/include/RE/T/TESInitScriptEvent.h)
 
-### `RE::TESInitScriptEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESInitScriptEvent> *()`
 
 </details>
@@ -11018,8 +9450,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESLeveledList.h</code></summary>
 
 ## [`RE/T/TESLeveledList.h`](../native/lib/commonlibf4/include/RE/T/TESLeveledList.h)
-
-### `RE::TESLeveledList`
 
 - [ ] `AddLeveledObject` — `LEVELED_OBJECT *(std::uint16_t, std::uint16_t, std::int8_t, TESForm *, ContainerItemExtra *)`
 - [ ] `CalculateCurrentFormList` — `void (std::uint16_t, std::uint16_t, BSScrapArray<CALCED_OBJECT> &, LeveledListAllBelowForce, bool, INSTANCE_FILTER *, const char *)`
@@ -11038,8 +9468,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESLoadGameEvent.h`](../native/lib/commonlibf4/include/RE/T/TESLoadGameEvent.h)
 
-### `RE::TESLoadGameEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESLoadGameEvent> *()`
 
 </details>
@@ -11048,8 +9476,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESLocationClearedEvent.h</code></summary>
 
 ## [`RE/T/TESLocationClearedEvent.h`](../native/lib/commonlibf4/include/RE/T/TESLocationClearedEvent.h)
-
-### `RE::TESLocationClearedEvent`
 
 - [ ] `GetEventSource` — `static BSTEventSource<TESLocationClearedEvent> *()`
 
@@ -11060,8 +9486,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESMagicEffectApplyEvent.h`](../native/lib/commonlibf4/include/RE/T/TESMagicEffectApplyEvent.h)
 
-### `RE::TESMagicEffectApplyEvent`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TESMagicEffectApplyEvent> *()`
 
 </details>
@@ -11070,8 +9494,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESModel.h</code></summary>
 
 ## [`RE/T/TESModel.h`](../native/lib/commonlibf4/include/RE/T/TESModel.h)
-
-### `RE::TESModel`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -11086,8 +9508,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESNPC.h</code></summary>
 
 ## [`RE/T/TESNPC.h`](../native/lib/commonlibf4/include/RE/T/TESNPC.h)
-
-### `RE::TESNPC`
 
 - [ ] `AddPerk` — `bool (BGSPerk *, std::int8_t)`
 - [ ] `AddPerks` — `bool (const std::vector<BGSPerk *> &, std::int8_t)`
@@ -11115,8 +9535,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESObject.h`](../native/lib/commonlibf4/include/RE/T/TESObject.h)
 
-### `RE::TESObject`
-
 - [ ] `Clone3D` — `virtual void (TESObjectREFR *, NiPointer<NiAVObject> &, bool)`
 - [ ] `DecRef` — `virtual std::uint32_t ()`
 - [ ] `GetWaterType` — `virtual TESWaterForm *() const`
@@ -11137,8 +9555,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESObjectARMO.h`](../native/lib/commonlibf4/include/RE/T/TESObjectARMO.h)
 
-### `RE::TESObjectARMO`
-
 - [ ] `Protects` — `bool (const ActorValueInfo *, bool)`
 
 </details>
@@ -11147,8 +9563,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESObjectCELL.h</code></summary>
 
 ## [`RE/T/TESObjectCELL.h`](../native/lib/commonlibf4/include/RE/T/TESObjectCELL.h)
-
-### `RE::TESObjectCELL`
 
 - [ ] `AttatchReference3D` — `void (TESObjectREFR *, bool, bool)`
 - [ ] `ForEachReference` — `void (std::function<BSContainer::ForEachResult (TESObjectREFR *)>)`
@@ -11180,8 +9594,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESObjectLoadedEvent.h`](../native/lib/commonlibf4/include/RE/T/TESObjectLoadedEvent.h)
 
-### `RE::TESObjectLoadedEvent`
-
 - [x] `GetEventSource` — `static BSTEventSource<TESObjectLoadedEvent> *()`
 
 </details>
@@ -11190,8 +9602,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESObjectMISC.h</code></summary>
 
 ## [`RE/T/TESObjectMISC.h`](../native/lib/commonlibf4/include/RE/T/TESObjectMISC.h)
-
-### `RE::TESObjectMISC`
 
 - [ ] `IsLooseMod` — `bool () const noexcept`
 - [ ] `LoadImpl` — `virtual void (TESFile *, CHUNK_ID)`
@@ -11203,8 +9613,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESObjectREFR.h</code></summary>
 
 ## [`RE/T/TESObjectREFR.h`](../native/lib/commonlibf4/include/RE/T/TESObjectREFR.h)
-
-### `RE::TESObjectREFR`
 
 - [ ] `ActivateRef` — `bool (TESObjectREFR *, TESBoundObject *, std::int32_t, bool, bool, bool)`
 - [ ] `AddDynamicIdleCRC` — `virtual void (std::uint32_t)`
@@ -11391,8 +9799,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESObjectWEAP.h`](../native/lib/commonlibf4/include/RE/T/TESObjectWEAP.h)
 
-### `RE::TESObjectWEAP`
-
 - [ ] `GetMeleeAttackSpeed` — `MELEE_ATTACK_SPEED ()`
 - [ ] `GetMeleeAttackSpeedLabel` — `static const char *(MELEE_ATTACK_SPEED)`
 - [ ] `IsBoundWeapon` — `bool () const`
@@ -11411,8 +9817,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESPackage.h`](../native/lib/commonlibf4/include/RE/T/TESPackage.h)
 
-### `RE::TESPackage`
-
 - [ ] `IsActorAtLocation` — `virtual bool (Actor *, bool, float, bool)`
 - [ ] `IsActorAtRefTarget` — `virtual bool (Actor *, std::int32_t)`
 - [ ] `IsActorAtSecondLocation` — `virtual bool (Actor *, Actor *, bool, float, bool)`
@@ -11426,8 +9830,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESQuest.h`](../native/lib/commonlibf4/include/RE/T/TESQuest.h)
 
-### `RE::TESQuest`
-
 - [ ] `GetAliasedRef` — `ObjectRefHandle *(ObjectRefHandle *, std::uint32_t)`
 - [ ] `SetStage` — `bool (std::uint16_t)`
 
@@ -11437,8 +9839,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESRaceForm.h</code></summary>
 
 ## [`RE/T/TESRaceForm.h`](../native/lib/commonlibf4/include/RE/T/TESRaceForm.h)
-
-### `RE::TESRaceForm`
 
 - [ ] `GetFormRace` — `TESRace *() const noexcept`
 - [ ] `SetFormRace` — `void (TESRace *) noexcept`
@@ -11451,8 +9851,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESRegion.h`](../native/lib/commonlibf4/include/RE/T/TESRegion.h)
 
-### `RE::TESRegion`
-
 - [ ] `Validate` — `virtual bool ()`
 
 </details>
@@ -11461,8 +9859,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESRegionData.h</code></summary>
 
 ## [`RE/T/TESRegionData.h`](../native/lib/commonlibf4/include/RE/T/TESRegionData.h)
-
-### `RE::TESRegionData`
 
 - [ ] `Blend` — `virtual TESRegionData *()`
 - [ ] `BlendInto` — `virtual void (const TESRegionData *, std::uint32_t)`
@@ -11479,8 +9875,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESResponse.h`](../native/lib/commonlibf4/include/RE/T/TESResponse.h)
 
-### `RE::TESResponse`
-
 - [ ] `GetResponseText` — `const char *()`
 - [ ] `GetSpeakerIdle` — `TESIdleForm *()`
 
@@ -11491,20 +9885,15 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESSpellList.h`](../native/lib/commonlibf4/include/RE/T/TESSpellList.h)
 
-### `RE::TESSpellList`
-
 - [ ] `AddSpell` — `bool (TESForm *)`
-
-### `RE::TESSpellList::SpellData`
-
-- [ ] `AddLevSpells` — `bool (const std::vector<TESLevSpell *> &)`
-- [ ] `AddSpells` — `bool (const std::vector<SpellItem *> &)`
-- [ ] `CopySpellList` — `void (const std::vector<SpellItem *> &)`
-- [ ] `CopySpellList` — `void (const std::vector<TESLevSpell *> &)`
-- [ ] `GetIndex` — `std::optional<std::uint32_t> (const SpellItem *) const`
-- [ ] `GetIndex` — `std::optional<std::uint32_t> (const TESLevSpell *) const`
-- [ ] `RemoveLevSpells` — `bool (const std::vector<TESLevSpell *> &)`
-- [ ] `RemoveSpells` — `bool (const std::vector<SpellItem *> &)`
+- [ ] `RE::TESSpellList::SpellData::AddLevSpells` — `bool (const std::vector<TESLevSpell *> &)`
+- [ ] `RE::TESSpellList::SpellData::AddSpells` — `bool (const std::vector<SpellItem *> &)`
+- [ ] `RE::TESSpellList::SpellData::CopySpellList` — `void (const std::vector<SpellItem *> &)`
+- [ ] `RE::TESSpellList::SpellData::CopySpellList` — `void (const std::vector<TESLevSpell *> &)`
+- [ ] `RE::TESSpellList::SpellData::GetIndex` — `std::optional<std::uint32_t> (const SpellItem *) const`
+- [ ] `RE::TESSpellList::SpellData::GetIndex` — `std::optional<std::uint32_t> (const TESLevSpell *) const`
+- [ ] `RE::TESSpellList::SpellData::RemoveLevSpells` — `bool (const std::vector<TESLevSpell *> &)`
+- [ ] `RE::TESSpellList::SpellData::RemoveSpells` — `bool (const std::vector<SpellItem *> &)`
 
 </details>
 
@@ -11512,8 +9901,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESSwitchRaceCompleteEvent.h</code></summary>
 
 ## [`RE/T/TESSwitchRaceCompleteEvent.h`](../native/lib/commonlibf4/include/RE/T/TESSwitchRaceCompleteEvent.h)
-
-### `RE::TESSwitchRaceCompleteEvent`
 
 - [ ] `GetEventSource` — `static BSTEventSource<TESSwitchRaceCompleteEvent> *()`
 
@@ -11523,8 +9910,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESTexture.h</code></summary>
 
 ## [`RE/T/TESTexture.h`](../native/lib/commonlibf4/include/RE/T/TESTexture.h)
-
-### `RE::TESTexture`
 
 - [ ] `ClearDataComponent` — `virtual void ()`
 - [ ] `CopyComponent` — `virtual void (BaseFormComponent *)`
@@ -11540,8 +9925,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESTexture1024.h`](../native/lib/commonlibf4/include/RE/T/TESTexture1024.h)
 
-### `RE::TESTexture1024`
-
 - [ ] `GetMaxAllowedSize` — `virtual std::uint32_t ()`
 
 </details>
@@ -11551,8 +9934,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESTopic.h`](../native/lib/commonlibf4/include/RE/T/TESTopic.h)
 
-### `RE::TESTopic`
-
 - [ ] `InitDialogueItem` — `bool (DialogueItem &, TESObjectREFR *, TESObjectREFR *, TESTopicInfo *, TESTopic *, BSSimpleList<DialogueItem *> *)`
 
 </details>
@@ -11561,8 +9942,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESTopicInfo.h</code></summary>
 
 ## [`RE/T/TESTopicInfo.h`](../native/lib/commonlibf4/include/RE/T/TESTopicInfo.h)
-
-### `RE::TESTopicInfo`
 
 - [ ] `GetChallengeLevel` — `CHARISMA_CHALLENGE_DIFFICULTY ()`
 - [ ] `GetParentInfoGroup` — `TESTopicInfo *()`
@@ -11585,8 +9964,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESValueForm.h`](../native/lib/commonlibf4/include/RE/T/TESValueForm.h)
 
-### `RE::TESValueForm`
-
 - [ ] `GetFormValue` — `static std::uint32_t (const TESForm *, const TBO_InstanceData *)`
 - [ ] `GetFormValue` — `std::int32_t () const noexcept`
 - [ ] `SetFormValue` — `static void (TESForm &, std::int32_t)`
@@ -11598,8 +9975,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TESWeightForm.h`](../native/lib/commonlibf4/include/RE/T/TESWeightForm.h)
 
-### `RE::TESWeightForm`
-
 - [ ] `GetFormWeight` — `float () const noexcept`
 - [x] `GetFormWeight` — `static float (const TESForm *, const TBO_InstanceData *)`
 - [ ] `SetFormWeight` — `void (float) noexcept`
@@ -11610,8 +9985,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TESWorldSpace.h</code></summary>
 
 ## [`RE/T/TESWorldSpace.h`](../native/lib/commonlibf4/include/RE/T/TESWorldSpace.h)
-
-### `RE::TESWorldSpace`
 
 - [ ] `AdjustMapMarkerCoord` — `void (NiPoint3 *, bool)`
 - [ ] `GetParentWorld` — `TESWorldSpace *(PARENT_USE_FLAG) const noexcept`
@@ -11625,8 +9998,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TLS.h`](../native/lib/commonlibf4/include/RE/T/TLS.h)
 
-### `RE::TLS`
-
 - [ ] `GetSingleton` — `static TLS *()`
 
 </details>
@@ -11635,8 +10006,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TaskQueueInterface.h</code></summary>
 
 ## [`RE/T/TaskQueueInterface.h`](../native/lib/commonlibf4/include/RE/T/TaskQueueInterface.h)
-
-### `RE::TaskQueueInterface`
 
 - [ ] `GetSingleton` — `static TaskQueueInterface *()`
 - [ ] `QueueClosePipboy` — `void ()`
@@ -11654,8 +10023,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TerminalHacked.h`](../native/lib/commonlibf4/include/RE/T/TerminalHacked.h)
 
-### `RE::TerminalHacked`
-
 - [ ] `GetEventSource` — `static BSTEventSource<TerminalHacked::Event> *()`
 
 </details>
@@ -11664,8 +10031,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TerminalHolotapeMenu.h</code></summary>
 
 ## [`RE/T/TerminalHolotapeMenu.h`](../native/lib/commonlibf4/include/RE/T/TerminalHolotapeMenu.h)
-
-### `RE::TerminalHolotapeMenu`
 
 - [ ] `ProcessCancel` — `virtual void ()`
 - [ ] `ProcessChatterImpl` — `virtual void (const Params &)`
@@ -11676,8 +10041,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TerminalMenu.h</code></summary>
 
 ## [`RE/T/TerminalMenu.h`](../native/lib/commonlibf4/include/RE/T/TerminalMenu.h)
-
-### `RE::TerminalMenu`
 
 - [ ] `AdvanceMovie` — `virtual void (float, std::uint64_t)`
 - [ ] `Call` — `virtual void (const Params &)`
@@ -11695,8 +10058,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TerminalMenuButtons.h`](../native/lib/commonlibf4/include/RE/T/TerminalMenuButtons.h)
 
-### `RE::TerminalMenuButtons`
-
 - [ ] `Call` — `virtual void (const Params &)`
 - [ ] `MapCodeObjectFunctions` — `virtual void ()`
 - [ ] `ProcessMessage` — `virtual UI_MESSAGE_RESULTS (UIMessage &)`
@@ -11708,8 +10069,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TextureUpdateDone.h`](../native/lib/commonlibf4/include/RE/T/TextureUpdateDone.h)
 
-### `RE::TextureUpdateDone`
-
 - [ ] `Update` — `virtual bool ()`
 
 </details>
@@ -11718,8 +10077,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/TextureUpdateStage.h</code></summary>
 
 ## [`RE/T/TextureUpdateStage.h`](../native/lib/commonlibf4/include/RE/T/TextureUpdateStage.h)
-
-### `RE::TextureUpdateStage`
 
 - [ ] `Update` — `virtual bool ()`
 
@@ -11730,8 +10087,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/T/TextureUpdateStart.h`](../native/lib/commonlibf4/include/RE/T/TextureUpdateStart.h)
 
-### `RE::TextureUpdateStart`
-
 - [ ] `Update` — `virtual bool ()`
 
 </details>
@@ -11740,8 +10095,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/T/ThirdPersonState.h</code></summary>
 
 ## [`RE/T/ThirdPersonState.h`](../native/lib/commonlibf4/include/RE/T/ThirdPersonState.h)
-
-### `RE::ThirdPersonState`
 
 - [ ] `GetFreeRotationMode` — `virtual bool () const`
 - [ ] `HandleLookInput` — `virtual void (const NiPoint2 &)`
@@ -11755,8 +10108,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/U/UI.h</code></summary>
 
 ## [`RE/U/UI.h`](../native/lib/commonlibf4/include/RE/U/UI.h)
-
-### `RE::UI`
 
 - [ ] `CustomRendererHasQuads` — `bool (const BSFixedString &)`
 - [ ] `GetEventSource` — `template: BSTEventSource<T> *()`
@@ -11779,8 +10130,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/U/UIAdvanceMenusFunctionCompleteEvent.h`](../native/lib/commonlibf4/include/RE/U/UIAdvanceMenusFunctionCompleteEvent.h)
 
-### `RE::UIAdvanceMenusFunctionCompleteEvent`
-
 - [ ] `GetEventSource` — `static EventSource_t *()`
 
 </details>
@@ -11789,8 +10138,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/U/UIMessage.h</code></summary>
 
 ## [`RE/U/UIMessage.h`](../native/lib/commonlibf4/include/RE/U/UIMessage.h)
-
-### `RE::UIMessage`
 
 - [ ] `QData` — `virtual IUIMessageData *()`
 - [ ] `QData` — `virtual const IUIMessageData *() const`
@@ -11802,8 +10149,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/U/UIMessageQueue.h`](../native/lib/commonlibf4/include/RE/U/UIMessageQueue.h)
 
-### `RE::UIMessageQueue`
-
 - [ ] `AddMessage` — `void (const BSFixedString &, UI_MESSAGE_TYPE)`
 - [ ] `GetSingleton` — `static UIMessageQueue *()`
 
@@ -11813,8 +10158,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/U/UIUtils.h</code></summary>
 
 ## [`RE/U/UIUtils.h`](../native/lib/commonlibf4/include/RE/U/UIUtils.h)
-
-### `RE::UIUtils`
 
 - [ ] `GetComparisonItems` — `void (const TESBoundObject *, ComparisonItems &)`
 - [ ] `HasRequiredInventoryForCraftingMenu` — `bool (TESObjectREFR *)`
@@ -11830,8 +10173,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/V/VATS.h`](../native/lib/commonlibf4/include/RE/V/VATS.h)
 
-### `RE::VATS`
-
 - [ ] `GetSingleton` — `static VATS *()`
 - [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const ProjectileBeginUpdateEvent &, BSTEventSource<ProjectileBeginUpdateEvent> *)`
 - [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const TESDeathEvent &, BSTEventSource<TESDeathEvent> *)`
@@ -11845,8 +10186,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/W/WeaponAnimationGraphManagerHolder.h`](../native/lib/commonlibf4/include/RE/W/WeaponAnimationGraphManagerHolder.h)
 
-### `RE::WeaponAnimationGraphManagerHolder`
-
 - [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const BSAnimationGraphEvent &, BSTEventSource<BSAnimationGraphEvent> *)`
 
 </details>
@@ -11855,8 +10194,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/W/WorkbenchMenuBase.h</code></summary>
 
 ## [`RE/W/WorkbenchMenuBase.h`](../native/lib/commonlibf4/include/RE/W/WorkbenchMenuBase.h)
-
-### `RE::WorkbenchMenuBase`
 
 - [ ] `BuildCanceled` — `virtual void ()`
 - [ ] `BuildConfirmed` — `virtual void (bool)`
@@ -11883,8 +10220,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/W/Workshop.h`](../native/lib/commonlibf4/include/RE/W/Workshop.h)
 
-### `RE::Workshop`
-
 - [ ] `FindNearestValidWorkshop` — `TESObjectREFR *(const TESObjectREFR &)`
 - [ ] `FreeBuild` — `bool ()`
 - [ ] `GetCurrentPlacementItemData` — `PlacementItemData *()`
@@ -11909,15 +10244,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 - [ ] `UnregisterForWorkshopModeEvent` — `void (BSTEventSink<WorkshopModeEvent> *)`
 - [ ] `UpdateActiveEdit` — `void (const ContextData &, bool)`
 - [ ] `WorkshopCanShowRecipe` — `bool (BGSConstructibleObject *, BGSKeyword *)`
-
-### `RE::Workshop::PlacementItemData`
-
-- [ ] `Set` — `void (TESObjectREFR &)`
-
-### `RE::Workshop::WorkshopMenuNode`
-
-- [ ] `Clear` — `void ()`
-- [ ] `FindAndSetSelectedNode` — `bool (std::uint16_t, std::uint32_t, std::uint16_t &)`
+- [ ] `RE::Workshop::PlacementItemData::Set` — `void (TESObjectREFR &)`
+- [ ] `RE::Workshop::WorkshopMenuNode::Clear` — `void ()`
+- [ ] `RE::Workshop::WorkshopMenuNode::FindAndSetSelectedNode` — `bool (std::uint16_t, std::uint32_t, std::uint16_t &)`
 
 </details>
 
@@ -11925,8 +10254,6 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 <summary><code>RE/W/WorkshopMenu.h</code></summary>
 
 ## [`RE/W/WorkshopMenu.h`](../native/lib/commonlibf4/include/RE/W/WorkshopMenu.h)
-
-### `RE::WorkshopMenu`
 
 - [ ] `CheckAndSetItemForPlacement` — `void ()`
 - [ ] `UpdateButtonText` — `void ()`
