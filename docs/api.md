@@ -52,7 +52,7 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/A/AITimer.h`](../native/lib/commonlibf4/include/RE/A/AITimer.h)
 
-- [ ] `fTimer` — `static float ()`
+- [x] `fTimer` — `static float ()`
 
 </details>
 
@@ -1176,13 +1176,13 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSAwardsSystemUtility.h`](../native/lib/commonlibf4/include/RE/B/BSAwardsSystemUtility.h)
 
-- [ ] `DoClearAward` — `virtual void (std::int32_t)`
-- [ ] `DoDestroy` — `virtual void ()`
-- [ ] `DoGetUltimateAwardEarned` — `virtual bool () const`
-- [ ] `DoInitialize` — `virtual void ()`
-- [ ] `DoRegister` — `virtual void ()`
-- [ ] `DoUnlockAward` — `virtual void (std::int32_t)`
-- [ ] `GetSingleton` — `static BSAwardsSystemUtility &()`
+- [x] `DoClearAward` — `virtual void (std::int32_t)`
+- [x] `DoDestroy` — `virtual void ()`
+- [x] `DoGetUltimateAwardEarned` — `virtual bool () const`
+- [x] `DoInitialize` — `virtual void ()`
+- [x] `DoRegister` — `virtual void ()`
+- [x] `DoUnlockAward` — `virtual void (std::int32_t)`
+- [x] `GetSingleton` — `static BSAwardsSystemUtility &()`
 
 </details>
 
@@ -3693,10 +3693,10 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/B/BSTimer.h`](../native/lib/commonlibf4/include/RE/B/BSTimer.h)
 
-- [ ] `GetSingleton` — `static BSTimer *()`
-- [ ] `QGlobalTimeMultiplier` — `static float ()`
-- [ ] `QGlobalTimeMultiplierTarget` — `static float ()`
-- [ ] `SetGlobalTimeMultiplier` — `void (float, bool)`
+- [x] `GetSingleton` — `static BSTimer *()`
+- [x] `QGlobalTimeMultiplier` — `static float ()`
+- [x] `QGlobalTimeMultiplierTarget` — `static float ()`
+- [x] `SetGlobalTimeMultiplier` — `void (float, bool)`
 
 </details>
 
@@ -4033,9 +4033,9 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 ## [`RE/C/Calendar.h`](../native/lib/commonlibf4/include/RE/C/Calendar.h)
 
-- [ ] `GetHoursPassed` — `float () const noexcept`
-- [ ] `GetMonth` — `std::uint32_t () const noexcept`
-- [ ] `GetSingleton` — `static Calendar *()`
+- [x] `GetHoursPassed` — `float () const noexcept`
+- [x] `GetMonth` — `std::uint32_t () const noexcept`
+- [x] `GetSingleton` — `static Calendar *()`
 
 </details>
 
@@ -6132,11 +6132,11 @@ Events: [CommonLibF4 event candidates](#commonlibf4-event-candidates) · [SDK ev
 
 - [ ] `GetLandLODRoot` — `static NiNode *()`
 - [ ] `GetObjectLODRoot` — `static NiNode *()`
-- [ ] `GetSingleton` — `static Main *()`
+- [x] `GetSingleton` — `static Main *()`
 - [ ] `GetWorldRootNode` — `static SceneGraph *()`
-- [ ] `ProcessEvent` — `virtual BSEventNotifyControl (const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *)`
-- [ ] `QGameDataLoaded` — `static bool ()`
-- [ ] `QGameSystemsShouldUpdate` — `static bool ()`
+- [x] `ProcessEvent` — `virtual BSEventNotifyControl (const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *)`
+- [x] `QGameDataLoaded` — `static bool ()`
+- [x] `QGameSystemsShouldUpdate` — `static bool ()`
 - [ ] `SetCameraFOV` — `void (float)`
 - [ ] `WorldRootCamera` — `static NiCamera *()`
 

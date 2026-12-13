@@ -9,7 +9,7 @@ Update implementation marks in [api.md](api.md). Regenerating that checklist lea
 
 | Subsystem | Marked | Unmarked | Total |
 | --- | ---: | ---: | ---: |
-| [Game state and time](#game-state-and-time) | 0 | 19 | 19 |
+| [Game state and time](#game-state-and-time) | 19 | 0 | 19 |
 | [Game settings and configuration](#game-settings-and-configuration) | 38 | 1 | 39 |
 | [Player and camera](#player-and-camera) | 1 | 38 | 39 |
 | [Actors and character appearance](#actors-and-character-appearance) | 18 | 52 | 70 |
@@ -55,29 +55,31 @@ Update implementation marks in [api.md](api.md). Regenerating that checklist lea
 | [Strings and localization](#strings-and-localization) | 0 | 60 | 60 |
 | [Mathematics, geometry and utilities](#mathematics-geometry-and-utilities) | 0 | 131 | 131 |
 | [Allocation and deallocation operators](#allocation-and-deallocation-operators) | 0 | 828 | 828 |
-| **Total** | **274** | **5312** | **5586** |
+| **Total** | **293** | **5293** | **5586** |
 
 ## Game state and time
 
-- [ ] `RE::AITimer::fTimer` — `static float ()` [AITimer.h]
-- [ ] `RE::BSAwardsSystemUtility::DoClearAward` — `virtual void (std::int32_t)` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::DoDestroy` — `virtual void ()` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::DoGetUltimateAwardEarned` — `virtual bool () const` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::DoInitialize` — `virtual void ()` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::DoRegister` — `virtual void ()` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::DoUnlockAward` — `virtual void (std::int32_t)` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSAwardsSystemUtility::GetSingleton` — `static BSAwardsSystemUtility &()` [BSAwardsSystemUtility.h]
-- [ ] `RE::BSTimer::GetSingleton` — `static BSTimer *()` [BSTimer.h]
-- [ ] `RE::BSTimer::QGlobalTimeMultiplier` — `static float ()` [BSTimer.h]
-- [ ] `RE::BSTimer::QGlobalTimeMultiplierTarget` — `static float ()` [BSTimer.h]
-- [ ] `RE::BSTimer::SetGlobalTimeMultiplier` — `void (float, bool)` [BSTimer.h]
-- [ ] `RE::Calendar::GetHoursPassed` — `float () const noexcept` [Calendar.h]
-- [ ] `RE::Calendar::GetMonth` — `std::uint32_t () const noexcept` [Calendar.h]
-- [ ] `RE::Calendar::GetSingleton` — `static Calendar *()` [Calendar.h]
-- [ ] `RE::Main::GetSingleton` — `static Main *()` [Main.h]
-- [ ] `RE::Main::ProcessEvent` — `virtual BSEventNotifyControl (const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *)` [Main.h]
-- [ ] `RE::Main::QGameDataLoaded` — `static bool ()` [Main.h]
-- [ ] `RE::Main::QGameSystemsShouldUpdate` — `static bool ()` [Main.h]
+See [Game state, time and awards](game-state-and-time.md) for SDK operations and examples.
+
+- [x] `RE::AITimer::fTimer` — `static float ()` [AITimer.h]
+- [x] `RE::BSAwardsSystemUtility::DoClearAward` — `virtual void (std::int32_t)` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::DoDestroy` — `virtual void ()` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::DoGetUltimateAwardEarned` — `virtual bool () const` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::DoInitialize` — `virtual void ()` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::DoRegister` — `virtual void ()` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::DoUnlockAward` — `virtual void (std::int32_t)` [BSAwardsSystemUtility.h]
+- [x] `RE::BSAwardsSystemUtility::GetSingleton` — `static BSAwardsSystemUtility &()` [BSAwardsSystemUtility.h]
+- [x] `RE::BSTimer::GetSingleton` — `static BSTimer *()` [BSTimer.h]
+- [x] `RE::BSTimer::QGlobalTimeMultiplier` — `static float ()` [BSTimer.h]
+- [x] `RE::BSTimer::QGlobalTimeMultiplierTarget` — `static float ()` [BSTimer.h]
+- [x] `RE::BSTimer::SetGlobalTimeMultiplier` — `void (float, bool)` [BSTimer.h]
+- [x] `RE::Calendar::GetHoursPassed` — `float () const noexcept` [Calendar.h]
+- [x] `RE::Calendar::GetMonth` — `std::uint32_t () const noexcept` [Calendar.h]
+- [x] `RE::Calendar::GetSingleton` — `static Calendar *()` [Calendar.h]
+- [x] `RE::Main::GetSingleton` — `static Main *()` [Main.h]
+- [x] `RE::Main::ProcessEvent` — `virtual BSEventNotifyControl (const PositionPlayerEvent &, BSTEventSource<PositionPlayerEvent> *)` [Main.h]
+- [x] `RE::Main::QGameDataLoaded` — `static bool ()` [Main.h]
+- [x] `RE::Main::QGameSystemsShouldUpdate` — `static bool ()` [Main.h]
 
 [Back to subsystems](#api-by-subsystem)
 
