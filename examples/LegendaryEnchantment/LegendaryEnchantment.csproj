@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <PlatformTarget>x64</PlatformTarget>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <Version>1.0.0</Version>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- The host supplies the SDK at runtime. GameForms is part of the local SDK. -->
+        <ProjectReference Include="../../sdk/dotnet/src/F4Forge.Net/F4Forge.Net.csproj" Private="false" />
+    </ItemGroup>
+</Project>

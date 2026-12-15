@@ -16,15 +16,15 @@ the inventory is unavailable.
 From the repository root:
 
 ```powershell
-dotnet build examplers/RichMerchants/RichMerchants.csproj -c Release
+.\examples\RichMerchants\build-archive.ps1
 ```
 
-Copy `examplers/RichMerchants/bin/Release/net10.0/RichMerchants.dll` to
-`Data/F4ForgeNet/RichMerchants/` in an installation with a F4Forge build that
-includes the barter menu and inventory operations. The host
-provides `F4Forge.Net.dll`; only the plugin DLL needs to be copied.
+Extract `examples/RichMerchants/dist/RichMerchants-1.0.0.zip` into the Fallout 4
+directory containing `Fallout4.exe`. The archive contains only
+`Data/F4ForgeNet/RichMerchants.dll`. Use a F4Forge build that
+includes the barter menu and inventory operations.
 
-In Dear Modding UI, open **RichMerchants/RichMerchants → Settings** and set
+In Dear Modding UI, open **RichMerchants → Settings** and set
 **[Merchants] MinimumCaps**. Without the UI, edit the same key in the
 `RichMerchants-*.cfg` file generated under `Data/F4ForgeNet/Config/`.
 The default is `5000`; use `0` to disable future top-ups. The chosen value takes

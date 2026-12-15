@@ -109,7 +109,7 @@ jobs:
           $zipPath = Join-Path $sample "dist/$sampleName-1.0.0.zip"
           $zip = [IO.Compression.ZipFile]::OpenRead($zipPath)
           try {
-              $expectedEntry = "F4ForgeNet/$sampleName/$sampleName.dll"
+              $expectedEntry = "Data/F4ForgeNet/$sampleName.dll"
               if ($zip.Entries.Count -ne 1 -or $zip.Entries[0].FullName -cne $expectedEntry) {
                   throw "Expected the install ZIP to contain only '$expectedEntry'."
               }

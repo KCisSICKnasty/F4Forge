@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-Builds the plugin and writes a ready-to-install ZIP to dist/.
+Builds a single-DLL plugin ZIP in dist/ for extraction next to Fallout4.exe.
 .PARAMETER RestoreSource
 Optional local or remote NuGet source for the SDK package.
 #>
@@ -71,7 +71,7 @@ try {
         [IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
             $archive,
             $dllPath,
-            "F4ForgeNet/$pluginName/$dllName",
+            "Data/F4ForgeNet/$dllName",
             [IO.Compression.CompressionLevel]::Optimal
         ) | Out-Null
     }
