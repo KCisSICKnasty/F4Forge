@@ -23,7 +23,7 @@ auto ReadActorState(Actor& actor, Getter getter)
 // Use the same route definitions for engine actors and standalone test actors.
 // The resolver retains the native reference until the result has been copied.
 template<class Actor, class Resolve, class Describe>
-void RegisterStateRoutes(forms::RouteSet& routes, forms::Session& session, Resolve resolve, Describe describe)
+void RegisterStateRoutes(RouteSet& routes, forms::Session& session, Resolve resolve, Describe describe)
 {
     const auto add = [&](std::string name, auto read) {
         routes.Add(std::move(name), [&session, resolve, read](const DataValue& arguments) -> DataValue {

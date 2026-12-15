@@ -62,7 +62,7 @@ std::uint32_t UpdateController(typename Engine::Actor& actor, Update update)
 }
 
 template<class Engine>
-void RegisterRoutes(forms::RouteSet& routes, forms::Session& session)
+void RegisterRoutes(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
     const auto add = [&](std::string name, auto handler) {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../forms/routes.h"
+#include "route_set.h"
 #include "../threading/game_thread.h"
 #include "components.h"
 #include <memory>
@@ -28,7 +28,7 @@ public:
     }
 
 private:
-    forms::RouteSet registrations_;
+    RouteSet registrations_;
 };
 
 template<void (*Register)(Routes&)>

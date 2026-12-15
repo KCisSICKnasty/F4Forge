@@ -1,5 +1,5 @@
 using System.Text.Json;
-using F4Forge.Net.Objects;
+using F4Forge.Net.Game.World;
 using F4Forge.Testing.Results;
 using F4Forge.Testing.Running;
 
@@ -63,8 +63,7 @@ public sealed class SessionTests : IDisposable
             {
                 "game.state.is_data_loaded" => true,
                 "game.state.should_systems_update" => poll != 5,
-                "forms.player" when poll >= 6 => new FormSnapshot(0x14, 1, "NPC_", "Player", "Player", true, true, false),
-                "forms.reference" => new ReferenceSnapshot(7, 0x1234, 0, new Position(0, 0, 0)),
+                "game.world.get_readiness" => new WorldReadiness(1, poll >= 7),
                 "diagnostics.methods" => new[] { "forms.player", "forms.reference" },
                 _ => throw new InvalidOperationException($"Unexpected call {method} on poll {poll}")
             };
@@ -83,6 +82,7 @@ public sealed class SessionTests : IDisposable
 
         await session.RunAsync(typeof(SessionTests).Assembly, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));
 
+        Assert.True(poll >= 7);
         Assert.Equal(["coc QASmoke", "qqq"], host.Commands);
         // The crashed test already has a result in this run and is not repeated.
         Assert.Equal(["Sample.Passes", "Sample.Skips"], store.ReadResults().Select(result => result.Test));
@@ -109,8 +109,7 @@ public sealed class SessionTests : IDisposable
                 "game.state.is_data_loaded" => true,
                 "ui.is_menu_open" => false,
                 "game.state.should_systems_update" => true,
-                "forms.player" => new FormSnapshot(0x14, 1, "NPC_", "Player", "Player", true, true, false),
-                "forms.reference" => new ReferenceSnapshot(7, 0x1234, 0, new Position(0, 0, 0)),
+                "game.world.get_readiness" => new WorldReadiness(1, true),
                 "diagnostics.methods" => new[] { "forms.player", "forms.reference" },
                 _ => throw new InvalidOperationException($"Unexpected call {method}")
             };

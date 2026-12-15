@@ -108,6 +108,28 @@ void CheckWorld(fixture::Fixture& test)
     check();
     Require(checkedSession == 24 && entries.size() == 5, "Late loading screen closure lost the save.");
 
+    events.Publish("game.menu.changed", {{"menuName", "MainMenu"}, {"opening", true}});
+    loading(true);
+    events.Publish("game.menu.changed", {{"menuName", "MainMenu"}, {"opening", false}});
+    events.Publish("game.player.cell.changed", {});
+    Require(scheduled == 0, "Console travel ignored the loading screen.");
+    available = false;
+    loading(false);
+    check();
+    Require(delayed && entries.size() == 5, "A cell event alone authorized a world.");
+    available = true;
+    check();
+    Require(entries.size() == 6 && entries.back().at("firstEntry") == true && !checkedSession,
+        "Console travel from the main menu did not enter a fresh world.");
+    events.Publish("game.player.cell.changed", {});
+    Require(scheduled == 0, "A later cell change repeated world entry.");
+
+    events.Publish("game.save.loading", {});
+    events.Publish("game.player.cell.changed", {});
+    events.Publish("game.save.loaded", {{"success", true}});
+    events.Publish("game.player.cell.changed", {});
+    Require(scheduled == 0, "A cell change skipped save restoration.");
+
     events.Unsubscribe(ready);
     events.Unsubscribe(unloading);
     world.reset();

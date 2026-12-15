@@ -157,7 +157,7 @@ int main()
     try {
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             f4forge::actors::combat::RegisterRoutes<Engine>(routes, fixture.session);
             Require(fixture.channel.RegisteredMethods().size() == 12, "Incomplete combat routes.");
             fixture.CheckCombat();

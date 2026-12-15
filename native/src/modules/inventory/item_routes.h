@@ -36,7 +36,7 @@ public:
 
 private:
     ItemInstanceBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // The stack the descriptor names; throws if it moved, changed or no longer exists.

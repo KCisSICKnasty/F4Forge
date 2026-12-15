@@ -1,4 +1,7 @@
+using F4Forge.Net.Events;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.UI.Commands;
 
 namespace F4Forge.Net.UI;
 
@@ -17,7 +20,7 @@ public sealed class PrismaView : IDisposable
     internal PrismaView(PluginContext context, Action<string> onMessage)
     {
         _context = context;
-        _readiness = context.Subscribe<ReadyNotification>("prisma.ready", notification =>
+        _readiness = context.Subscribe<PrismaReadyEvent>(notification =>
         {
             if (notification.Scope == _scope)
             {
@@ -29,7 +32,7 @@ public sealed class PrismaView : IDisposable
         });
         try
         {
-            _messages = context.Subscribe<MessageNotification>("prisma.message", notification =>
+            _messages = context.Subscribe<PrismaMessageEvent>(notification =>
             {
                 if (notification.Scope == _scope && Volatile.Read(ref _closed) == 0)
                 {
@@ -52,7 +55,7 @@ public sealed class PrismaView : IDisposable
         {
             // The native view can exist even if receiving its response fails.
             _creationAttempted = true;
-            _context.Messages.Call<bool>("prisma.create", new { Scope = _scope, Path = path });
+            _context.Messages.Execute(new CreatePrismaView(_scope, path));
         }, cancellationToken);
 
     internal void AttachOwnership() => _ownership = _context.Lifetime.Own(DisposeCore);
@@ -82,7 +85,7 @@ public sealed class PrismaView : IDisposable
         return _context.ThreadScheduler.RunAsync(() =>
         {
             ObjectDisposedException.ThrowIf(Volatile.Read(ref _closed) != 0, this);
-            _context.Messages.Call<bool>("prisma.update", new { Scope = _scope, Operation = operation, Message = message });
+            _context.Messages.Execute(new UpdatePrismaView(_scope, operation, message));
         });
     }
 
@@ -111,7 +114,7 @@ public sealed class PrismaView : IDisposable
         {
             if (_creationAttempted)
             {
-                _context.CleanupMessages.Call<bool>("prisma.release", new { Scope = _scope });
+                _context.CleanupMessages.Execute(new ReleasePrismaView(_scope));
             }
         }
         finally
@@ -127,6 +130,12 @@ public sealed class PrismaView : IDisposable
         }
     }
 
-    private sealed record ReadyNotification(string Scope);
-    private sealed record MessageNotification(string Scope, string Message);
+    private sealed record PrismaReadyEvent(string Scope) : IGameEvent
+    {
+        public static string EventName => "prisma.ready";
+    }
+    private sealed record PrismaMessageEvent(string Scope, string Message) : IGameEvent
+    {
+        public static string EventName => "prisma.message";
+    }
 }

@@ -1,4 +1,7 @@
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.UI.Commands;
+using F4Forge.Net.UI.Queries;
 
 namespace F4Forge.Net.UI;
 
@@ -23,7 +26,7 @@ public sealed class GameScaleform
     /// <returns>The copied value.</returns>
     public Task<T> ReadAsync<T>(string menu, string path, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<T>("ui.movie.read", new { Menu = menu, Path = path }), cancellationToken);
+            _context.Messages.Query(new ReadMovieVariable<T>(menu, path)), cancellationToken);
 
     /// <summary>Writes a movie variable on the game thread.</summary>
     /// <param name="menu">Engine menu name.</param>
@@ -34,7 +37,7 @@ public sealed class GameScaleform
     public Task WriteAsync(string menu, string path, object? value, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
         {
-            _context.Messages.Call<bool>("ui.movie.write", new { Menu = menu, Path = path, Value = value });
+            _context.Messages.Execute(new WriteMovieVariable(menu, path, value));
         }, cancellationToken);
 
     /// <summary>Invokes a movie function on the game thread.</summary>
@@ -47,7 +50,7 @@ public sealed class GameScaleform
     public Task<T> InvokeAsync<T>(string menu, string path, object?[] arguments,
         CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<T>("ui.movie.invoke", new { Menu = menu, Path = path, Arguments = arguments }), cancellationToken);
+            _context.Messages.Execute(new InvokeMovieFunction<T>(menu, path, arguments)), cancellationToken);
 
     /// <summary>Invokes a movie function while discarding its return value.</summary>
     /// <param name="menu">Engine menu name.</param>
@@ -58,6 +61,6 @@ public sealed class GameScaleform
     public Task InvokeAsync(string menu, string path, object?[] arguments, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
         {
-            _context.Messages.Call<bool>("ui.movie.invoke", new { Menu = menu, Path = path, Arguments = arguments, DiscardResult = true });
+            _context.Messages.Execute(new InvokeMovieAction(menu, path, arguments));
         }, cancellationToken);
 }

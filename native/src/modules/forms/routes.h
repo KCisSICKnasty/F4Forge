@@ -2,6 +2,7 @@
 
 #include "arguments.h"
 #include "service.h"
+#include "route_set.h"
 #include <cstddef>
 #include <cstdint>
 #include <functional>
@@ -22,20 +23,5 @@ DataValue DescribePage(const FormIds& ids, Page page, const DescribeForm& descri
 
 // Converts form IDs to a wire array.
 DataValue FormIdList(const FormIds& ids);
-
-// Owns a group of channel registrations and removes all of them together.
-class RouteSet final {
-public:
-    explicit RouteSet(Channel& channel);
-    ~RouteSet();
-    RouteSet(const RouteSet&) = delete;
-    RouteSet& operator=(const RouteSet&) = delete;
-
-    void Add(std::string name, Channel::Handler handler);
-
-private:
-    Channel& channel_;
-    std::vector<std::uint64_t> registrations_;
-};
 
 }

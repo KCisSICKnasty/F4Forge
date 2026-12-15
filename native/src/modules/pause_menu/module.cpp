@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../diagnostics/store.h"
 #include "../extensions/transport.h"
 #include "../game_events/vtable_hook.h"
@@ -13,7 +14,7 @@ namespace
 using Value = Scaleform::GFx::Value;
 std::atomic<Channel*> channel = nullptr;
 std::map<std::string, std::string> entries;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 std::uint64_t menuSubscription = 0;
 constexpr auto ListPath = "root.Menu_mc.MainPanel_mc.List_mc";
 using AdvanceHandler = void (*)(RE::IMenu*, float, std::uint64_t);
@@ -168,8 +169,9 @@ void Advance(RE::IMenu* menu, float delta, std::uint64_t time)
     // InitList can replace the entire array after the open notification and
     // again while the menu is alive. Reconcile after the engine advances it.
     game_events::Host().Invoke([&] {
+        // A movie is only borrowed for this frame. Retry at the next game-thread advance.
         auto* owner = channel.load();
-        if (owner == nullptr)
+        if (owner == nullptr || menu == nullptr || !threading::IsGameThread())
         {
             return;
         }
@@ -194,11 +196,12 @@ void WriteAdvance(AdvanceHandler handler)
 void Start(Channel& owner, const std::filesystem::path&)
 {
     channel = &owner;
+    routes = std::make_unique<RouteSet>(owner);
     advanceTable = REL::Relocation<std::uintptr_t>(RE::VTABLE::PauseMenu[0]).address();
     diagnostics::CheckAndInstall("ui.pause.advance", "vtable",
                                  [] { advanceHook.Attach(Advance, ReadAdvance, WriteAdvance); });
     REX::INFO("Pause extensions: movie-advance integration installed (revision 2)");
-    routes.push_back(owner.Add("ui.pause.register", [](const DataValue& request) -> DataValue {
+    routes->Add("ui.pause.register", [](const DataValue& request) -> DataValue {
         const auto scope = request.at("scope").get<std::string>();
         const auto label = request.at("label").get<std::string>();
         if (scope.empty() || label.empty() || entries.contains(scope))
@@ -208,11 +211,11 @@ void Start(Channel& owner, const std::filesystem::path&)
         entries.emplace(scope, label);
         REX::INFO("Pause extensions: registered '{}' ({})", label, scope);
         return true;
-    }));
-    routes.push_back(owner.Add("ui.pause.release", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("ui.pause.release", [](const DataValue& request) -> DataValue {
         entries.erase(request.at("scope").get<std::string>());
         return true;
-    }));
+    });
     menuSubscription = owner.Events().Subscribe("game.menu.changed", [](const DataValue& notification) {
         if (notification.at("menuName") == "PauseMenu" && notification.at("opening").get<bool>())
         {
@@ -234,11 +237,7 @@ void Stop()
         entries.clear();
         return nullptr;
     });
-    for (const auto route : routes)
-    {
-        owner->Remove(route);
-    }
-    routes.clear();
+    routes.reset();
 }
 
 const ComponentRegistration component({"ui.pause.extensions", Start, Stop});

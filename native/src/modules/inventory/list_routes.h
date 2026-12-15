@@ -56,7 +56,7 @@ public:
 
 private:
     ListBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 }

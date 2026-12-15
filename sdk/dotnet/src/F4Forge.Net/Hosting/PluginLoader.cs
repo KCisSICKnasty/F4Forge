@@ -1,9 +1,11 @@
 using System.Reflection;
-using F4Forge.Configuration;
 using F4Forge.Configuration.DearModdingUi;
+using F4Forge.Configuration;
+using F4Forge.Net.Diagnostics.Commands;
 using F4Forge.Net.Diagnostics;
 using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 using F4Forge.Net.Serialization;
 
@@ -297,7 +299,7 @@ internal sealed class PluginLoader(IMessageChannel messages, IEventChannel event
         {
             // Closing a plugin revokes every native path, including diagnostics.
             // Async cleanup must remain safe even if the host is already gone.
-            plugin.Messages.Call<bool>("diagnostics.record", entry);
+            plugin.Messages.Execute(new RecordDiagnostic(entry));
         }
         catch (ObjectDisposedException)
         {

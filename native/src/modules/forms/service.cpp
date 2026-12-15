@@ -67,77 +67,26 @@ std::uint64_t Session::Require(std::uint64_t expected) const
 }
 
 Service::Service(Channel& channel, Session& session, Backend backend)
-    : channel_(channel), session_(session), backend_(std::move(backend))
+    : session_(session), backend_(std::move(backend)), routes_(channel)
 {
-    if (!backend_.describe || !backend_.resolve || !backend_.player || !backend_.reference || !backend_.actorValue || !backend_.setBaseValue) {
+    if (!backend_.describe || !backend_.resolve || !backend_.reference) {
         throw std::invalid_argument("A complete game object backend is required.");
     }
-    // Allocate before publishing callbacks so tracking cannot fail after Add().
-    registrations_.reserve(6);
-    try {
-        Add("forms.describe", [this](const DataValue& arguments) {
-            const auto generation = session_.Require(arguments.contains("session") ? Generation(arguments) : 0);
-            return Describe(backend_.describe(FormId(arguments)), generation);
-        });
-        Add("forms.resolve", [this](const DataValue& arguments) {
-            const auto generation = session_.Require();
-            if (!arguments.contains("editorId")) {
-                Unsigned(arguments, "localId", 0xffffff);
-            }
-            return Describe(backend_.resolve(arguments), generation);
-        });
-        Add("forms.player", [this](const DataValue&) {
-            const auto generation = session_.Require();
-            return Describe(backend_.player(), generation);
-        });
-        Add("forms.reference", [this](const DataValue& arguments) {
-            session_.Require(Generation(arguments));
-            return backend_.reference(FormId(arguments));
-        });
-        Add("forms.actor_value", [this](const DataValue& arguments) {
-            session_.Require(Generation(arguments));
-            session_.Require(Generation(arguments, "actorValueSession"));
-            const auto kind = arguments.at("kind").get<std::string>();
-            ValueKind valueKind;
-            if (kind == "current") {
-                valueKind = ValueKind::Current;
-            } else if (kind == "base") {
-                valueKind = ValueKind::Base;
-            } else if (kind == "permanent") {
-                valueKind = ValueKind::Permanent;
-            } else {
-                throw std::invalid_argument("Unsupported actor value kind.");
-            }
-            return backend_.actorValue(FormId(arguments), FormId(arguments, "actorValueFormId"), valueKind);
-        });
-        Add("forms.set_base_value", [this](const DataValue& arguments) {
-            session_.Require(Generation(arguments));
-            session_.Require(Generation(arguments, "actorValueSession"));
-            const auto value = arguments.at("value").get<float>();
-            if (!std::isfinite(value)) {
-                throw std::invalid_argument("Actor value must be finite.");
-            }
-            backend_.setBaseValue(FormId(arguments), FormId(arguments, "actorValueFormId"), value);
-            return true;
-        });
-    } catch (...) {
-        for (const auto registration : registrations_) {
-            channel_.Remove(registration);
+    routes_.Add("forms.describe", [this](const DataValue& arguments) {
+        const auto generation = session_.Require(arguments.contains("session") ? Generation(arguments) : 0);
+        return Describe(backend_.describe(FormId(arguments)), generation);
+    });
+    routes_.Add("forms.resolve", [this](const DataValue& arguments) {
+        const auto generation = session_.Require();
+        if (!arguments.contains("editorId")) {
+            Unsigned(arguments, "localId", 0xffffff);
         }
-        throw;
-    }
-}
-
-Service::~Service()
-{
-    for (const auto registration : registrations_) {
-        channel_.Remove(registration);
-    }
-}
-
-void Service::Add(std::string name, Channel::Handler handler)
-{
-    registrations_.push_back(channel_.Add(std::move(name), std::move(handler)));
+        return Describe(backend_.resolve(arguments), generation);
+    });
+    routes_.Add("forms.reference", [this](const DataValue& arguments) {
+        session_.Require(Generation(arguments));
+        return backend_.reference(FormId(arguments));
+    });
 }
 
 DataValue Service::Describe(DataValue value, std::uint64_t generation) const

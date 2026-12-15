@@ -29,7 +29,7 @@ private:
     DataValue Change(const DataValue& arguments, bool attach);
 
     ItemModBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 }

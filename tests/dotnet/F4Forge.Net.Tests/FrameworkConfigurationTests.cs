@@ -101,7 +101,7 @@ public sealed partial class FrameworkConfigurationTests : IDisposable
     private FrameworkConfiguration OpenWithPage(bool force = false)
     {
         var configuration = Open(force);
-        new ConfigurationMenu(_channel, _messages.Enqueue).AttachFramework(configuration);
+        new ConfigurationMenu(_channel, _channel, _channel.Serializer, _messages.Enqueue).AttachFramework(configuration);
         return configuration;
     }
 

@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../extensions/transport.h"
 #include "components.h"
 #include "settings.h"
@@ -67,7 +68,7 @@ struct Client
 // addressable for the process lifetime because DMUI has no page unregistration.
 std::map<std::string, Client, std::less<>> clients;
 std::atomic<Channel*> channel = nullptr;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 abi::Api api{};
 abi::Connection connection = abi::Connection::Pending;
 
@@ -443,24 +444,20 @@ void OnMessage(game_events::Runtime&, const game_events::Message& message)
 void Start(Channel& owner, const std::filesystem::path&)
 {
     channel = &owner;
-    routes.reserve(6);
-    routes.push_back(owner.Add("dmui.status", Status));
-    routes.push_back(owner.Add("dmui.client.register", RegisterClient));
-    routes.push_back(owner.Add("dmui.category.register", RegisterCategory));
-    routes.push_back(owner.Add("dmui.page.register", RegisterPage));
-    routes.push_back(owner.Add("dmui.page.update", UpdatePage));
-    routes.push_back(owner.Add("dmui.client.release", Release));
+    routes = std::make_unique<RouteSet>(owner);
+    routes->Add("dmui.status", Status);
+    routes->Add("dmui.client.register", RegisterClient);
+    routes->Add("dmui.category.register", RegisterCategory);
+    routes->Add("dmui.page.register", RegisterPage);
+    routes->Add("dmui.page.update", UpdatePage);
+    routes->Add("dmui.client.release", Release);
 }
 
 void Stop()
 {
     if (auto* owner = channel.exchange(nullptr))
     {
-        for (const auto route : routes)
-        {
-            owner->Remove(route);
-        }
-        routes.clear();
+        routes.reset();
         owner->Dispatch([](const DataValue&) -> DataValue {
             for (auto& [id, client] : clients)
             {

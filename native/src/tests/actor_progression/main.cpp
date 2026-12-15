@@ -166,7 +166,7 @@ int main()
         CheckVisitorFailures();
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             f4forge::actors::progression::RegisterRoutes<Engine>(routes, fixture.session);
             Require(fixture.channel.RegisteredMethods().size() == 13, "Incomplete progression routes.");
             fixture.CheckPerks();

@@ -25,7 +25,7 @@ public:
 private:
     SaveDataStore& store_;
     ResolveFormId resolve_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 }

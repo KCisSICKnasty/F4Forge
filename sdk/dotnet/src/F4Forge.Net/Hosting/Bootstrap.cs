@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using F4Forge.Configuration;
 using F4Forge.Configuration.DearModdingUi;
+using F4Forge.Configuration;
 using F4Forge.Net.Diagnostics;
 using F4Forge.Net.Interop;
 
@@ -47,7 +47,7 @@ internal static unsafe class Bootstrap
                 void Report(string message) => Log(directory, message);
                 _configuration = new FrameworkConfiguration(directory, Report,
                     Environment.GetEnvironmentVariable("F4FORGE_HOT_RELOAD") == "1");
-                var configurationMenu = new ConfigurationMenu(channel, Report);
+                var configurationMenu = new ConfigurationMenu(channel, channel, channel.Serializer, Report);
                 configurationMenu.AttachFramework(_configuration);
                 _loader = new PluginLoader(channel, channel, channel.Serializer, Report, Report,
                     _configuration.PluginHotReloadEnabled, configurationMenu);

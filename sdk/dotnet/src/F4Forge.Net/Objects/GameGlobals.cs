@@ -1,3 +1,6 @@
+using F4Forge.Net.Objects.Commands;
+using F4Forge.Net.Objects.Queries;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Objects;
@@ -22,7 +25,7 @@ public sealed class GameGlobals
     /// <returns>The current value.</returns>
     public Task<float> ReadAsync(string plugin, uint localId, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<float>("forms.global.read", new { Plugin = plugin, LocalId = localId }), cancellationToken);
+            _context.Messages.Query(new GetGlobalValue(plugin, localId)), cancellationToken);
 
     /// <summary>Writes a finite global value on the game thread.</summary>
     /// <param name="plugin">Plugin filename.</param>
@@ -33,6 +36,6 @@ public sealed class GameGlobals
     public Task WriteAsync(string plugin, uint localId, float value, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
         {
-            _context.Messages.Call<bool>("forms.global.write", new { Plugin = plugin, LocalId = localId, Value = value });
+            _context.Messages.Execute(new SetGlobalValue(plugin, localId, value));
         }, cancellationToken);
 }

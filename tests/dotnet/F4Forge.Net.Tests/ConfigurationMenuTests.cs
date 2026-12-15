@@ -25,7 +25,7 @@ public sealed partial class ConfigurationMenuTests : IDisposable
     public async Task PagePicksUpLaterBindingsAndSynchronizesWithTheFile()
     {
         using var ui = new TestUi(_channel);
-        var menu = new ConfigurationMenu(_channel, _errors.Enqueue);
+        var menu = new ConfigurationMenu(_channel, _channel, _channel.Serializer, _errors.Enqueue);
         var lifetime = new PluginLifetime();
         try
         {
@@ -89,7 +89,7 @@ public sealed partial class ConfigurationMenuTests : IDisposable
         {
             var config = new FileConfigStore(Path.Combine(_directory, "Settings.cfg"), _errors.Enqueue, lifetime);
             lifetime.Own(config);
-            new ConfigurationMenu(_channel, _errors.Enqueue).Attach("Example.dll", config, lifetime);
+            new ConfigurationMenu(_channel, _channel, _channel.Serializer, _errors.Enqueue).Attach("Example.dll", config, lifetime);
             var entry = config.Bind("General", "Enabled", false);
             var notifications = 0;
             entry.SettingChanged += (_, _) => Interlocked.Increment(ref notifications);
@@ -129,7 +129,7 @@ public sealed partial class ConfigurationMenuTests : IDisposable
         File.WriteAllText(Path.Combine(root, "config-test"), "");
         File.WriteAllText(Path.Combine(root, "hot-reload-test"), "");
 
-        var menu = new ConfigurationMenu(_channel, _errors.Enqueue);
+        var menu = new ConfigurationMenu(_channel, _channel, _channel.Serializer, _errors.Enqueue);
         await using var loader = new PluginLoader(_channel, _channel, _channel.Serializer, _errors.Enqueue,
             hotReload: true, configurationMenu: menu);
         loader.LoadDirectory(root);

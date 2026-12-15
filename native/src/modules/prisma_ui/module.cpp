@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../extensions/transport.h"
 #include "../threading/game_thread.h"
 #include "PrismaUI_F4_API.h"
@@ -23,7 +24,7 @@ void RegisterListener(const View& view);
 
 Api* api = nullptr;
 std::atomic<Channel*> channel = nullptr;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 constexpr std::size_t MaxViews = 256;
 ViewSlots<View, MaxViews> slots;
 
@@ -155,11 +156,12 @@ Api* FindApi()
 void Start(Channel& owner, const std::filesystem::path&)
 {
     channel = &owner;
-    routes.push_back(owner.Add("prisma.available", [](const DataValue&) -> DataValue {
+    routes = std::make_unique<RouteSet>(owner);
+    routes->Add("prisma.available", [](const DataValue&) -> DataValue {
         extensions::RequireGameThread();
         return FindApi() != nullptr;
-    }));
-    routes.push_back(owner.Add("prisma.create", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("prisma.create", [](const DataValue& request) -> DataValue {
         extensions::RequireGameThread();
         if (FindApi() == nullptr)
         {
@@ -187,8 +189,8 @@ void Start(Channel& owner, const std::filesystem::path&)
         }
         api->Hide(view->handle);
         return true;
-    }));
-    routes.push_back(owner.Add("prisma.update", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("prisma.update", [](const DataValue& request) -> DataValue {
         extensions::RequireGameThread();
         const auto view = slots.Find(request.at("scope").get<std::string>());
         if (!view)
@@ -229,15 +231,15 @@ void Start(Channel& owner, const std::filesystem::path&)
             throw std::invalid_argument("Unknown Prisma view operation.");
         }
         return true;
-    }));
-    routes.push_back(owner.Add("prisma.release", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("prisma.release", [](const DataValue& request) -> DataValue {
         if (const auto view = slots.Find(request.at("scope").get<std::string>()))
         {
             slots.Retire(view->slot);
         }
         ScheduleDestructions();
         return true;
-    }));
+    });
 }
 
 void Stop()
@@ -247,11 +249,7 @@ void Stop()
     {
         return;
     }
-    for (const auto route : routes)
-    {
-        owner->Remove(route);
-    }
-    routes.clear();
+    routes.reset();
     try
     {
         owner->Dispatch([](const DataValue&) -> DataValue {

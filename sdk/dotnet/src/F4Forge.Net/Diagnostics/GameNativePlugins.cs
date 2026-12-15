@@ -1,4 +1,6 @@
+using F4Forge.Net.Diagnostics.Queries;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 
 namespace F4Forge.Net.Diagnostics;
 
@@ -18,5 +20,5 @@ public sealed class GameNativePlugins
     /// <summary>Checks a loaded module by filename without loading it.</summary>
     /// <param name="name">DLL filename, without directory components.</param>
     /// <returns>Whether that native module is loaded.</returns>
-    public bool IsLoaded(string name) => _messages.Call<bool>("runtime.native_plugin_loaded", new { Name = name });
+    public bool IsLoaded(string name) => _messages.Query(new IsNativePluginLoaded(name));
 }

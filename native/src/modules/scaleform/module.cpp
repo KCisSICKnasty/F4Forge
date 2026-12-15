@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../extensions/transport.h"
 #include "components.h"
 #include "conversion.h"
@@ -8,8 +9,7 @@ namespace f4forge::scaleform
 namespace
 {
 using Value = Scaleform::GFx::Value;
-Channel* channel = nullptr;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 
 Scaleform::Ptr<Scaleform::GFx::Movie> Movie(const DataValue& request)
 {
@@ -25,8 +25,8 @@ Scaleform::Ptr<Scaleform::GFx::Movie> Movie(const DataValue& request)
 
 void Start(Channel& owner, const std::filesystem::path&)
 {
-    channel = &owner;
-    routes.push_back(owner.Add("ui.movie.read", [](const DataValue& request) -> DataValue {
+    routes = std::make_unique<RouteSet>(owner);
+    routes->Add("ui.movie.read", [](const DataValue& request) -> DataValue {
         const auto movie = Movie(request);
         Value result;
         if (!movie->GetVariable(&result, request.at("path").get<std::string>().c_str()))
@@ -35,8 +35,8 @@ void Start(Channel& owner, const std::filesystem::path&)
         }
         ConversionBudget budget;
         return Read(result, budget);
-    }));
-    routes.push_back(owner.Add("ui.movie.write", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("ui.movie.write", [](const DataValue& request) -> DataValue {
         const auto movie = Movie(request);
         ConversionBudget budget;
         const auto value = Write<Value>(*movie, request.at("value"), budget);
@@ -45,8 +45,8 @@ void Start(Channel& owner, const std::filesystem::path&)
             throw std::runtime_error("Scaleform variable write failed.");
         }
         return true;
-    }));
-    routes.push_back(owner.Add("ui.movie.invoke", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("ui.movie.invoke", [](const DataValue& request) -> DataValue {
         const auto movie = Movie(request);
         ConversionBudget budget;
         const auto arguments = WriteArguments<Value>(*movie, request.at("arguments"), budget);
@@ -57,21 +57,12 @@ void Start(Channel& owner, const std::filesystem::path&)
             throw std::runtime_error("Scaleform function invocation failed.");
         }
         return request.value("discardResult", false) ? DataValue(true) : Read(result, budget);
-    }));
+    });
 }
 
 void Stop()
 {
-    if (channel == nullptr)
-    {
-        return;
-    }
-    for (const auto route : routes)
-    {
-        channel->Remove(route);
-    }
-    routes.clear();
-    channel = nullptr;
+    routes.reset();
 }
 
 const ComponentRegistration component({"ui.scaleform", Start, Stop});

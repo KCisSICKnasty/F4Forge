@@ -202,16 +202,16 @@ struct Engine {
     }
 };
 
-std::unique_ptr<forms::RouteSet>& ActiveRoutes()
+std::unique_ptr<RouteSet>& ActiveRoutes()
 {
-    static std::unique_ptr<forms::RouteSet> routes;
+    static std::unique_ptr<RouteSet> routes;
     return routes;
 }
 
 const ComponentRegistration component({
     "actors.dialogue",
     [](Channel& channel, const std::filesystem::path&) {
-        auto routes = std::make_unique<forms::RouteSet>(channel);
+        auto routes = std::make_unique<RouteSet>(channel);
         RegisterRoutes<Engine>(*routes, forms::World());
         ActiveRoutes() = std::move(routes);
     },

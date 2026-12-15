@@ -11,7 +11,7 @@ inline std::uint32_t EquipIndex(const DataValue& input)
 }
 
 template<class Engine>
-void RegisterLoadout(forms::RouteSet& routes, forms::Session& session)
+void RegisterLoadout(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
     using Index = typename Engine::Index;

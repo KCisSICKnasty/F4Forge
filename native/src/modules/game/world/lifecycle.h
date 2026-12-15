@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../forms/routes.h"
+#include "route_set.h"
 #include "../../threading/game_thread.h"
 #include <memory>
 #include <optional>
@@ -95,6 +95,12 @@ public:
             }
         });
         Watch("game.player.cell.changed", [this](const DataValue&) {
+            // Console travel from the main menu can skip both F4SE entry messages.
+            // A cell is only a hint. Never skip a load or its co-save restoration.
+            if (phase_ == Phase::Idle && dataReady_)
+            {
+                phase_ = Phase::ProbingEntry;
+            }
             RequestCheck();
         });
     }
@@ -113,6 +119,7 @@ public:
                 RequestCheck(true);
                 return nullptr;
             }
+            phase_ = Phase::Entered;
             ready_ = true;
             const bool firstEntry = !announced_;
             announced_ = true;
@@ -125,6 +132,7 @@ private:
     enum class Phase
     {
         Idle,
+        ProbingEntry,
         Loading,
         Restoring,
         Entered
@@ -145,7 +153,7 @@ private:
 
     void Transition(Phase next)
     {
-        const bool leaving = phase_ != Phase::Idle;
+        const bool leaving = phase_ != Phase::Idle && phase_ != Phase::ProbingEntry;
         phase_ = next;
         ready_ = false;
         announced_ = false;
@@ -163,7 +171,8 @@ private:
 
     bool CanCheck() const
     {
-        return dataReady_ && phase_ == Phase::Entered && !loading_ && !ready_;
+        const bool canEnter = phase_ == Phase::Entered || phase_ == Phase::ProbingEntry;
+        return dataReady_ && canEnter && !loading_ && !ready_;
     }
 
     void RequestCheck(bool delayed = false)
@@ -178,7 +187,7 @@ private:
     }
 
     Channel& channel_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
     Probe probe_;
     Schedule schedule_;
     std::vector<std::uint64_t> subscriptions_;

@@ -1,3 +1,5 @@
+using F4Forge.Net.Objects.Queries;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Objects;
@@ -21,5 +23,5 @@ public sealed class GamePluginFiles
     /// <returns>Whether the plugin is loaded.</returns>
     public Task<bool> IsActiveAsync(string name, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<bool>("forms.plugin_active", new { Name = name }), cancellationToken);
+            _context.Messages.Query(new IsGamePluginActive(name)), cancellationToken);
 }

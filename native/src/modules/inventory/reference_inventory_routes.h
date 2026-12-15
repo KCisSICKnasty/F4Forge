@@ -42,7 +42,7 @@ public:
 
 private:
     ReferenceInventoryBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // Reads {itemFormId, count, oldContainerFormId?, newContainerFormId?}; at least one container is required.

@@ -169,7 +169,7 @@ int main()
     try {
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             f4forge::actors::social::RegisterRoutes<Engine>(routes, fixture.session);
             Require(fixture.channel.RegisteredMethods().size() == 17, "Incomplete social routes.");
             fixture.CheckFactions();

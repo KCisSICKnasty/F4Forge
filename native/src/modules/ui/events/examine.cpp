@@ -1,4 +1,5 @@
 #include "examine.h"
+#include "../../threading/game_thread.h"
 #include "../../game_events/vtable_hook.h"
 #include "../../diagnostics/store.h"
 #include "../../inventory/stacks.h"
@@ -41,7 +42,11 @@ std::optional<ExaminedItem> ReadExaminedItem(RE::ExamineMenu& menu)
 void OnCreateModdedItem(RE::ExamineMenu* menu) noexcept
 {
     ForwardModdedItem(Host(), [&]() -> std::optional<ExaminedItem> {
-        return menu != nullptr ? ReadExaminedItem(*menu) : std::nullopt;
+        // Both snapshots must surround the original call. The menu cannot be queued.
+        if (menu == nullptr || !threading::IsGameThread()) {
+            return std::nullopt;
+        }
+        return ReadExaminedItem(*menu);
     }, [&] {
         hook.Original()(menu);
     });

@@ -1,5 +1,6 @@
 #include "inventory_lists.h"
 #include "inventory_dispatch.h"
+#include "../../game_events/references.h"
 #include <RE/Fallout.h>
 #include <atomic>
 
@@ -97,10 +98,8 @@ public:
     RE::BSEventNotifyControl ProcessEvent(const RE::TESContainerChangedEvent& event, RE::BSTEventSource<RE::TESContainerChangedEvent>*) override
     {
         Host().Invoke([&] {
-            const auto* player = RE::PlayerCharacter::GetSingleton();
-            const auto playerId = player != nullptr ? player->GetFormID() : 0;
-            if (!loading && playerId != 0 &&
-                (event.newContainerFormID == playerId || event.oldContainerFormID == playerId)) {
+            if (!loading &&
+                (event.newContainerFormID == PlayerFormId || event.oldContainerFormID == PlayerFormId)) {
                 DispatchInventoryEvent(Attach);
             }
         });
@@ -169,8 +168,12 @@ const AdapterRegistration adapter({"inventory_lists", [](Runtime& runtime, const
         ++inventoryGeneration;
         loading = false;
     }
-    WatchTriggers();
-    Attach();
+    DispatchInventoryEvent([] {
+        if (!loading) {
+            WatchTriggers();
+            Attach();
+        }
+    });
 }, Stop});
 
 }

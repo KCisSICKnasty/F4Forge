@@ -1,6 +1,6 @@
 #pragma once
 
-#include "saved_declarations.h"
+#include "form_type.h"
 #include "routes.h"
 #include <atomic>
 #include <memory>
@@ -12,7 +12,7 @@ public:
     FormPersistence(Channel& channel, std::shared_ptr<FormCreationRegistry> registry);
     ~FormPersistence();
     void Start();
-    void Add(std::string signature, std::string route, Channel::Handler create);
+    void Add(const FormType& type);
 
 private:
     void Record(const std::string& type, const DataValue& args, std::uint32_t id);
@@ -32,7 +32,7 @@ private:
     std::shared_ptr<FormCreationRegistry> registry_;
     std::shared_ptr<const IDataSerializer> serializer_;
     std::vector<std::uint64_t> subscriptions_;
-    std::map<std::string, Channel::Handler> factories_;
+    std::map<std::string, FormType> types_;
     std::atomic<std::uint64_t> generation_ = 0;
     std::atomic<bool> pending_ = false;
     // Only the game thread may access the current world's records.

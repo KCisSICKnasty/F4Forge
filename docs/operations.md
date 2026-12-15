@@ -104,7 +104,15 @@ Existing operations are organized by purpose:
 | `Inventory` (engine inventory handles) | `FindInventoryHandle`, `GetInventoryHandleItem` | `MergeInventoryHandleStacks` |
 | `Inventory` (default contents edits, in memory only) | — | `AddContainerEntry`, `AddContainerEntries`, `RemoveContainerEntry` |
 | `Inventory` (reference inventory and worn items) | `GetWeightInContainer`, `HasContainer`, `DoArmorSlotsOverlap` | `AddInventoryItem`, `AddWornItem`, `SetItemEquipLocked`, `RemoveAllWornObjects`, `SendContainerChanged` |
-| `Diagnostics/Queries` | `GetDiagnosticOperations`, `GetHookStatuses`, `GetRegisteredMethods` | — |
+| `Objects` (plugin-local and runtime IDs) | `GetFormDescription`, `GetGlobalValue`, `IsGamePluginActive` | `SetGlobalValue` |
+| `Input` | `GetInputState`, `GetControllerState` | — |
+| `Resources` | `ReadResource` | — |
+| `Game/State` | `IsGameDataReady` (F4SE data readiness) | — |
+| `Game/World` | `GetWorldReadiness` (world entry and restoration) | — |
+| `UI` | `IsPrismaAvailable`, `ReadMovieVariable<T>` | `WriteMovieVariable`, `InvokeMovieFunction<T>`, `InvokeMovieAction` |
+| `Papyrus` | — | `SendPapyrusEvent` |
+| `Console` | — | `ExecuteConsoleCommand` |
+| `Diagnostics/Queries` | `GetDiagnosticOperations`, `GetHookStatuses`, `GetRegisteredMethods`, `IsNativePluginLoaded` | — |
 | `Saves` (co-save data, via `GameSaveData`) | `GetSaveData`, `ListSaveDataKeys`, `ListSaveDataPlugins`, `ResolveSavedFormId` | `SetSaveData`, `RemoveSaveData` |
 | `Logging/Commands` | — | `WriteLog` |
 

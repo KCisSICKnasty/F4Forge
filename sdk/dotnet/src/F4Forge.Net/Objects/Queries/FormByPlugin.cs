@@ -18,6 +18,6 @@ public sealed record FormByPlugin<TForm>(string Plugin, uint LocalId) : IFormQue
     /// <inheritdoc />
     public void Validate(IMessageChannel messages)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(Plugin);
+        FormAddress.Validate(messages, Plugin, LocalId, allowRuntimeId: false);
     }
 }

@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../extensions/transport.h"
 #include "components.h"
 #include "integer.h"
@@ -39,23 +40,23 @@ DataValue Read(const Variable& value)
 {
     if (value.is<bool>())
     {
-        return RE::BSScript::get<bool>(value);
+        return {{"kind", "bool"}, {"boolean", RE::BSScript::get<bool>(value)}};
     }
     if (value.is<std::int32_t>())
     {
-        return RE::BSScript::get<std::int32_t>(value);
+        return {{"kind", "int"}, {"integer", RE::BSScript::get<std::int32_t>(value)}};
     }
     if (value.is<float>())
     {
-        return RE::BSScript::get<float>(value);
+        return {{"kind", "float"}, {"number", RE::BSScript::get<float>(value)}};
     }
     if (value.is<RE::BSFixedString>())
     {
-        return std::string(RE::BSScript::get<RE::BSFixedString>(value).c_str());
+        return {{"kind", "string"}, {"text", std::string(RE::BSScript::get<RE::BSFixedString>(value).c_str())}};
     }
     if (value.is<std::nullptr_t>())
     {
-        return nullptr;
+        return {{"kind", "none"}};
     }
     throw std::invalid_argument("Expected a primitive Papyrus value.");
 }
@@ -172,13 +173,14 @@ class Function final : public RE::BSScript::NF_util::NativeFunctionBase
 };
 
 Channel* channel = nullptr;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 std::map<std::string, std::shared_ptr<Binding>> bindings;
 
 void Start(Channel& owner, const std::filesystem::path&)
 {
     channel = &owner;
-    routes.push_back(owner.Add("papyrus.functions.register", [&owner](const DataValue& request) -> DataValue {
+    routes = std::make_unique<RouteSet>(owner);
+    routes->Add("papyrus.functions.register", [&owner](const DataValue& request) -> DataValue {
         extensions::RequireGameThread();
         const auto script = request.at("script").get<std::string>();
         const auto name = request.at("name").get<std::string>();
@@ -208,16 +210,16 @@ void Start(Channel& owner, const std::filesystem::path&)
         function.release();
         bindings.emplace(key, std::move(binding));
         return key;
-    }));
-    routes.push_back(owner.Add("papyrus.functions.release", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("papyrus.functions.release", [](const DataValue& request) -> DataValue {
         const auto found = bindings.find(request.at("key").get<std::string>());
         if (found != bindings.end())
         {
             found->second->active = false;
         }
         return true;
-    }));
-    routes.push_back(owner.Add("papyrus.external.send", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("papyrus.external.send", [](const DataValue& request) -> DataValue {
         extensions::RequireGameThread();
         const auto* papyrus = F4SE::GetPapyrusInterface();
         if (papyrus == nullptr)
@@ -265,7 +267,7 @@ void Start(Channel& owner, const std::filesystem::path&)
         };
         papyrus->GetExternalEventRegistrations(request.at("name").get<std::string>(), &arguments, visitor);
         return true;
-    }));
+    });
 }
 
 void Stop()
@@ -282,11 +284,7 @@ void Stop()
         }
         return nullptr;
     });
-    for (const auto route : routes)
-    {
-        channel->Remove(route);
-    }
-    routes.clear();
+    routes.reset();
     channel = nullptr;
 }
 

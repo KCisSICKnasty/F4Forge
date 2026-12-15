@@ -1,12 +1,14 @@
-using F4Forge.Net.Interop;
+using F4Forge.Net.Events;
 using F4Forge.Net.Plugins;
-using F4Forge.Net.UI.DearModdingUi;
+using F4Forge.Net.Serialization;
 using F4Forge.Net.UI.DearModdingUi.Commands;
 using F4Forge.Net.UI.DearModdingUi.Events;
+using F4Forge.Net.UI.DearModdingUi;
 
 namespace F4Forge.Configuration.DearModdingUi;
 
-internal sealed class ConfigurationPage(ConfigurationMenu menu, NativeChannel channel, ConfigStore config,
+internal sealed class ConfigurationPage(ConfigurationMenu menu, IEventChannel events, IDataSerializer serializer,
+    ConfigStore config,
     PluginLifetime lifetime, ConfigurationMenu.PageRegistration registration, Action<string> report) : IDisposable
 {
     private const int MaximumFields = 128;
@@ -34,7 +36,7 @@ internal sealed class ConfigurationPage(ConfigurationMenu menu, NativeChannel ch
             registration.Category?.Id ?? "", ReadFields(_displayed)));
         config.SettingBound += OnConfigChanged;
         config.SettingChanged += OnConfigChanged;
-        _subscription = channel.Subscribe<SettingChangedEvent>(SettingChangedEvent.EventName, OnUiChanged);
+        _subscription = events.Subscribe<SettingChangedEvent>(OnUiChanged);
     }
 
     internal void Refresh()
@@ -130,7 +132,7 @@ internal sealed class ConfigurationPage(ConfigurationMenu menu, NativeChannel ch
         }
         try
         {
-            var value = control.ReadEdit(edit.Value, channel.Serializer);
+            var value = control.ReadEdit(edit.Value, serializer);
             // DMUI already displays accepted edits. Publishing identical fields
             // would invalidate any other input still pending in the renderer.
             if (config.TrySaveValue(control.Entry, control.Current, value))
@@ -175,7 +177,7 @@ internal sealed class ConfigurationPage(ConfigurationMenu menu, NativeChannel ch
             {
                 continue;
             }
-            bytes += channel.Serializer.Serialize(control.Field).Length;
+            bytes += serializer.Serialize(control.Field).Length;
             if (controls.Count == MaximumFields || bytes > MaximumFieldBytes)
             {
                 break;

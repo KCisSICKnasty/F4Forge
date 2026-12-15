@@ -1,3 +1,5 @@
+using F4Forge.Net.Operations;
+using F4Forge.Net.Papyrus.Commands;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Papyrus;
@@ -25,7 +27,7 @@ public sealed class GamePapyrusEvents
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         return _context.ThreadScheduler.RunAsync(() =>
         {
-            _context.Messages.Call<bool>("papyrus.external.send", new { Name = name, Arguments = arguments });
+            _context.Messages.Execute(new SendPapyrusEvent(name, arguments));
         }, cancellationToken);
     }
 }

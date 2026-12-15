@@ -20,7 +20,7 @@ public:
 
 private:
     ItemHealthBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // Reads a required "health" fraction from 0 to 1.

@@ -1,7 +1,7 @@
-using System.Text.Json;
 using F4Forge.Net.Messaging;
 using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.Serialization;
 using F4Forge.Net.UI.Commands;
 using F4Forge.Net.UI.Queries;
 
@@ -56,7 +56,7 @@ public sealed class GameBarterMenu
     public bool OnButtonEventRelease(string eventName) => _messages.Execute(new OnButtonEventRelease(eventName));
 
     /// <summary>Populates a temporary Scaleform object for the row and copies its fields.</summary>
-    public IReadOnlyDictionary<string, JsonElement> PopulateMenuObj(bool inContainer, uint index) =>
+    public IReadOnlyDictionary<string, DataValue> PopulateMenuObj(bool inContainer, uint index) =>
         _messages.Execute(new PopulateMenuObj(inContainer, index));
 
     /// <summary>

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../forms/arguments.h"
+
 #include "../game/routes.h"
 #include <cmath>
 

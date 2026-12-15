@@ -1,5 +1,7 @@
 using System.Text;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.Resources.Queries;
 
 namespace F4Forge.Net.Resources;
 
@@ -23,7 +25,7 @@ public sealed class GameResources
     public async Task<string?> ReadTextAsync(string path, CancellationToken cancellationToken = default)
     {
         var bytes = await _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<int[]?>("resources.read", new { Path = path }), cancellationToken).ConfigureAwait(false);
+            _context.Messages.Query(new ReadResource(path)), cancellationToken).ConfigureAwait(false);
         if (bytes is null)
         {
             return null;

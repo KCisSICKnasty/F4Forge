@@ -70,7 +70,7 @@ DataValue ProcessDeath(typename Engine::Actor& actor, const Request& request, Ac
 }
 
 template<class Engine>
-void RegisterRoutes(forms::RouteSet& routes, forms::Session& session)
+void RegisterRoutes(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
     using State = typename Engine::LifeState;

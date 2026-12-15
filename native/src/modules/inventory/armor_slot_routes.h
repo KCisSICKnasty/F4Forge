@@ -23,7 +23,7 @@ public:
 private:
     forms::Session& session_;
     ArmorSlotBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 }

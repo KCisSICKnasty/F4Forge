@@ -7,6 +7,20 @@ namespace {
 std::vector<std::string> events;
 bool failSecondSdk = false;
 
+const f4forge::ComponentRegistration infrastructure({
+    "zz.infrastructure",
+    [](auto&, const auto&) { events.push_back("infrastructure.start"); },
+    [] { events.push_back("infrastructure.stop"); },
+    f4forge::ComponentPhase::Infrastructure
+});
+
+const f4forge::ComponentRegistration sources({
+    "a.sources",
+    [](auto&, const auto&) { events.push_back("sources.start"); },
+    [] { events.push_back("sources.stop"); },
+    f4forge::ComponentPhase::EventSources
+});
+
 const f4forge::ComponentRegistration nativeModule({
     "z.native", [](auto& channel, const auto&) {
         events.push_back("native.start");
@@ -55,7 +69,8 @@ int main()
             components.Stop();
             components.Stop();
             const std::vector<std::string> expected{
-                "native.start", "first.start", "second.start", "second.stop", "first.stop", "native.stop"
+                "infrastructure.start", "native.start", "sources.start", "first.start", "second.start",
+                "second.stop", "first.stop", "sources.stop", "native.stop", "infrastructure.stop"
             };
             if (events != expected) {
                 throw std::runtime_error("Component ordering or rollback failed.");

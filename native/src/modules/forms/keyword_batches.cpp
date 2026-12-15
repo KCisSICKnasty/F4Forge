@@ -54,20 +54,13 @@ const FormComponent component("forms.keyword_batches", [](RouteSet& routes) {
     });
     routes.Add("forms.keyword_by_plugin", [](const DataValue& arguments) {
         const auto session = World().Require();
-        const auto plugin = GameFileName(arguments);
         auto* data = RE::TESDataHandler::GetSingleton();
         if (data == nullptr) {
             throw std::runtime_error("Game data is unavailable.");
         }
-        const auto* file = data->LookupModByName(plugin);
-        if (file == nullptr || !file->IsActive()) {
-            return DataValue(nullptr);
-        }
-        const auto localId = RequiredFormId(arguments, "localId");
-        if (localId > (file->IsLight() ? 0xfffU : 0xffffffU)) {
-            throw std::invalid_argument("The local keyword ID exceeds the plugin range.");
-        }
-        return FormResult(data->LookupForm<RE::BGSKeyword>(localId, plugin), session);
+        RequiredFormId(arguments, "localId");
+        auto* form = ResolvePluginForm(*data, arguments);
+        return FormResult(form != nullptr ? form->As<RE::BGSKeyword>() : nullptr, session);
     });
     routes.Add("forms.default_keyword", [](const DataValue& arguments) {
         const auto session = World().Require();

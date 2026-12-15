@@ -1,7 +1,10 @@
 using System.Collections.Concurrent;
 using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.Threading.Commands;
+using F4Forge.Net.Threading.Queries;
 
 namespace F4Forge.Net.Threading;
 
@@ -49,7 +52,7 @@ public sealed class GameThreadScheduler
         {
             return Task.FromCanceled<T>(cancellationToken);
         }
-        if (_messages.Call<bool>("threading.is_game_thread", null))
+        if (_messages.Query(new IsGameThread()))
         {
             try
             {
@@ -87,7 +90,7 @@ public sealed class GameThreadScheduler
                     pending.Dispose();
                 }
             });
-            if (!pending.Task.IsCompleted && !_messages.Call<bool>("threading.enqueue", new { TaskId = pending.Id }))
+            if (!pending.Task.IsCompleted && !_messages.Execute(new EnqueueGameTask(pending.Id)))
             {
                 pending.Fail(new InvalidOperationException("The game-thread dispatcher rejected the task."));
             }
@@ -118,7 +121,7 @@ public sealed class GameThreadScheduler
             return;
         }
         // A notification on the wrong thread must not consume the real dispatch.
-        if (_messages.Call<bool>("threading.is_game_thread", null) &&
+        if (_messages.Query(new IsGameThread()) &&
             _pending.TryRemove(execution.TaskId, out var execute))
         {
             execute();

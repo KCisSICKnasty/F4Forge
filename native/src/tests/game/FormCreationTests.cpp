@@ -1,6 +1,6 @@
 #include "fixture.h"
 #include "../../modules/forms/form_creation.h"
-#include "../../modules/forms/saved_declarations.h"
+#include "../../modules/forms/types/recipe_archive.h"
 
 namespace {
 
@@ -44,7 +44,7 @@ void CheckArchive()
     args["savedFormId"] = recipe;
     args["id"] = "Recipe";
     args["fields"] = fields;
-    FormRecords records{{recipe, ArchivedForm{"COBJ", args, {}}}, {output, decoded}};
+    FormRecords records{{recipe, ArchivedForm{"COBJ", args, {}, nullptr, {.visitFields = VisitRecipeFields}}}, {output, decoded}};
     std::vector<std::uint32_t> restored;
     std::vector<std::uint32_t> failed;
     const auto collect = [&](const ArchivedForm& record) { restored.push_back(record.Id()); };

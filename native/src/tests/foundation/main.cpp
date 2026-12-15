@@ -1,3 +1,5 @@
+#include "../../modules/actors/value_routes.h"
+#include "../../modules/player/player_route.h"
 #include "../../modules/diagnostics/store.h"
 #include "../../modules/forms/service.h"
 #include "../../modules/console/router.h"
@@ -157,15 +159,19 @@ void Objects(std::shared_ptr<const f4forge::IDataSerializer> serializer)
         return id == 0 ? DataValue(nullptr) : DataValue{{"formId", id}, {"type", "ACHR"}};
     };
     backend.resolve = [&](const DataValue&) { return backend.describe(0x14); };
-    backend.player = [&] { return backend.describe(0x14); };
+    const auto playerDescription = [&] { return backend.describe(0x14); };
     backend.reference = [](std::uint32_t id) { return DataValue{{"baseFormId", id}, {"cellFormId", 0}}; };
-    backend.actorValue = [&](std::uint32_t id, std::uint32_t valueId, f4forge::forms::ValueKind kind) {
+    f4forge::actors::ValueBackend values;
+    values.actorValue = [&](std::uint32_t id, std::uint32_t valueId, f4forge::actors::ValueKind kind) {
         Require(id == 0x14 && valueId == 0x2d4, "Actor identities were changed");
-        return kind == f4forge::forms::ValueKind::Base ? base : 100.0F;
+        return kind == f4forge::actors::ValueKind::Base ? base : 100.0F;
     };
-    backend.setBaseValue = [&](std::uint32_t, std::uint32_t, float value) { base = value; };
+    values.setBaseValue = [&](std::uint32_t, std::uint32_t, float value) { base = value; };
     {
         f4forge::forms::Service service(channel, session, backend);
+        f4forge::RouteSet routes(channel);
+        f4forge::player::RegisterPlayer(routes, session, playerDescription);
+        f4forge::actors::RegisterValues(routes, session, values);
         Require(Call(channel, "forms.player", nullptr).at("success") == false, "Objects were accessible before readiness");
         // F4SE can deliver load completion on a loader thread. It must not
         // change which thread is allowed to execute console object operations.
@@ -213,6 +219,8 @@ void Objects(std::shared_ptr<const f4forge::IDataSerializer> serializer)
     }
     Require(Call(channel, "forms.player", nullptr).at("error").at("code") == "method_not_found", "Objects service leaked handlers");
     f4forge::forms::Service restarted(channel, session, backend);
+    f4forge::RouteSet restartedRoutes(channel);
+    f4forge::player::RegisterPlayer(restartedRoutes, session, playerDescription);
     session.Ready(true);
     Require(Call(channel, "forms.player", nullptr).at("success") == true, "Objects service could not restart");
 }

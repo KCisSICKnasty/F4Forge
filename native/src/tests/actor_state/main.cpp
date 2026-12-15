@@ -62,7 +62,7 @@ public:
         arguments = {{"formId", 20}, {"session", session.Require()}};
     }
 
-    void Register(f4forge::forms::RouteSet& routes)
+    void Register(f4forge::RouteSet& routes)
     {
         f4forge::actors::RegisterStateRoutes<TestActor>(routes, session, [this](std::uint32_t id) {
             ++lookups;
@@ -187,7 +187,7 @@ int main()
     try {
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             fixture.Register(routes);
             Require(fixture.channel.RegisteredMethods().size() == 28, "Incomplete actor state routes.");
             fixture.CheckResults();

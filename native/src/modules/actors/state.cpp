@@ -20,16 +20,16 @@ RE::NiPointer<RE::Actor> ResolveActor(std::uint32_t id)
     return actor;
 }
 
-std::unique_ptr<forms::RouteSet>& ActiveRoutes()
+std::unique_ptr<RouteSet>& ActiveRoutes()
 {
-    static std::unique_ptr<forms::RouteSet> routes;
+    static std::unique_ptr<RouteSet> routes;
     return routes;
 }
 
 const ComponentRegistration component({
     "actors.state",
     [](Channel& channel, const std::filesystem::path&) {
-        auto routes = std::make_unique<forms::RouteSet>(channel);
+        auto routes = std::make_unique<RouteSet>(channel);
         RegisterStateRoutes<RE::Actor>(*routes, forms::World(), ResolveActor, forms::Describe);
         ActiveRoutes() = std::move(routes);
     },

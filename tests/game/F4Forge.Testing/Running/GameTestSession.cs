@@ -3,10 +3,8 @@ using System.Reflection;
 using F4Forge.Net.Diagnostics.Queries;
 using F4Forge.Net.Game.State.Queries;
 using F4Forge.Net.Messaging;
-using F4Forge.Net.Objects;
-using F4Forge.Net.Objects.Queries;
+using F4Forge.Net.Game.World.Queries;
 using F4Forge.Net.Operations;
-using F4Forge.Net.Player.Queries;
 using F4Forge.Net.UI.Queries;
 using F4Forge.Testing.Coverage;
 using F4Forge.Testing.Discovery;
@@ -106,7 +104,7 @@ public sealed class GameTestSession
         LoadingScreen,
         MainMenu,
         UpdatesSuspended,
-        WaitingForCell,
+        WaitingForWorld,
         Playing
     }
 
@@ -164,7 +162,7 @@ public sealed class GameTestSession
 
     private Task<WorldState> ReadWorldStateAsync(CancellationToken cancellationToken)
     {
-        if (!_host.Messages.Call<bool>("runtime.data_ready", null))
+        if (!_host.Messages.Query(new IsGameDataReady()))
         {
             return Task.FromResult(WorldState.WaitingForData);
         }
@@ -189,16 +187,14 @@ public sealed class GameTestSession
                 {
                     return WorldState.UpdatesSuspended;
                 }
-                var objects = new GameObjects(_host.Messages);
-                var player = objects.Query(new GetPlayer());
-                return player is not null && _host.Messages.Query(new GetReferenceSnapshot(player)).CellFormId != 0
+                return _host.Messages.Query(new GetWorldReadiness()).IsReady
                     ? WorldState.Playing
-                    : WorldState.WaitingForCell;
+                    : WorldState.WaitingForWorld;
             }
             catch (MessageException)
             {
-                // Form access fails while data or a save is still loading.
-                return WorldState.WaitingForCell;
+                // A live readiness probe can race a load transition.
+                return WorldState.WaitingForWorld;
             }
         }, cancellationToken);
     }

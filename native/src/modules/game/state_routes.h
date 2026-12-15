@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../forms/arguments.h"
+
 #include "routes.h"
 
 namespace f4forge::game::state

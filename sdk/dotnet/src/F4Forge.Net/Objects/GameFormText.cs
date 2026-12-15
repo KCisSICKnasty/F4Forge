@@ -1,3 +1,5 @@
+using F4Forge.Net.Objects.Queries;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Objects;
@@ -22,5 +24,5 @@ public sealed class GameFormText
     /// <returns>Localized description, or empty if the form has no description.</returns>
     public Task<string> ReadDescriptionAsync(string plugin, uint localId, CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<string>("forms.description", new { Plugin = plugin, LocalId = localId }), cancellationToken);
+            _context.Messages.Query(new GetFormDescription(plugin, localId)), cancellationToken);
 }

@@ -1,3 +1,4 @@
+#include "route_set.h"
 #include "../extensions/transport.h"
 #include "components.h"
 #include <Windows.h>
@@ -7,13 +8,12 @@ namespace f4forge::input_state
 {
 namespace
 {
-Channel* channel = nullptr;
-std::vector<std::uint64_t> routes;
+std::unique_ptr<RouteSet> routes;
 
 void Start(Channel& owner, const std::filesystem::path&)
 {
-    channel = &owner;
-    routes.push_back(owner.Add("input.state", [](const DataValue&) -> DataValue {
+    routes = std::make_unique<RouteSet>(owner);
+    routes->Add("input.state", [](const DataValue&) -> DataValue {
         extensions::RequireGameThread();
         const auto* ui = RE::UI::GetSingleton();
         bool paused = ui == nullptr || !game_events::Host().DataReady();
@@ -42,8 +42,8 @@ void Start(Channel& owner, const std::filesystem::path&)
             modifiers |= 4;
         }
         return {{"paused", paused}, {"modifiers", modifiers}};
-    }));
-    routes.push_back(owner.Add("input.controller", [](const DataValue& request) -> DataValue {
+    });
+    routes->Add("input.controller", [](const DataValue& request) -> DataValue {
         const auto index = request.at("index").get<std::uint32_t>();
         if (index >= XUSER_MAX_COUNT)
         {
@@ -62,21 +62,12 @@ void Start(Channel& owner, const std::filesystem::path&)
                 {"buttons", state.Gamepad.wButtons},
                 {"leftX", state.Gamepad.sThumbLX},
                 {"leftY", state.Gamepad.sThumbLY}};
-    }));
+    });
 }
 
 void Stop()
 {
-    if (channel == nullptr)
-    {
-        return;
-    }
-    for (const auto route : routes)
-    {
-        channel->Remove(route);
-    }
-    routes.clear();
-    channel = nullptr;
+    routes.reset();
 }
 
 const ComponentRegistration component({"input.state", Start, Stop});

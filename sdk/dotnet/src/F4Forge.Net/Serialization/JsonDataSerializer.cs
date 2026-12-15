@@ -1,12 +1,22 @@
-using System.Text.Json;
 using System.Text.Json.Serialization.Metadata;
+using System.Text.Json;
 
 namespace F4Forge.Net.Serialization;
 
 /// <summary>The default UTF-8 JSON wire format.</summary>
 public sealed class JsonDataSerializer : IDataSerializer
 {
-    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions Options = CreateOptions();
+
+    private static JsonSerializerOptions CreateOptions()
+    {
+        return new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        {
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+            Converters = { new JsonDataValueConverter() }
+        };
+    }
+
     private bool _hotReload;
 
     internal void EnableHotReload() => Volatile.Write(ref _hotReload, true);
@@ -15,7 +25,7 @@ public sealed class JsonDataSerializer : IDataSerializer
     // declared in a collectible plugin assembly. A distinct resolver also
     // prevents equivalent options from sharing the normal-mode metadata cache.
     private JsonSerializerOptions GetOptions() => Volatile.Read(ref _hotReload)
-        ? new JsonSerializerOptions(JsonSerializerDefaults.Web) { TypeInfoResolver = new DefaultJsonTypeInfoResolver() }
+        ? CreateOptions()
         : Options;
 
     /// <inheritdoc />

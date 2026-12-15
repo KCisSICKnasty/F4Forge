@@ -1,11 +1,13 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using F4Forge.Net.Diagnostics.Commands;
+using F4Forge.Net.Diagnostics;
 using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
-using F4Forge.Net.Serialization;
-using F4Forge.Net.Diagnostics;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.Serialization;
 
 namespace F4Forge.Net.Interop;
 
@@ -196,7 +198,7 @@ internal sealed unsafe class NativeChannel : IMessageChannel, IEventChannel
         var encodedName = Encoding.UTF8.GetBytes(name);
         var handle = GCHandle.Alloc(new Callback(Serializer, handler, DiagnosticTrace.CurrentOwner,
             DiagnosticTrace.CurrentLifetime, name, subscribe,
-            entry => Call<bool>("diagnostics.record", entry)));
+            entry => this.Execute(new RecordDiagnostic(entry))));
         ulong registration = 0;
         var remove = subscribe ? _binding.Unsubscribe : _binding.Remove;
         try

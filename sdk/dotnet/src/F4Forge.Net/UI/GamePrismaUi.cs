@@ -1,4 +1,6 @@
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.UI.Queries;
 
 namespace F4Forge.Net.UI;
 
@@ -20,7 +22,7 @@ public sealed class GamePrismaUi
     /// <returns>Whether a compatible API is available.</returns>
     public Task<bool> IsAvailableAsync(CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<bool>("prisma.available", null), cancellationToken);
+            _context.Messages.Query(new IsPrismaAvailable()), cancellationToken);
 
     /// <summary>Creates a hidden view using a path relative to PrismaUI_F4/views.</summary>
     /// <param name="path">Unique relative HTML path.</param>

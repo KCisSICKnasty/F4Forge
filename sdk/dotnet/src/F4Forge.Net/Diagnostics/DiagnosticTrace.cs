@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using F4Forge.Net.Diagnostics.Commands;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Diagnostics;
@@ -76,7 +78,7 @@ internal static class DiagnosticTrace
 
     internal static T Run<T>(string pluginId, string kind, string name, IMessageChannel messages, Func<T> action)
     {
-        return Run(pluginId, kind, name, entry => messages.Call<bool>("diagnostics.record", entry), action);
+        return Run(pluginId, kind, name, entry => messages.Execute(new RecordDiagnostic(entry)), action);
     }
 
     internal static async Task RunAsync(string? pluginId, string kind, string name,

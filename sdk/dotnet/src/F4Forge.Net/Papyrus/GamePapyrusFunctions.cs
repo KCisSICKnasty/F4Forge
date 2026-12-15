@@ -1,4 +1,5 @@
-using System.Text.Json;
+using F4Forge.Net.Operations;
+using F4Forge.Net.Papyrus.Commands;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Papyrus;
@@ -25,7 +26,7 @@ public sealed class GamePapyrusFunctions
     /// <param name="cancellationToken">Cancels work before it starts.</param>
     /// <returns>A registration owned by the plugin lifetime.</returns>
     public async Task<IDisposable> RegisterAsync(string script, string name, string returnType,
-        string[] parameters, Func<JsonElement[], object?> handler, CancellationToken cancellationToken = default)
+        string[] parameters, Func<PapyrusValue[], object?> handler, CancellationToken cancellationToken = default)
     {
         using var operation = _context.Lifetime.Enter();
         ArgumentException.ThrowIfNullOrWhiteSpace(script);
@@ -34,14 +35,12 @@ public sealed class GamePapyrusFunctions
         ArgumentNullException.ThrowIfNull(handler);
         var signature = parameters.ToArray();
         var callback = "papyrus.managed." + Guid.NewGuid().ToString("N");
-        var registration = _context.Messages.Register<JsonElement[], object?>(callback, handler);
+        var registration = _context.Messages.Register<PapyrusValue[], object?>(callback, handler);
         try
         {
-            var key = await _context.ThreadScheduler.RunAsync(() =>
-                _context.Messages.Call<string>("papyrus.functions.register", new
-                {
-                    Script = script, Name = name, ReturnType = returnType, Parameters = signature, Callback = callback
-                }), cancellationToken).ConfigureAwait(false);
+            var command = new RegisterPapyrusFunction(script, name, returnType, signature, callback);
+            var key = await _context.ThreadScheduler.RunAsync(
+                () => _context.Messages.Execute(command), cancellationToken).ConfigureAwait(false);
             return _context.Lifetime.Own(new Registration(_context, key, registration));
         }
         catch
@@ -63,7 +62,7 @@ public sealed class GamePapyrusFunctions
             }
             try
             {
-                context.CleanupMessages.Call<bool>("papyrus.functions.release", new { Key = key });
+                context.CleanupMessages.Execute(new ReleasePapyrusFunction(key));
             }
             finally
             {

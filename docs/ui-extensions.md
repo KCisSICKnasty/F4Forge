@@ -62,7 +62,7 @@ using F4Forge.Net.Papyrus;
 var functions = new GamePapyrusFunctions(context);
 var registration = await functions.RegisterAsync(
     "MyNativeApi", "Count", "int", ["int"],
-    arguments => arguments[0].GetInt32() + 1,
+    arguments => arguments[0].Integer + 1,
     cancellationToken);
 
 var events = new GamePapyrusEvents(context);
@@ -78,6 +78,17 @@ the SDK does not automatically attach scripts or invent a receiver quest.
 The VM owns registered function objects permanently. Disposing a registration revokes its managed callback;
 the remaining VM stub safely fails subsequent calls. Registration names cannot currently be reused in the same process.
 Shutdown disables bindings before the channel is released, including partial startup rollback.
+
+## Managed callback and menu values
+
+Recompile plugins that use native Papyrus callbacks or barter menu fields.
+Papyrus callbacks receive `PapyrusValue[]`. Read the member for the declared type,
+such as `Integer`, `Boolean`, `Number` or `Text`. The return value is still a primitive
+matching the native signature.
+
+`GameBarterMenu.PopulateMenuObj` returns a dictionary of `F4Forge.Net.Serialization.DataValue`.
+Index arrays by integer and objects by field name. Use `GetString()` or `GetInt32()`
+for those scalar types. The `Value` property exposes the underlying copied value.
 
 ## Pause menu and Scaleform
 

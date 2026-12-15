@@ -34,7 +34,7 @@ private:
     inventory::StackState Target(const DataValue& arguments, const ItemInstance& instance);
 
     EquipmentBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // Reads an optional boolean argument.

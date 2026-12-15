@@ -1,5 +1,7 @@
 using F4Forge.Net.Callbacks;
+using F4Forge.Net.Console.Queries;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 
 namespace F4Forge.Net.Console;
 
@@ -23,7 +25,7 @@ public sealed class GameConsole : IConsole
         ArgumentNullException.ThrowIfNull(handler);
         ValidateAlias(alias);
         var normalizedAlias = alias.ToLowerInvariant();
-        if (!_messages.Call<bool>("console.validate_alias", new { Alias = normalizedAlias }))
+        if (!_messages.Query(new ValidateConsoleAlias(normalizedAlias)))
         {
             throw new InvalidOperationException($"Command alias is unavailable: {alias}");
         }

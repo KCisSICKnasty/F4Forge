@@ -102,6 +102,14 @@ flowchart TD
 
 The build embeds `F4Forge.Net.dll` in `F4Forge.dll` and also produces a standalone SDK assembly for plugin developers to reference.
 
+### Component lifetime
+
+The dispatcher starts in `Infrastructure`. Native modules then register routes and
+observers before `EventSources` starts the engine event runtime. SDKs start last.
+Shutdown and startup rollback follow the reverse order. Names only break ties
+within a phase. Use [RouteSet](../native/src/core/route_set.h) to own a group of
+handlers and release it before destroying their callback state.
+
 ## Shared channel and extension contracts
 
 The SDK uses the existing channels and typed contracts:
@@ -199,7 +207,7 @@ context.Messages.Register<RenameRequest, bool>("myplugin.rename", request =>
 
 The transport passes bytes with an explicit length, including null bytes. UTF-8 JSON is the current
 default implementation, not a transport requirement. JSON conversion is contained in `json_serializer.cpp`
-and `JsonDataSerializer.cs`. Native handlers use `DataValue`, a value tree
+and the managed `Serialization/` directory. Native handlers use `DataValue`, a value tree
 based on nlohmann; alternative encodings must support the same values.
 Method and event names and the format identifier remain UTF-8 strings.
 

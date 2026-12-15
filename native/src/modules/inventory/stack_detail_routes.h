@@ -54,7 +54,7 @@ public:
 
 private:
     StackDetailBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // Reads an optional non-negative finite "scale"; defaults to 1.

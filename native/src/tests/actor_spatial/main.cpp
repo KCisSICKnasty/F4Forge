@@ -148,7 +148,7 @@ int main()
     try {
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             f4forge::actors::spatial::RegisterRoutes<Engine>(routes, fixture.session);
             Require(fixture.channel.RegisteredMethods().size() == 20, "Incomplete spatial routes.");
             fixture.CheckSight();

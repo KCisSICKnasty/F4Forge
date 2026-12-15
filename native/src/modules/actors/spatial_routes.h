@@ -63,7 +63,7 @@ void SetMount(typename Engine::Actor& actor, const DataValue& arguments, std::ui
 }
 
 template<class Engine>
-void RegisterRoutes(forms::RouteSet& routes, forms::Session& session)
+void RegisterRoutes(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
     using Point = typename Engine::Point;

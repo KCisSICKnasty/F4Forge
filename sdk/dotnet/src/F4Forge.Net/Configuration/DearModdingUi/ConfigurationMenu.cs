@@ -1,15 +1,17 @@
 using System.Security.Cryptography;
 using System.Text;
-using F4Forge.Net.Interop;
+using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
 using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
-using F4Forge.Net.UI.DearModdingUi;
+using F4Forge.Net.Serialization;
 using F4Forge.Net.UI.DearModdingUi.Queries;
+using F4Forge.Net.UI.DearModdingUi;
 
 namespace F4Forge.Configuration.DearModdingUi;
 
-internal sealed class ConfigurationMenu(NativeChannel channel, Action<string> report)
+internal sealed class ConfigurationMenu(IMessageChannel messages, IEventChannel events,
+    IDataSerializer serializer, Action<string> report)
 {
     private readonly object _gate = new();
     private readonly Dictionary<string, PageRegistration> _registeredPages = new(StringComparer.Ordinal);
@@ -56,7 +58,7 @@ internal sealed class ConfigurationMenu(NativeChannel channel, Action<string> re
             }
 
             registration = registered ?? registration;
-            page = new ConfigurationPage(this, channel, config, lifetime, registration, report);
+            page = new ConfigurationPage(this, events, serializer, config, lifetime, registration, report);
             page.Register();
             lock (_gate)
             {
@@ -80,11 +82,11 @@ internal sealed class ConfigurationMenu(NativeChannel channel, Action<string> re
         }
     }
 
-    internal DearModdingUiStatus ReadStatus() => channel.Query(new GetDearModdingUiStatus());
+    internal DearModdingUiStatus ReadStatus() => messages.Query(new GetDearModdingUiStatus());
 
     internal void Execute(ICommand<bool> command)
     {
-        if (!channel.Execute(command))
+        if (!messages.Execute(command))
         {
             throw new InvalidOperationException($"Dear Modding UI declined '{command.MethodName}'.");
         }

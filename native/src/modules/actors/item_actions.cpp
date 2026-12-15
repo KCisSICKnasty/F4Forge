@@ -285,16 +285,16 @@ struct Engine {
 static_assert(std::to_underlying(RE::GUN_STATE::kFireSighted) == 8);
 static_assert(std::to_underlying(RE::PACKAGE_OBJECT_TYPE::kHeadtrack) == 29);
 
-std::unique_ptr<forms::RouteSet>& ActiveRoutes()
+std::unique_ptr<RouteSet>& ActiveRoutes()
 {
-    static std::unique_ptr<forms::RouteSet> routes;
+    static std::unique_ptr<RouteSet> routes;
     return routes;
 }
 
 const ComponentRegistration component({
     "actors.item_actions",
     [](Channel& channel, const std::filesystem::path&) {
-        auto routes = std::make_unique<forms::RouteSet>(channel);
+        auto routes = std::make_unique<RouteSet>(channel);
         RegisterItemActions<Engine>(*routes, forms::World());
         RegisterLoadout<Engine>(*routes, forms::World());
         ActiveRoutes() = std::move(routes);

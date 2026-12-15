@@ -36,7 +36,7 @@ public:
 
 private:
     HandleBackend backend_;
-    forms::RouteSet routes_;
+    RouteSet routes_;
 };
 
 // Reads a required 32-bit "handle".

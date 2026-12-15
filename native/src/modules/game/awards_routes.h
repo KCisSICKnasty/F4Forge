@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../forms/arguments.h"
+
 #include "routes.h"
 #include <limits>
 

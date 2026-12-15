@@ -21,85 +21,6 @@ void ReportFailure(std::uint32_t id, std::string_view reason)
     REX::ERROR("Form restoration failed for {:08X}: {}", id, reason);
 }
 
-DataValue CurrentState(const ArchivedForm& record)
-{
-    if (record.type == "GLOB") {
-        if (const auto* global = RE::TESForm::GetFormByID<RE::TESGlobal>(record.Id())) {
-            return global->value;
-        }
-    } else if (record.type == "FLST") {
-        if (const auto* list = RE::TESForm::GetFormByID<RE::BGSListForm>(record.Id())) {
-            auto entries = DataValue::array();
-            list->ForEachForm([&](const RE::TESForm* entry) {
-                entries.push_back(entry->GetFormID());
-                return RE::BSContainer::ForEachResult::kContinue;
-            });
-            return entries;
-        }
-    }
-    return record.state;
-}
-
-bool MatchesLoadedList(const ArchivedForm& record)
-{
-    if (record.type != "FLST" || !record.state.is_array() || record.state.empty()) {
-        return false;
-    }
-    auto* list = RE::TESForm::GetFormByID<RE::BGSListForm>(record.Id());
-    if (!list || list->IsDeleted() || !list->IsCreated()) {
-        return false;
-    }
-
-    // The engine can restore script-added lists itself. Compare raw IDs since
-    // some of their targets may still be waiting for a factory in this pass.
-    auto ids = DataValue::array();
-    for (const auto* entry : list->arrayOfForms) {
-        if (!entry) {
-            return false;
-        }
-        ids.push_back(entry->GetFormID());
-    }
-    if (list->scriptAddedTempForms) {
-        for (const auto id : *list->scriptAddedTempForms) {
-            ids.push_back(id);
-        }
-    }
-    return ids == record.state;
-}
-
-void ApplyState(const ArchivedForm& record, const FormRecords& restored)
-{
-    if (record.state.is_null()) {
-        return;
-    }
-    if (record.type == "GLOB") {
-        if (auto* global = RE::TESForm::GetFormByID<RE::TESGlobal>(record.Id())) {
-            global->value = record.state.get<float>();
-        }
-    } else if (record.type == "FLST" && !MatchesLoadedList(record)) {
-        auto* list = RE::TESForm::GetFormByID<RE::BGSListForm>(record.Id());
-        if (!list) {
-            throw std::runtime_error("Restored list is missing.");
-        }
-        // Materialize links only after all declarations exist, including mutual list references.
-        RE::BSTArray<RE::TESForm*> entries;
-        for (const auto& value : record.state) {
-            const auto id = value.get<std::uint32_t>();
-            if (IsCreatedFormId(id) && !restored.contains(id)) {
-                continue;
-            }
-            if (auto* entry = RE::TESForm::GetFormByID(id); entry && !entry->IsDeleted()) {
-                entries.push_back(entry);
-            }
-        }
-        list->arrayOfForms = std::move(entries);
-        if (list->scriptAddedTempForms) {
-            list->scriptAddedTempForms->clear();
-        }
-        list->scriptAddedFormCount = 0;
-    }
-}
-
 }
 
 FormPersistence::FormPersistence(Channel& channel, std::shared_ptr<FormCreationRegistry> registry) :
@@ -178,10 +99,12 @@ void FormPersistence::SelectSession()
     }
 }
 
-void FormPersistence::Add(std::string signature, std::string route, Channel::Handler create)
+void FormPersistence::Add(const FormType& type)
 {
-    factories_.emplace(signature, create);
-    routes_.Add(std::move(route), [weak = weak_from_this(), signature, create](const DataValue& args) {
+    if (type.signature.size() != 4 || !type.create || !types_.emplace(type.signature, type).second) {
+        throw std::logic_error("Invalid or duplicate form type: " + type.signature);
+    }
+    routes_.Add(type.route, [weak = weak_from_this(), signature = type.signature](const DataValue& args) {
         const auto owner = weak.lock();
         if (!owner) {
             throw std::runtime_error("Form registration is shutting down.");
@@ -190,11 +113,12 @@ void FormPersistence::Add(std::string signature, std::string route, Channel::Han
         if (owner->pending_) {
             throw std::runtime_error("Wait for persistent form restoration to finish.");
         }
+        const auto& definition = owner->types_.at(signature);
         const FormDeclaration request(args);
         const auto persistent = request.lifetime == "Persistent";
         if (persistent) {
             saves::CheckPluginId(request.plugin);
-            ArchivedForm draft{signature, args, {}};
+            ArchivedForm draft{signature, args, {}, nullptr, definition.archive};
             draft.References([&](const DataValue& value) {
                 const auto id = static_cast<std::uint32_t>(ReadUnsigned(value, "reference", UINT32_MAX));
                 if (IsCreatedFormId(id) && !owner->records_.contains(id)) {
@@ -202,7 +126,7 @@ void FormPersistence::Add(std::string signature, std::string route, Channel::Han
                 }
             });
         }
-        const auto result = create(args);
+        const auto result = definition.create(*owner->registry_, args);
         if (persistent) {
             owner->Record(signature, args, RequiredFormId(result, "formId"));
         }
@@ -215,7 +139,7 @@ void FormPersistence::Record(const std::string& type, const DataValue& args, std
     if (records_.contains(id)) {
         return;
     }
-    ArchivedForm record{type, args, {}};
+    ArchivedForm record{type, args, {}, nullptr, types_.at(type).archive};
     record.declaration["savedFormId"] = id;
     record.declaration.erase("referenceSession");
     Store(record);
@@ -242,23 +166,23 @@ FormRecords FormPersistence::Read()
                 continue;
             }
             const std::string input(bytes->begin(), bytes->end());
-            auto record = ArchivedForm::Decode(serializer_->Deserialize(input));
+            const auto decoded = serializer_->Deserialize(input);
+            const auto signature = ReadFormTextField(decoded, "type", 4);
+            const auto& type = types_.at(signature);
+            auto record = ArchivedForm::Decode(decoded, type.archive);
             const auto id = record.Id();
-            if (key != RecordKey(id) || !factories_.contains(record.type)) {
+            if (key != RecordKey(id)) {
                 throw std::invalid_argument("Unknown record type or mismatched archive key.");
             }
             saves::CheckPluginId(FormDeclaration(record.declaration).plugin);
-            if (record.type == "COBJ") {
-                static_cast<void>(RecipeFields(record.declaration.at("fields")));
-            }
             record.References([&](DataValue& value) {
                 const auto reference = static_cast<std::uint32_t>(ReadUnsigned(value, "reference", UINT32_MAX));
                 value = Resolve(reference);
             });
-            if (record.type == "FLST" && record.state.is_array()) {
-                for (auto& value : record.state) {
+            if (type.archive.visitState && !record.state.is_null()) {
+                type.archive.visitState(record.state, [&](DataValue& value) {
                     value = Resolve(value.get<std::uint32_t>());
-                }
+                });
             }
             OwnerCounts owners;
             for (const auto& [owner, count] : record.inventory) {
@@ -314,12 +238,13 @@ void FormPersistence::Restore()
             args["sourceSession"] = session_;
         }
         args["referenceSession"] = session_;
-        if (MatchesLoadedList(record)) {
+        const auto& type = types_.at(record.type);
+        if (type.matches && type.matches(record)) {
             registry_->GetOrCreate(session_, FormDeclaration(args), record.type, args.at("fields"), [&] {
                 return record.Id();
             });
         } else {
-            const auto result = factories_.at(record.type)(args);
+            const auto result = type.create(*registry_, args);
             if (RequiredFormId(result, "formId") != record.Id()) {
                 throw std::runtime_error("Restoration returned an unexpected form ID.");
             }
@@ -329,7 +254,10 @@ void FormPersistence::Restore()
     }, ReportFailure);
     for (const auto& [id, record] : records_) {
         try {
-            ApplyState(record, records_);
+            const auto& type = types_.at(record.type);
+            if (type.restore && !record.state.is_null()) {
+                type.restore(record, records_);
+            }
             RestoreInventory(record);
         } catch (const std::exception& error) {
             ReportFailure(id, error.what());
@@ -342,10 +270,14 @@ void FormPersistence::Restore()
 void FormPersistence::Capture(std::uint32_t itemId, std::uint32_t ownerId)
 {
     const auto found = records_.find(itemId);
-    if (ownerId == 0 || found == records_.end() || found->second.type != "MISC") {
+    if (ownerId == 0 || found == records_.end()) {
         return;
     }
-    auto* item = RE::TESForm::GetFormByID<RE::TESObjectMISC>(itemId);
+    const auto resolve = types_.at(found->second.type).inventoryItem;
+    if (!resolve) {
+        return;
+    }
+    auto* item = resolve(itemId);
     const RE::NiPointer<RE::TESObjectREFR> owner(RE::TESForm::GetFormByID<RE::TESObjectREFR>(ownerId));
     if (!item || !owner || owner->IsDeleted()) {
         return;
@@ -369,11 +301,12 @@ void FormPersistence::CaptureAll()
 {
     SelectSession();
     for (auto& [id, record] : records_) {
-        if (record.type == "FLST" || record.type == "GLOB") {
-            record.state = CurrentState(record);
+        const auto& type = types_.at(record.type);
+        if (type.capture) {
+            record.state = type.capture(record);
             Store(record);
         }
-        if (record.type != "MISC") {
+        if (!type.inventoryItem) {
             continue;
         }
         const auto previous = record.inventory;
@@ -388,10 +321,11 @@ void FormPersistence::CaptureAll()
 
 void FormPersistence::RestoreInventory(const ArchivedForm& record)
 {
-    if (record.type != "MISC" || record.inventory.empty()) {
+    const auto resolve = types_.at(record.type).inventoryItem;
+    if (!resolve || record.inventory.empty()) {
         return;
     }
-    auto* item = RE::TESForm::GetFormByID<RE::TESObjectMISC>(record.Id());
+    auto* item = resolve(record.Id());
     if (item == nullptr) {
         throw std::runtime_error("The restored inventory item is unavailable.");
     }

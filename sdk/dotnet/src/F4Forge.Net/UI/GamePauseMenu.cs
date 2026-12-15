@@ -1,4 +1,7 @@
+using F4Forge.Net.Events;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
+using F4Forge.Net.UI.Commands;
 
 namespace F4Forge.Net.UI;
 
@@ -25,7 +28,7 @@ public sealed class GamePauseMenu
         ArgumentException.ThrowIfNullOrWhiteSpace(label);
         ArgumentNullException.ThrowIfNull(onSelected);
         var scope = Guid.NewGuid().ToString("N");
-        var subscription = _context.Subscribe<SelectionNotification>("ui.pause.selected", async notification =>
+        var subscription = _context.Subscribe<PauseEntrySelectedEvent>(async notification =>
         {
             if (notification.Scope == scope)
             {
@@ -34,7 +37,7 @@ public sealed class GamePauseMenu
         });
         try
         {
-            _context.Messages.Call<bool>("ui.pause.register", new { Scope = scope, Label = label });
+            _context.Messages.Execute(new RegisterPauseEntry(scope, label));
             return _context.Lifetime.Own(new Registration(_context, scope, subscription));
         }
         catch
@@ -44,7 +47,10 @@ public sealed class GamePauseMenu
         }
     }
 
-    private sealed record SelectionNotification(string Scope);
+    private sealed record PauseEntrySelectedEvent(string Scope) : IGameEvent
+    {
+        public static string EventName => "ui.pause.selected";
+    }
 
     private sealed class Registration(PluginContext context, string scope, IDisposable subscription) : IDisposable
     {
@@ -58,7 +64,7 @@ public sealed class GamePauseMenu
             }
             try
             {
-                context.CleanupMessages.Call<bool>("ui.pause.release", new { Scope = scope });
+                context.CleanupMessages.Execute(new ReleasePauseEntry(scope));
             }
             finally
             {

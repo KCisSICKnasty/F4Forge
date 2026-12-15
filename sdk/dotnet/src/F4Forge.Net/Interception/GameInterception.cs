@@ -1,5 +1,7 @@
 using F4Forge.Net.Callbacks;
+using F4Forge.Net.Interception.Commands;
 using F4Forge.Net.Messaging;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Interception;
@@ -37,7 +39,7 @@ public sealed class GameInterception
         Registration? registration = null;
         try
         {
-            var id = _messages.Call<ulong>("interceptors.register", new { Name = name, Method = method });
+            var id = _messages.Execute(new RegisterInterceptor(name, method));
             registration = new Registration(_cleanup, id, callback);
             return _lifetime.Own(registration);
         }
@@ -83,7 +85,7 @@ public sealed class GameInterception
             }
             try
             {
-                cleanup.Call<bool>("interceptors.remove", new { Registration = id });
+                cleanup.Execute(new RemoveInterceptor(id));
             }
             finally
             {

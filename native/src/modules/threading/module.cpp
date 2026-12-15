@@ -32,7 +32,7 @@ void Post(std::function<void()> task, TaskLifetime lifetime)
 // Start the dispatcher before its consumers and stop it after they detach.
 const ComponentRegistration queueComponent({"game_thread.queue",
     [](Channel&, const std::filesystem::path&) { StartGameThreadQueue(); },
-    StopGameThreadQueue});
+    StopGameThreadQueue, ComponentPhase::Infrastructure});
 
 std::vector<std::uint64_t> registrations;
 Channel* activeChannel = nullptr;

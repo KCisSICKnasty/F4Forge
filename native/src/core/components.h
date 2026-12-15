@@ -8,7 +8,9 @@
 namespace f4forge {
 
 enum class ComponentPhase {
+    Infrastructure,
     NativeModules,
+    EventSources,
     Sdk
 };
 

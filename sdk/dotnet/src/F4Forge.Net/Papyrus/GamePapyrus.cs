@@ -1,7 +1,9 @@
 using F4Forge.Net.Events;
 using F4Forge.Net.Messaging;
-using F4Forge.Net.Plugins;
 using F4Forge.Net.Objects;
+using F4Forge.Net.Operations;
+using F4Forge.Net.Papyrus.Commands;
+using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Papyrus;
 
@@ -122,7 +124,7 @@ public sealed class GamePapyrus : IDisposable
         cancellation.Token.ThrowIfCancellationRequested();
         var id = Guid.NewGuid().ToString("N");
         var completion = new TaskCompletionSource<PapyrusValue>(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var subscription = _events.Subscribe<Completion>("papyrus.completed", result =>
+        using var subscription = _events.Subscribe<PapyrusCompletedEvent>(result =>
         {
             if (result.RequestId != id)
             {
@@ -144,11 +146,7 @@ public sealed class GamePapyrus : IDisposable
             {
                 throw new ObjectDisposedException(nameof(GamePapyrus));
             }
-            _messages.Call<bool>("papyrus.begin", new
-            {
-                Scope = _scope, RequestId = id, Operation = operation, ScriptName = scriptName,
-                Name = name, Target = target, Arguments = arguments
-            });
+            _messages.Execute(new BeginPapyrusCall(_scope, id, operation, scriptName, name, target, arguments));
             submitted = true;
             return await completion.Task.WaitAsync(TimeSpan.FromSeconds(30), cancellation.Token).ConfigureAwait(false);
         }
@@ -160,7 +158,7 @@ public sealed class GamePapyrus : IDisposable
             {
                 try
                 {
-                    _messages.Call<bool>("papyrus.forget", new { Scope = _scope, RequestId = id });
+                    _messages.Execute(new ForgetPapyrusCall(_scope, id));
                 }
                 catch (ObjectDisposedException)
                 {
@@ -189,9 +187,12 @@ public sealed class GamePapyrus : IDisposable
         var previouslyUsed = Interlocked.Exchange(ref _used, 2);
         if (previouslyUsed == 1)
         {
-            _cleanup.Call<bool>("papyrus.release", new { Scope = _scope });
+            _cleanup.Execute(new ReleasePapyrusScope(_scope));
         }
     }
 
-    private sealed record Completion(string RequestId, bool Success, PapyrusValue? Value, string? Error);
+    private sealed record PapyrusCompletedEvent(string RequestId, bool Success, PapyrusValue? Value, string? Error) : IGameEvent
+    {
+        public static string EventName => "papyrus.completed";
+    }
 }

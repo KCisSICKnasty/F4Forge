@@ -1,3 +1,4 @@
+#include "../../threading/game_thread.h"
 #include "cells.h"
 #include <RE/Fallout.h>
 
@@ -36,12 +37,9 @@ void Detach()
     changes.Reset();
 }
 
-const AdapterRegistration adapter({"cells", [](Runtime& runtime, const Message& message) {
-    if (message.Is(MessageType::PreLoadGame) || message.Is(MessageType::NewGame)) {
-        changes.Reset();
-    }
-    if (!runtime.DataReady()) {
-        Detach();
+void Attach()
+{
+    if (!Host().DataReady()) {
         return;
     }
     std::lock_guard lock(sourceMutex);
@@ -51,6 +49,21 @@ const AdapterRegistration adapter({"cells", [](Runtime& runtime, const Message& 
             source = static_cast<RE::BSTEventSource<RE::BGSActorCellEvent>*>(player);
             source->RegisterSink(&sink);
         }
+    }
+}
+
+const AdapterRegistration adapter({"cells", [](Runtime& runtime, const Message& message) {
+    if (message.Is(MessageType::PreLoadGame) || message.Is(MessageType::NewGame)) {
+        changes.Reset();
+    }
+    if (!runtime.DataReady()) {
+        Detach();
+        return;
+    }
+    if (threading::IsGameThread()) {
+        Attach();
+    } else {
+        threading::Queue(Attach);
     }
 }, Detach});
 

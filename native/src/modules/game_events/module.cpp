@@ -40,7 +40,8 @@ const f4forge::ComponentRegistration component({
     },
     [] {
         f4forge::game_events::Host().Stop();
-    }
+    },
+    f4forge::ComponentPhase::EventSources
 });
 
 }

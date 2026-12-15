@@ -78,7 +78,7 @@ DataValue Drop(typename Engine::Actor& actor, const DataValue& input)
 }
 
 template<class Engine>
-void RegisterItemActions(forms::RouteSet& routes, forms::Session& session)
+void RegisterItemActions(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
     using PackageType = typename Engine::PackageType;

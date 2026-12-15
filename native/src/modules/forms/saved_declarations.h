@@ -1,6 +1,6 @@
 #pragma once
 
-#include "recipe.h"
+#include "form_creation.h"
 #include "../saves/save_data_store.h"
 #include <functional>
 #include <queue>
@@ -9,11 +9,20 @@ namespace f4forge::forms {
 
 using OwnerCounts = std::map<std::uint32_t, std::uint32_t>;
 
+using VisitReference = std::function<void(DataValue&)>;
+
+struct ArchiveRules {
+    void (*validateState)(const DataValue&) = nullptr;
+    void (*visitFields)(DataValue&, const VisitReference&) = nullptr;
+    void (*visitState)(DataValue&, const VisitReference&) = nullptr;
+};
+
 struct ArchivedForm {
     std::string type;
     DataValue declaration;
     OwnerCounts inventory;
     DataValue state = nullptr;
+    ArchiveRules rules{};
 
     std::uint32_t Id() const { return RequiredFormId(declaration, "savedFormId"); }
 
@@ -27,22 +36,19 @@ struct ArchivedForm {
             {"state", state}, {"inventory", std::move(counts)}};
     }
 
-    static ArchivedForm Decode(const DataValue& data)
+    static ArchivedForm Decode(const DataValue& data, ArchiveRules rules = {})
     {
         if (ReadUnsigned(data.at("version"), "version", UINT32_MAX) != 1 || !data.at("inventory").is_array()) {
             throw std::invalid_argument("Invalid form archive version or inventory.");
         }
         ArchivedForm result{ReadFormTextField(data, "type", 4), data.at("declaration"), {}};
         result.state = data.at("state");
+        result.rules = rules;
         if (!result.state.is_null()) {
-            if (result.type == "FLST" && result.state.is_array()) {
-                for (const auto& value : result.state) {
-                    ReadUnsigned(value, "entry", UINT32_MAX);
-                }
-            } else if (result.type != "GLOB" || !result.state.is_number() ||
-                !std::isfinite(result.state.get<float>())) {
-                throw std::invalid_argument("Invalid saved form state.");
+            if (!rules.validateState) {
+                throw std::invalid_argument("This form type cannot store additional state.");
             }
+            rules.validateState(result.state);
         }
         const FormDeclaration request(result.declaration);
         if (request.lifetime != "Persistent" || !IsCreatedFormId(request.saved)) {
@@ -65,19 +71,8 @@ struct ArchivedForm {
         if (HasFormField(declaration, "sourceId")) {
             visit(declaration.at("sourceId"));
         }
-        if (type != "COBJ") {
-            return;
-        }
-        auto& fields = declaration.at("fields");
-        for (const auto* name : {"createdItemId", "benchKeywordId"}) {
-            if (HasFormField(fields, name)) {
-                visit(fields.at(name));
-            }
-        }
-        if (HasFormField(fields, "requiredItems")) {
-            for (auto& entry : fields.at("requiredItems")) {
-                visit(entry.at("formId"));
-            }
+        if (rules.visitFields) {
+            rules.visitFields(declaration.at("fields"), visit);
         }
     }
 };

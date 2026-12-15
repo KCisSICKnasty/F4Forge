@@ -189,7 +189,7 @@ int main()
     try {
         Fixture fixture;
         {
-            f4forge::forms::RouteSet routes(fixture.channel);
+            f4forge::RouteSet routes(fixture.channel);
             f4forge::actors::dialogue::RegisterRoutes<Engine>(routes, fixture.session);
             Require(fixture.channel.RegisteredMethods().size() == 22, "Incomplete dialogue routes.");
             fixture.CheckSpeech();

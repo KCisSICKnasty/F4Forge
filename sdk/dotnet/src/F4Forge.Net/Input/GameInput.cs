@@ -1,3 +1,5 @@
+using F4Forge.Net.Input.Queries;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Input;
@@ -20,11 +22,11 @@ public sealed class GameInput
     /// <returns>A copied input context.</returns>
     public Task<InputSnapshot> ReadAsync(CancellationToken cancellationToken = default) =>
         _context.ThreadScheduler.RunAsync(() =>
-            _context.Messages.Call<InputSnapshot>("input.state", null), cancellationToken);
+            _context.Messages.Query(new GetInputState()), cancellationToken);
 
     /// <summary>Reads a controller without requiring the game thread.</summary>
     /// <param name="index">Controller index from zero through three.</param>
     /// <returns>A copied state, including disconnected state.</returns>
     public ControllerSnapshot ReadController(int index = 0) =>
-        _context.Messages.Call<ControllerSnapshot>("input.controller", new { Index = index });
+        _context.Messages.Query(new GetControllerState(index));
 }

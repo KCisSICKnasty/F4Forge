@@ -171,11 +171,11 @@ public sealed partial class UiExtensionTests
         using var nested = fixture.Channel.Register<object?, int>("probe.nested", _ => 40);
         using var registration = await new GamePapyrusFunctions(fixture.Context).RegisterAsync(
             "Probe", "Count", "int", ["int"], arguments =>
-                fixture.Context.Messages.Call<int>("probe.nested", null) + arguments[0].GetInt32());
-        Assert.Equal(42, fixture.Channel.Call<int>(callback!, new[] { 2 }));
+                fixture.Context.Messages.Call<int>("probe.nested", null) + arguments[0].Integer);
+        Assert.Equal(42, fixture.Channel.Call<int>(callback!, new[] { new { kind = "int", integer = 2 } }));
         registration.Dispose();
         Assert.True(released);
-        Assert.Throws<MessageException>(() => fixture.Channel.Call<int>(callback!, new[] { 2 }));
+        Assert.Throws<MessageException>(() => fixture.Channel.Call<int>(callback!, new[] { new { kind = "int", integer = 2 } }));
     }
 
     [Fact]

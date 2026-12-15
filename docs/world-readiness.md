@@ -27,7 +27,9 @@ change again. Put engine access inside the scheduled delegate.
 ## Conditions and lifetime
 
 The native monitor observes F4Forge's lifecycle, menu, player cell and form
-events. New games wait for loaded game data. Save loads also require a
+events. New games wait for loaded game data. A player cell change can also start a
+probe from idle, covering console travel such as `coc QASmoke` from the main menu.
+The cell event alone cannot authorize access or skip restoration. Save loads also require a
 successful load and completion of persistent form restoration for the current
 form session. The shared game-thread dispatcher checks the UI, closed main
 and loading menus, the player, the player's parent cell and the forms session.
@@ -90,7 +92,7 @@ xmake run -P native/src/tests/game F4Forge.WorldReadinessTests
 dotnet test tests/dotnet/F4Forge.Net.Tests/F4Forge.Net.Tests.csproj -c Release
 ```
 
-In Fallout 4, verify a new game, a successful save load, fast travel, a
+In Fallout 4, verify console travel from the main menu, a new game, a successful save load, fast travel, a
 return to the main menu and a second save load. Expect one registration
 per entered world and no extra registration from travel. Check cancellation
 by starting a load while a world-dependent task is waiting.

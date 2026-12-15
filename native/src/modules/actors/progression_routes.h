@@ -40,7 +40,7 @@ inline float CheckedValue(float value)
 }
 
 template<class Engine>
-void RegisterRoutes(forms::RouteSet& routes, forms::Session& session)
+void RegisterRoutes(RouteSet& routes, forms::Session& session)
 {
     using Actor = typename Engine::Actor;
 

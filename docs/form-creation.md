@@ -103,6 +103,20 @@ count. The pre-save snapshot of globals and form lists requires a game-thread
 save notification. An old co-save containing only IDs needs the plugin to
 declare its forms again.
 
+## Registering a native record type
+
+Each translation unit in [forms/types](../native/src/modules/forms/types) declares a
+`FormTypeRegistration`. The declaration supplies the four-character signature, the
+stable route and the factory. The host registers these routes at startup and owns
+their lifetime. A duplicate signature fails startup and rolls back the registrations.
+
+Use `ArchiveRules.visitFields` for dependencies that must exist before creation.
+Use `visitState` for saved links that can be restored after all records exist.
+The form list implementation illustrates the latter case. Optional callbacks capture
+and restore state or identify the bound object whose inventory counts are tracked.
+The archive contains only copied values. Each host supplies the callbacks again
+when it decodes a record.
+
 ## In-game checks
 
 Run the suite with the test mod enabled in the selected MO2 profile.

@@ -1,3 +1,5 @@
+using F4Forge.Net.Console.Commands;
+using F4Forge.Net.Operations;
 using F4Forge.Net.Plugins;
 
 namespace F4Forge.Net.Console;
@@ -14,6 +16,6 @@ public static class ConsoleExecutionExtensions
         CancellationToken cancellationToken = default) =>
         context.ThreadScheduler.RunAsync(() =>
         {
-            context.Messages.Call<bool>("console.execute", new { Command = command });
+            context.Messages.Execute(new ExecuteConsoleCommand(command));
         }, cancellationToken);
 }
