@@ -26,11 +26,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git merge-base --is-ancestor HEAD refs/remotes/origin/main
-          if ($LASTEXITCODE -ne 0) {
-              throw "Release tag '$env:GITHUB_REF_NAME' must point to a commit on main."
-          }
-
           $publishedTags = gh api "repos/$env:GITHUB_REPOSITORY/releases" --paginate --jq '.[] | select(.draft == false) | .tag_name'
           if ($LASTEXITCODE -ne 0) {
               throw 'Could not list published releases.'
@@ -54,11 +49,11 @@ jobs:
 
           $changed = $true
           if ($previousTag -like 'v*') {
-              git diff --quiet $previousTag HEAD -- templates/
-              if ($LASTEXITCODE -gt 1) {
+              $changedFiles = @(git diff --name-only $previousTag HEAD -- templates/)
+              if ($LASTEXITCODE -ne 0) {
                   throw "Could not compare templates with '$previousTag'."
               }
-              $changed = $LASTEXITCODE -eq 1
+              $changed = $changedFiles.Count -gt 0
           }
 
           "changed=$($changed.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
@@ -73,31 +68,20 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         shell: pwsh
         run: |
-          $sdkProject = 'sdk/dotnet/src/F4Forge.Net/F4Forge.Net.csproj'
-          $version = dotnet msbuild $sdkProject -nologo -p:Configuration=Release -getProperty:PackageVersion
-          if ($LASTEXITCODE -ne 0 -or $env:GITHUB_REF_NAME -cne "v$version") {
-              throw "Release tag '$env:GITHUB_REF_NAME' must match the SDK package version."
-          }
-          if ([version]($version.Split('-')[0]) -le [version]'0.4.2') {
-              throw 'The updated template version must be newer than the existing NuGet package (0.4.2).'
-          }
-
-          $templateConfigPath = 'templates/F4Forge.Plugin/.template.config/template.json'
-          $templateConfig = Get-Content -LiteralPath $templateConfigPath -Raw | ConvertFrom-Json
-          $templateConfig.symbols.sdkVersion.defaultValue = $version
-          $templateConfig | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $templateConfigPath
-
-          dotnet pack templates/F4Forge.Templates.csproj -c Release -o build/templates "-p:PackageVersion=$version" `
-              "-p:RepositoryUrl=$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY" "-p:RepositoryCommit=$env:GITHUB_SHA"
-          if ($LASTEXITCODE -ne 0) { throw 'Template packaging failed.' }
+          ./scripts/prepare-release.ps1 -Tag $env:GITHUB_REF_NAME -PackTemplates
 
           # Test against the SDK from this commit, even if its release package is not yet on NuGet.
+          $sdkProject = 'sdk/dotnet/src/F4Forge.Net/F4Forge.Net.csproj'
           $sdkFeed = Join-Path $env:RUNNER_TEMP 'f4forge-sdk'
           dotnet pack $sdkProject -c Release -o $sdkFeed -p:PackageId=F4Forge
           if ($LASTEXITCODE -ne 0) { throw 'Local SDK packaging failed.' }
 
           $hive = Join-Path $env:RUNNER_TEMP 'f4forge-template-hive'
-          dotnet new install "build/templates/F4Forge.Templates.$version.nupkg" --debug:custom-hive $hive
+          $packages = @(Get-ChildItem -LiteralPath build/templates -Filter 'F4Forge.Templates.*.nupkg' -File)
+          if ($packages.Count -ne 1) {
+              throw 'Expected exactly one template package.'
+          }
+          dotnet new install $packages[0].FullName --debug:custom-hive $hive
           if ($LASTEXITCODE -ne 0) { throw 'Template installation failed.' }
 
           $sampleName = 'F4Forge-Smoke.Test'
@@ -106,8 +90,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Plugin generation failed.' }
 
           & (Join-Path $sample 'build-archive.ps1') -RestoreSource $sdkFeed
-          $zipPath = Join-Path $sample "dist/$sampleName-1.0.0.zip"
-          $zip = [IO.Compression.ZipFile]::OpenRead($zipPath)
+          $archives = @(Get-ChildItem -LiteralPath (Join-Path $sample 'dist') -Filter "$sampleName-*.zip" -File)
+          if ($archives.Count -ne 1) {
+              throw 'Expected exactly one plugin archive.'
+          }
+          $zip = [IO.Compression.ZipFile]::OpenRead($archives[0].FullName)
           try {
               $expectedEntry = "Data/F4ForgeNet/$sampleName.dll"
               if ($zip.Entries.Count -ne 1 -or $zip.Entries[0].FullName -cne $expectedEntry) {
@@ -153,5 +140,5 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push "build/templates/F4Forge.Templates.${GITHUB_REF_NAME#v}.nupkg" \
+          dotnet nuget push "build/templates/F4Forge.Templates.*.nupkg" \
             --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY" --skip-duplicate

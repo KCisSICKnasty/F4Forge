@@ -1,0 +1,59 @@
+F4Forge 0.3.4
+
+Changes since 0.3.3
+
+F4Forge now lets C# mods save their own data with each save, create persistent items and crafting recipes, and provide in-game settings. The features below are available to mods that use them. Installing the framework alone leaves your merchant balances, items, camera, and game settings unchanged.
+
+UPDATING
+
+- Install the archive with your mod manager or replace Data/F4SE/Plugins/F4Forge.dll. Keep C# plugins in Data/F4ForgeNet/.
+- F4SE and the .NET 10 x64 Runtime are required. Dear Modding UI is optional.
+- Mods that register Papyrus functions through F4Forge need to be rebuilt by their authors for the new callback format.
+
+SETTINGS AND HOT RELOAD
+
+- Supported mods can show their own settings pages in Dear Modding UI with checkboxes, sliders, and lists.
+- Edit individual .cfg files in Data/F4ForgeNet/Config/ while playing. Valid edits apply automatically. If an edit fails, the last working values stay active and Net.log records the problem.
+- Improved saving through virtual file systems used by mod managers.
+- Managed plugin hot reload now has its own setting under F4Forge > Development > Hot Reload. It is off by default and changes take effect after restarting Fallout 4. Configuration files reload independently.
+- Fixed native dependencies staying loaded after a plugin reload.
+
+SAVES, LOADING, AND CUSTOM ITEMS
+
+- Mods can keep separate data for each save in the F4SE co-save and resolve saved record IDs after load-order changes.
+- Mods can create or copy miscellaneous items, keywords, global values, form lists, and crafting recipes for a session or across saves.
+- Persistent records are restored in dependency order. A missing dependency or conflicting record ID no longer risks overwriting an unrelated record.
+- Restores missing quantities of supported custom items in the player's inventory and tracked containers when available. This tracks quantities only. Dropped items and individual stack details cannot be recovered from counts.
+- Added notifications for world entry, unloading, and completed record restoration. Mods can distinguish the first entry into a save from a return after fast travel.
+- Improved detection of world entry when starting a new game, loading a save, or using the coc command from the main menu. Pending actions for an old save are cancelled when you switch worlds.
+
+INVENTORY, CRAFTING, AND TRADING
+
+- Mods can target an individual stack to rename, equip, unequip, drop, or remove items, change their condition, and lock equipment.
+- Added checks for compatible item modifications, support for attaching and removing mods, and the ability to create items with modifications already installed.
+- Added access to container contents, caps, weight, item counts, resistances, armor slots, worn items, and inventory lists.
+- Added notifications for player inventory changes, transfers between containers, equipment changes, crafting, and item modifications at workbenches or in the inspect menu.
+- Fixed missed inventory updates when the player starts with an empty inventory. Fixed item renaming and condition updates that affected only the first matching stack.
+- Mods can inspect the current vendor, prices, caps, and trade lists, handle transfers and investments, and refresh the trade. Changes to vendor caps can now appear in the open barter menu.
+
+NPCS, PLAYER, AND CAMERA
+
+- Expanded support for NPC movement, navigation, AI packages, furniture, mounts, visibility, detection, factions, crime, dialogue, and interactions.
+- Added access to perks, skills, SPECIAL, experience, combat state, damage, death, resurrection, equipment, and 3D updates.
+- Mods can read difficulty, god mode, and immortality, and control first-person visibility and spectator mode.
+- Added camera position, rotation, field of view, free camera, third-person controls, furniture and Pip-Boy modes, and transitions between camera states.
+
+GAME RECORDS, MENUS, AND TIME
+
+- Added tools for finding records by type or source file, reading localized names and descriptions, editing keywords and form lists, checking conditions, and inspecting reference data.
+- Added control over shared record names, local map visibility, and reference persistence. Improved ID validation for regular and light plugins.
+- Added menu registration and status checks, controller and cursor updates, and notifications for menu modes, tutorials, and objects loading or unloading.
+- Added access to game and INI settings, the calendar, AI timer, game speed, loading and update status, player placement, and award provider operations.
+
+STABILITY AND MOD DEVELOPMENT
+
+- Centralized game-thread scheduling, startup order, and cleanup. Improved large save-data transfers and added checks for invalid save records.
+- Added an orderly shutdown hook for Fallout 4 runtime 1.11.240.
+- The C# SDK adds 186 public query types, 177 command types, and 12 game events. Some existing features now have typed operations. Papyrus handlers receive PapyrusValue[] in place of JsonElement[].
+- Added a C# project template, single-DLL packaging, automated in-game testing with Mod Organizer 2 support, and expanded API guides.
+- Two separate examples are available in the repository. RichMerchants tops up the active vendor to a configurable minimum. LegendaryEnchantment demonstrates a persistent Legendary Chip. Neither is included in the framework archive.

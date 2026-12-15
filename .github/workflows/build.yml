@@ -41,16 +41,7 @@ jobs:
       - name: Validate the release tag
         if: github.event_name == 'release' || (github.event_name == 'push' && github.ref_type == 'tag')
         shell: pwsh
-        run: |
-          git merge-base --is-ancestor HEAD refs/remotes/origin/main
-          if ($LASTEXITCODE -ne 0) {
-              throw "Tag '$env:GITHUB_REF_NAME' must point to a commit on main."
-          }
-
-          $version = dotnet msbuild $env:SDK_PROJECT -nologo -getProperty:PackageVersion -p:Configuration=Release
-          if ($LASTEXITCODE -ne 0 -or $env:GITHUB_REF_NAME -cne "v$version") {
-              throw "Tag '$env:GITHUB_REF_NAME' must match SDK package version 'v$version'."
-          }
+        run: ./scripts/prepare-release.ps1 -Tag $env:GITHUB_REF_NAME
 
       - uses: xmake-io/github-action-setup-xmake@v1
         with:
@@ -155,5 +146,5 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
         run: |
-          dotnet nuget push "build/nuget/F4Forge.${GITHUB_REF_NAME#v}.nupkg" \
+          dotnet nuget push "build/nuget/F4Forge.*.nupkg" \
             --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
