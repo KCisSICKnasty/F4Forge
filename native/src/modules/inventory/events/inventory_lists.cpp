@@ -1,4 +1,5 @@
 #include "inventory_lists.h"
+#include "inventory_dispatch.h"
 #include <RE/Fallout.h>
 #include <atomic>
 
@@ -13,12 +14,15 @@ public:
     {
         Host().Invoke([&] {
             const auto owner = event.owner.get();
-            InventoryChanged(Host(), {
+            const InventoryChange change{
                 owner ? owner->GetFormID() : 0,
                 event.changeType.underlying(),
                 event.objAffected != nullptr ? event.objAffected->GetFormID() : 0,
                 event.count,
-                event.stackID});
+                event.stackID};
+            DispatchInventoryEvent([change] {
+                InventoryChanged(Host(), change);
+            });
         });
         return RE::BSEventNotifyControl::kContinue;
     }
@@ -81,7 +85,7 @@ public:
     {
         Host().Invoke([&] {
             if (!loading && event.flags == RE::BGSActorCellEvent::CellFlag::kEnter) {
-                Attach();
+                DispatchInventoryEvent(Attach);
             }
         });
         return RE::BSEventNotifyControl::kContinue;
@@ -97,7 +101,7 @@ public:
             const auto playerId = player != nullptr ? player->GetFormID() : 0;
             if (!loading && playerId != 0 &&
                 (event.newContainerFormID == playerId || event.oldContainerFormID == playerId)) {
-                Attach();
+                DispatchInventoryEvent(Attach);
             }
         });
         return RE::BSEventNotifyControl::kContinue;
@@ -144,6 +148,7 @@ void StopWatchingTriggers()
 
 void Stop()
 {
+    ++inventoryGeneration;
     StopWatchingTriggers();
     Detach();
     loading = false;
@@ -156,10 +161,12 @@ const AdapterRegistration adapter({"inventory_lists", [](Runtime& runtime, const
     }
     if (message.Is(MessageType::PreLoadGame)) {
         loading = true;
+        ++inventoryGeneration;
         Detach();
         return;
     }
     if (message.Is(MessageType::PostLoadGame) || message.Is(MessageType::NewGame)) {
+        ++inventoryGeneration;
         loading = false;
     }
     WatchTriggers();

@@ -1,10 +1,13 @@
+using System.Diagnostics;
 using System.Reflection;
 using F4Forge.Net.Diagnostics.Queries;
+using F4Forge.Net.Game.State.Queries;
 using F4Forge.Net.Messaging;
 using F4Forge.Net.Objects;
 using F4Forge.Net.Objects.Queries;
 using F4Forge.Net.Operations;
 using F4Forge.Net.Player.Queries;
+using F4Forge.Net.UI.Queries;
 using F4Forge.Testing.Coverage;
 using F4Forge.Testing.Discovery;
 using F4Forge.Testing.Hosting;
@@ -97,55 +100,106 @@ public sealed class GameTestSession
                   $"{summary.Timeout} timed out, {summary.Skipped} skipped, {summary.Crashed} crashed.");
     }
 
-    // Data readiness is reported by the framework; world readiness means the player is in a
-    // cell. A run started in-game (for example after a hot reload) skips the start command.
+    private enum WorldState
+    {
+        WaitingForData,
+        LoadingScreen,
+        MainMenu,
+        UpdatesSuspended,
+        WaitingForCell,
+        Playing
+    }
+
     private async Task WaitForWorldAsync(CancellationToken cancellationToken)
     {
         using var startup = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         startup.CancelAfter(TimeSpan.FromSeconds(_settings.StartupTimeoutSeconds));
+        WorldState? previous = null;
         try
         {
-            await WaitUntilAsync(() => Task.FromResult(_host.Messages.Call<bool>("runtime.data_ready", null)), startup.Token);
-            if (!await IsWorldReadyAsync(startup.Token))
+            var command = _settings.StartCommand;
+            var settleTime = TimeSpan.FromSeconds(_settings.SettleSeconds);
+            var playing = new Stopwatch();
+            while (true)
             {
-                if (_settings.StartCommand is { Length: > 0 } command)
+                startup.Token.ThrowIfCancellationRequested();
+                var state = await ReadWorldStateAsync(startup.Token);
+                if (state != previous)
                 {
-                    _host.Log($"In-game tests: starting the world with '{command}'.");
-                    await _host.ExecuteConsoleCommandAsync(command, startup.Token);
+                    _host.Log($"In-game tests: world state changed to {state}.");
                 }
-                await WaitUntilAsync(() => IsWorldReadyAsync(startup.Token), startup.Token);
+                if (state == WorldState.Playing)
+                {
+                    // Never start a second world after a hot reload or a manual load.
+                    command = null;
+                    playing.Start();
+                    if (playing.Elapsed >= settleTime)
+                    {
+                        _host.Log("In-game tests: loading menus closed and game systems updating.");
+                        return;
+                    }
+                }
+                else
+                {
+                    playing.Reset();
+                    // The menu can appear briefly while another load is already starting.
+                    if (state == WorldState.MainMenu && previous == state && command is { Length: > 0 })
+                    {
+                        _host.Log($"In-game tests: starting the world with '{command}'.");
+                        await _host.ExecuteConsoleCommandAsync(command, startup.Token);
+                        _host.Log("In-game tests: start command submitted.");
+                        command = null;
+                    }
+                }
+                previous = state;
+                await Task.Delay(PollInterval, startup.Token);
             }
-            await Task.Delay(TimeSpan.FromSeconds(_settings.SettleSeconds), startup.Token);
         }
         catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
         {
-            throw new TimeoutException($"The game world was not ready within {_settings.StartupTimeoutSeconds} s.");
+            throw new TimeoutException($"The game world was not ready within {_settings.StartupTimeoutSeconds} s. " +
+                $"Last observed state: {previous?.ToString() ?? "unknown"}.");
         }
     }
 
-    private Task<bool> IsWorldReadyAsync(CancellationToken cancellationToken)
+    private Task<WorldState> ReadWorldStateAsync(CancellationToken cancellationToken)
     {
+        if (!_host.Messages.Call<bool>("runtime.data_ready", null))
+        {
+            return Task.FromResult(WorldState.WaitingForData);
+        }
         return _host.RunOnGameThreadAsync(() =>
         {
             try
             {
+                // A player cell can already exist while the loading screen still pumps messages.
+                if (!_host.Messages.Query(new IsGameDataLoaded()))
+                {
+                    return WorldState.WaitingForData;
+                }
+                if (_host.Messages.Query(new IsMenuOpen("LoadingMenu")))
+                {
+                    return WorldState.LoadingScreen;
+                }
+                if (_host.Messages.Query(new IsMenuOpen("MainMenu")))
+                {
+                    return WorldState.MainMenu;
+                }
+                if (!_host.Messages.Query(new ShouldGameSystemsUpdate()))
+                {
+                    return WorldState.UpdatesSuspended;
+                }
                 var objects = new GameObjects(_host.Messages);
                 var player = objects.Query(new GetPlayer());
-                return player is not null && _host.Messages.Query(new GetReferenceSnapshot(player)).CellFormId != 0;
+                return player is not null && _host.Messages.Query(new GetReferenceSnapshot(player)).CellFormId != 0
+                    ? WorldState.Playing
+                    : WorldState.WaitingForCell;
             }
             catch (MessageException)
             {
                 // Form access fails while data or a save is still loading.
-                return false;
+                return WorldState.WaitingForCell;
             }
         }, cancellationToken);
-    }
-
-    private static async Task WaitUntilAsync(Func<Task<bool>> condition, CancellationToken cancellationToken)
-    {
-        while (!await condition())
-        {
-            await Task.Delay(PollInterval, cancellationToken);
-        }
     }
 }

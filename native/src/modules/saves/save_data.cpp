@@ -1,4 +1,5 @@
 #include "save_data_routes.h"
+#include "native_store.h"
 #include "record_reader.h"
 #include "components.h"
 #include <F4SE/F4SE.h>
@@ -88,4 +89,15 @@ const ComponentRegistration component({"saves.data",
     }});
 
 }
+
+SaveDataStore& NativeStore() noexcept
+{
+    return store;
+}
+
+std::optional<std::uint32_t> ResolveSavedFormId(std::uint32_t id)
+{
+    return Resolve(id);
+}
+
 }

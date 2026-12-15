@@ -41,14 +41,33 @@ public sealed class SessionTests : IDisposable
     [Fact]
     public async Task StartsTheWorldRunsPendingTestsAndQuits()
     {
-        var worldStarted = false;
-        var host = new FakeGameTestHost((method, _) => method switch
+        var poll = 0;
+        var host = new FakeGameTestHost((method, arguments) =>
         {
-            "runtime.data_ready" => true,
-            "forms.player" => worldStarted ? new FormSnapshot(0x14, 1, "NPC_", "Player", "Player", true, true, false) : null,
-            "forms.reference" => new ReferenceSnapshot(7, 0x1234, 0, new Position(0, 0, 0)),
-            "diagnostics.methods" => new[] { "forms.player", "forms.reference" },
-            _ => throw new InvalidOperationException($"Unexpected call {method}")
+            if (method == "runtime.data_ready")
+            {
+                poll++;
+                return true;
+            }
+            if (method == "ui.is_menu_open")
+            {
+                var menu = JsonSerializer.SerializeToElement(arguments).GetProperty("MenuName").GetString();
+                return menu switch
+                {
+                    "MainMenu" => poll <= 3,
+                    "LoadingMenu" => poll == 4,
+                    _ => throw new InvalidOperationException($"Unexpected menu {menu}")
+                };
+            }
+            return method switch
+            {
+                "game.state.is_data_loaded" => true,
+                "game.state.should_systems_update" => poll != 5,
+                "forms.player" when poll >= 6 => new FormSnapshot(0x14, 1, "NPC_", "Player", "Player", true, true, false),
+                "forms.reference" => new ReferenceSnapshot(7, 0x1234, 0, new Position(0, 0, 0)),
+                "diagnostics.methods" => new[] { "forms.player", "forms.reference" },
+                _ => throw new InvalidOperationException($"Unexpected call {method} on poll {poll}")
+            };
         });
         var store = new GameTestResultStore(_directory);
         store.AppendResult(CoverageTests.Result("Sample.Passes", GameTestStatus.Crashed, [], []));
@@ -62,13 +81,7 @@ public sealed class SessionTests : IDisposable
         };
         var session = new GameTestSession(host, settings, store);
 
-        var running = session.RunAsync(typeof(SessionTests).Assembly, CancellationToken.None);
-        while (!host.Commands.Contains("coc QASmoke"))
-        {
-            await Task.Delay(10);
-        }
-        worldStarted = true;
-        await running.WaitAsync(TimeSpan.FromSeconds(10));
+        await session.RunAsync(typeof(SessionTests).Assembly, CancellationToken.None).WaitAsync(TimeSpan.FromSeconds(10));
 
         Assert.Equal(["coc QASmoke", "qqq"], host.Commands);
         // The crashed test already has a result in this run and is not repeated.
@@ -77,5 +90,43 @@ public sealed class SessionTests : IDisposable
         Assert.Equal(1, done.RootElement.GetProperty("skipped").GetInt32());
         Assert.Equal(1, done.RootElement.GetProperty("crashed").GetInt32());
         Assert.True(File.Exists(Path.Combine(_directory, "coverage.json")));
+    }
+
+    [Fact]
+    public async Task LoadingWorldDoesNotTriggerAnotherStartCommand()
+    {
+        var loading = true;
+        var host = new FakeGameTestHost((method, _) =>
+        {
+            if (method == "ui.is_menu_open" && loading)
+            {
+                loading = false;
+                return true;
+            }
+            return method switch
+            {
+                "runtime.data_ready" => true,
+                "game.state.is_data_loaded" => true,
+                "ui.is_menu_open" => false,
+                "game.state.should_systems_update" => true,
+                "forms.player" => new FormSnapshot(0x14, 1, "NPC_", "Player", "Player", true, true, false),
+                "forms.reference" => new ReferenceSnapshot(7, 0x1234, 0, new Position(0, 0, 0)),
+                "diagnostics.methods" => new[] { "forms.player", "forms.reference" },
+                _ => throw new InvalidOperationException($"Unexpected call {method}")
+            };
+        });
+        var store = new GameTestResultStore(_directory);
+        var settings = new GameTestRunSettings
+        {
+            Filter = ["Sample.Skips"],
+            StartCommand = "coc QASmoke",
+            SettleSeconds = 0,
+            StartupTimeoutSeconds = 5
+        };
+        var session = new GameTestSession(host, settings, store);
+        await session.RunAsync(typeof(SessionTests).Assembly, CancellationToken.None);
+
+        Assert.Equal(["qqq"], host.Commands);
+        Assert.Equal(GameTestStatus.Skipped, Assert.Single(store.ReadResults()).Status);
     }
 }

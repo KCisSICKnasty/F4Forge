@@ -1,4 +1,5 @@
 #include "containers.h"
+#include "inventory_dispatch.h"
 #include <RE/Fallout.h>
 
 namespace f4forge::game_events {
@@ -9,8 +10,11 @@ public:
     RE::BSEventNotifyControl ProcessEvent(const RE::TESContainerChangedEvent& event, RE::BSTEventSource<RE::TESContainerChangedEvent>*) override
     {
         Host().Invoke([&] {
-            ContainerChanged(Host(), {event.oldContainerFormID, event.newContainerFormID,
-                event.baseObjectFormID, event.itemCount, event.referenceFormID});
+            const ContainerChange change{event.oldContainerFormID, event.newContainerFormID,
+                event.baseObjectFormID, event.itemCount, event.referenceFormID};
+            DispatchInventoryEvent([change] {
+                ContainerChanged(Host(), change);
+            });
         });
         return RE::BSEventNotifyControl::kContinue;
     }
