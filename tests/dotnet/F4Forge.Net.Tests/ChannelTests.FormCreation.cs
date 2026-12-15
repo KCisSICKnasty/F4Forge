@@ -1,4 +1,5 @@
 using System.Text.Json;
+using F4Forge.Net.Game.World;
 using F4Forge.Net.Objects;
 using F4Forge.Net.Objects.Definitions;
 using F4Forge.Net.Plugins;
@@ -24,6 +25,7 @@ public sealed partial class ChannelTests
         var forms = new GameForms(context);
         var calls = 0;
         JsonElement request = default;
+        using var world = RegisterReadyWorld();
         using var thread = _channel.Register<object?, bool>("threading.is_game_thread", _ => true);
         using var create = _channel.Register<JsonElement, FormSnapshot>("forms.create_misc", args =>
         {
@@ -58,6 +60,7 @@ public sealed partial class ChannelTests
     [Fact]
     public async Task CreationWithoutSourceSupportsEachDefinition()
     {
+        using var world = RegisterReadyWorld();
         var forms = new GameForms(FormsContext());
         using var thread = _channel.Register<object?, bool>("threading.is_game_thread", _ => true);
         using var keyword = _channel.Register<JsonElement, FormSnapshot>("forms.create_kywd", args =>
@@ -89,6 +92,7 @@ public sealed partial class ChannelTests
     [Fact]
     public async Task PersistentDeclarationReusesSavedIdentityAndRejectsInvalidData()
     {
+        using var world = RegisterReadyWorld();
         var forms = new GameForms(FormsContext());
         byte[]? saved = null;
         var calls = 0;
@@ -125,6 +129,7 @@ public sealed partial class ChannelTests
     [Fact]
     public async Task RecipesSendScopedIdsAndRejectMixedSessionsAndInvalidIngredients()
     {
+        using var world = RegisterReadyWorld();
         var context = FormsContext();
         var forms = new GameForms(context);
         var calls = 0;
@@ -169,6 +174,7 @@ public sealed partial class ChannelTests
     [Fact]
     public async Task InvalidAndCancelledRequestsNeverReachRegistration()
     {
+        using var world = RegisterReadyWorld();
         var forms = new GameForms(FormsContext());
         using var thread = _channel.Register<object?, bool>("threading.is_game_thread", _ => true);
         var definition = new MiscItemDefinition { Id = "Chip", Lifetime = FormLifetime.Session };
@@ -181,5 +187,10 @@ public sealed partial class ChannelTests
             await forms.CreateAsync(definition with { Value = -1 }));
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
             await forms.CreateAsync(definition, new CancellationToken(true)));
+    }
+
+    private IDisposable RegisterReadyWorld()
+    {
+        return _channel.Register<object?, WorldReadiness>("game.world.get_readiness", _ => new WorldReadiness(1, true));
     }
 }

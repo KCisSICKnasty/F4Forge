@@ -1,4 +1,5 @@
 using System.Text.Json;
+using F4Forge.Net.Game.World;
 using F4Forge.Net.Interop;
 using F4Forge.Net.Messaging;
 using F4Forge.Net.Objects;
@@ -21,6 +22,8 @@ public sealed partial class AsyncSerializerTests
             var onGameThread = false;
             string? queuedId = null;
             var calls = 0;
+            using var world = channel.Register<object?, WorldReadiness>("game.world.get_readiness",
+                _ => new WorldReadiness(1, true));
             using var thread = channel.Register<object?, bool>("threading.is_game_thread", _ => onGameThread);
             using var enqueue = channel.Register<JsonElement, bool>("threading.enqueue", data =>
             {

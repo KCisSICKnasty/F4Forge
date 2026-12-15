@@ -1,5 +1,6 @@
-using F4Forge.Net.Game.Events;
-using F4Forge.Net.Objects.Events;
+using F4Forge.Net.Game.World.Events;
+using F4Forge.Net.Logging;
+using F4Forge.Net.Objects;
 using F4Forge.Net.Plugins;
 
 namespace LegendaryEnchantment;
@@ -12,9 +13,17 @@ public sealed class Plugin : IPlugin
     {
         cancellationToken.ThrowIfCancellationRequested();
 
-        var registration = new LegendaryChipRegistration(context);
-        context.Subscribe<FormsRestoredEvent>(registration.OnFormsRestoredAsync);
-        context.Subscribe<NewGameEvent>(registration.OnNewGameAsync);
+        var forms = new GameForms(context);
+        context.Subscribe<WorldReadyEvent>(async (world, token) =>
+        {
+            if (!world.FirstEntry)
+            {
+                return;
+            }
+
+            var chip = await forms.CreateAsync(LegendaryChip.Definition, token);
+            context.LogInfo($"Legendary Chip registered. Console command: player.additem {chip.FormId:X8} 1");
+        });
 
         return Task.CompletedTask;
     }

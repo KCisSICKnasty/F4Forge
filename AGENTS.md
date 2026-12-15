@@ -28,6 +28,16 @@ F4Forge targets Windows x64, C++23, .NET 10, and F4SE.
 - Native tests live in `native/src/tests/`; managed tests and fixtures live in
   `tests/dotnet/`. Build artifacts belong in ignored `build/`, `bin/`, and `obj/` directories.
 
+## Research Existing Implementations — Required
+
+Before implementing any function or feature, search the web for existing
+implementations of the same or similar behavior in Fallout 4 mods, F4SE plugins,
+CommonLibF4, and other relevant projects. Inspect the source code or technical
+documentation to understand how the approach works and what evidence supports it.
+Prefer reusing or adapting proven approaches that fit F4Forge's architecture,
+target versions, and licensing requirements. Develop a new approach only when
+the search reveals no suitable solution.
+
 ## Game-Thread Dispatch — Required
 
 `native/src/modules/threading/` owns game-thread identification and dispatch for

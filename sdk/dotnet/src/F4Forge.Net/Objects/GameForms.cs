@@ -1,5 +1,6 @@
 using System.Buffers.Binary;
 using System.Text;
+using F4Forge.Net.Game.World;
 using F4Forge.Net.Objects.Commands;
 using F4Forge.Net.Objects.Definitions;
 using F4Forge.Net.Operations;
@@ -13,6 +14,7 @@ public sealed class GameForms
 {
     private readonly PluginContext _context;
     private readonly GameSaveData _save;
+    private readonly GameWorld _world;
 
     /// <summary>Creates a facade for one plugin.</summary>
     /// <param name="context">The plugin that owns the declarations.</param>
@@ -22,10 +24,12 @@ public sealed class GameForms
         ArgumentNullException.ThrowIfNull(context);
         _context = context;
         _save = new GameSaveData(context, saveId);
+        _world = new GameWorld(context);
     }
 
     /// <summary>Prepares a declaration. Await directly or specify a source with WithForm first.
-    /// Re-declare persistent records after loading each save, before using them.</summary>
+    /// Creation waits for world entry and form restoration. Re-declare persistent
+    /// records after loading each save, before using them.</summary>
     /// <typeparam name="TForm">The form type inferred from the definition.</typeparam>
     /// <param name="definition">Identity, lifetime and overrides.</param>
     /// <param name="cancellationToken">Cancels work that has not started.</param>
@@ -35,7 +39,7 @@ public sealed class GameForms
         CancellationToken cancellationToken = default) where TForm : Form, IFormType<TForm>
     {
         ArgumentNullException.ThrowIfNull(definition);
-        return new FormCreationBuilder<TForm>(source => _context.ThreadScheduler.RunAsync(
+        return new FormCreationBuilder<TForm>(source => _world.RunWhenReadyAsync(
             () => Create(definition, source), cancellationToken));
     }
 
