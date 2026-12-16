@@ -96,7 +96,7 @@ Counts come from the two compiled SDKs. Each generic definition counts once. Som
 - **RichMerchants** adds only the caps missing from the current vendor's configured minimum when barter opens. **LegendaryEnchantment** registers a persistent Legendary Chip once per world and logs how to obtain it. Both examples are separate from the framework download.
 - Added the `f4forge-plugin` C# template. Its archive script and both examples package a single plugin DLL under `Data/F4ForgeNet/` and check for extra runtime dependencies.
 - Added `F4Forge.Testing`, the `F4Forge.GameTests` plugin, and a runner for direct or Mod Organizer 2 deployment. It supports filtering, attaching to a running game, recovery after crashes or timeouts, and coverage reports.
-- Expanded native module, .NET, fake-host, and in-game tests. CI checks the host, SDK, API generator, checklist, standalone modules, test runner, and game test plugin build.
+- Expanded native module, .NET, fake-host, and in-game tests. CI checks the host, SDK, standalone modules, test runner, and game test plugin build.
 - SDK publication follows a published GitHub Release. Template publication checks for changes since the previous published release. Shared release validation reads the SDK version, checks the tag and main branch, and removes the fixed minimum version from CI.
 - Added VS Code project settings and expanded the development guides. The CommonLibF4 checklist now has a flatter layout, a subsystem index, and mappings from SDK operations to native implementations. Added guides for actors, camera controls, game state, forms, and world readiness.
 

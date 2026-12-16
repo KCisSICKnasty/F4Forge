@@ -15,7 +15,7 @@ F4Forge targets Windows x64, C++23, .NET 10, and F4SE.
   with `ComponentRegistration` and start before the SDK loaders in `native/src/loaders/`.
 - `native/lib/commonlibf4/` is an external submodule.
 - `sdk/<language>/` owns each SDK and its plugin-loading policy. `sdk/dotnet/F4Forge.slnx`
-  contains the managed SDK and API generator. `sdk/dotnet/src/F4Forge.Net/` implements the
+  contains the managed SDK. `sdk/dotnet/src/F4Forge.Net/` implements the
   managed API and plugin loader. The build embeds `F4Forge.Net.dll` in `F4Forge.dll`;
   `build/bin/F4Forge.Net.dll` is also available for plugin projects to reference.
 - Managed extensions implement `IPlugin` and receive `PluginContext` from
@@ -131,17 +131,8 @@ SDK events by name before plugin discovery.
 
 ## Native API Reference
 
-`sdk/dotnet/src/F4Forge.GeneratorApi/` produces the [CommonLibF4 API checklist](docs/api.md)
-for manual implementation. It generates Markdown only and runs separately from the
-normal build. Mark entries after implementing them; regeneration preserves checked
-entries with unchanged signatures.
-
-After configuring the build dependencies, run:
-
-```powershell
-dotnet run --project sdk/dotnet/src/F4Forge.GeneratorApi -c Release -- .
-dotnet run --project sdk/dotnet/src/F4Forge.GeneratorApi -c Release -- . --self-test
-```
+Maintain the [CommonLibF4 API checklist](docs/api.md) by hand. Mark entries
+after implementing them in F4Forge.
 
 ## Readability and Ownership
 

@@ -27,7 +27,7 @@ and transport tests. The counts below assign every declaration to one owner.
    Revalidate each related form and copy results before releasing native owners.
 2. For each step build the plugin and exercise the SDK contract. Add in-game tests
    for engine behavior that the standalone transport cannot verify. Run the shared
-   native suites, managed tests and checklist self-test before handoff.
+   native suites and managed tests before handoff.
 3. Keep each tested slice in a focused commit. Mark only implemented signatures.
    Record unverified runtime assumptions and the exact prerequisites for open work.
 

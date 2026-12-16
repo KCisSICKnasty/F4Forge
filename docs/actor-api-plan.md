@@ -2,7 +2,7 @@
 
 The [RE::Actor checklist](api.md#reaactorh) at `9e3c7cf` contains 165 declarations from [Actor.h](../native/lib/commonlibf4/include/RE/A/Actor.h), including 109 virtual methods. Two entries are checked and 163 are open. Neighboring classes and inherited methods listed elsewhere are outside this count.
 
-The goal is a working F4Forge capability for every declaration, from the native implementation through a typed .NET contract to an in-game test. The generated checklist remains the implementation record.
+The goal is a working F4Forge capability for every declaration, from the native implementation through a typed .NET contract to an in-game test. The checklist remains the implementation record.
 
 | Track | Methods | Proposed treatment |
 | --- | ---: | --- |
@@ -201,4 +201,4 @@ In-game verification is pending.
 2. Add native route tests under `native/src/tests/actors/` or a dedicated standalone target. Verify exact forwarding, invalid inputs, missing dependencies, shutdown and registration cleanup.
 3. Add .NET tests under `tests/dotnet/F4Forge.Net.Tests/` for ownership, session, serialization, error boundaries and typed results. Run standalone targets, the hosting test and managed suite without the game.
 4. Add a named case under `tests/game/F4Forge.GameTests/Actors/`. Check observable results in game on the supported runtime using a dedicated profile. Use temporary NPCs and disposable saves for persistent changes. Verify restoration or reload the clean fixture. Record any untested path explicitly.
-5. Update manual checks in `docs/api.md` only after the real implementation and evidence are present. Regenerate the checklist, run the generator self-test and reconcile signatures with the tables. No placeholder, unsupported response or test double counts as completion.
+5. Reconcile signatures in `docs/api.md` with the tables. Mark entries only after the real implementation and evidence are present. No placeholder, unsupported response or test double counts as completion.

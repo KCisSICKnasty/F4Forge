@@ -266,20 +266,9 @@ Project MCPs in `.codex/config.toml`: Microsoft Learn (MSVC/C++/.NET) and Contex
 (library documentation). After installation, restart the MCP connections; skills become available
 on the next turn. MCPs are only needed by the development assistant, not by the build or the game.
 
-## Regenerating the native API reference
+## Native API reference
 
 [docs/api.md](api.md) lists CommonLibF4 methods and functions by header and
-scope. Mark an entry after implementing it in F4Forge; regeneration keeps checked
-entries whose signatures are unchanged.
-
-After configuring the build dependencies, regenerate the reference from the repository root:
-
-```powershell
-dotnet run --project sdk/dotnet/src/F4Forge.GeneratorApi -c Release -- .
-```
-
-The generator parses the headers using the installed Visual Studio x64 toolset and
-Windows SDK. Set `F4FORGE_SPDLOG_INCLUDE` if the spdlog headers are outside the xmake
-package cache. The normal F4Forge build does not run the documentation generator.
+scope. Mark each entry manually after implementing it in F4Forge.
 
 For the complete implementation and contribution rules, see [AGENTS.md](../AGENTS.md).
